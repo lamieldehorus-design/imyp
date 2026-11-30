@@ -254,3 +254,102 @@ body{background-color:var(--paper);background-image:radial-gradient(rgba(67,54,3
 @media(max-width:900px){.human-feature{grid-template-columns:minmax(190px,.75fr) minmax(0,1.25fr);gap:28px}.feature-margin{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:15px 0 0;border-left:0;border-top:1px solid #bdb29f}.feature-margin p{margin:0}.feature-margin strong{max-width:none}.margin-rule{display:none}.feature-margin a{margin:0}.human-masthead:after{right:5%;width:85px;height:85px}}
 @media(max-width:600px){.human-kicker{font-size:.49rem;letter-spacing:.06em}.human-kicker span:nth-child(2){display:none}.human-masthead{padding:32px 0 44px}.human-masthead h1{font-size:clamp(3.55rem,17vw,5.5rem)}.human-masthead h1 i{padding-left:30px}.human-masthead:after{top:12%;right:3%;width:62px;height:62px}.masthead-note{right:2%;bottom:9px;font-size:.8rem}.human-feature{grid-template-columns:1fr;gap:28px;padding:30px 8px 34px}.feature-photo-wrap{width:76%;max-width:340px;margin:0 auto 8px 4%;transform:rotate(-2.5deg)}.feature-photo img{height:330px}.photo-pencil{right:-35px}.feature-story h2{font-size:clamp(2.65rem,12vw,4rem)}.feature-margin{grid-template-columns:auto 1fr;gap:8px 13px}.feature-margin strong{grid-column:2}.feature-margin a{grid-column:2}.human-footline{display:grid;grid-template-columns:1fr 1fr;font-size:.5rem}.human-footline span:last-child{grid-column:1/-1}.dispatch-list .post-card{padding:17px 3px}.subject-directory{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.human-cover *{scroll-behavior:auto}}
+
+
+
+/* SISTEMA EDITORIAL GLOBAL · continuidad entre portada, categorías, artículos y biblioteca */
+:root{
+  --ink:#292820!important;
+  --paper:#f4f0e7!important;
+  --green:#526d54!important;
+  --green-dark:#354c39!important;
+  --line:#c9c0b1!important;
+  --muted:#716c61!important;
+  --signal:#a94736!important;
+  --max:1160px;
+}
+body{background-color:#f4f0e7!important;color:#292820!important}
+a{color:#526d54}
+.site-header{background:rgba(244,240,231,.97)!important;border-bottom:1px solid #b9b09f!important}
+.site-header .header-inner{min-height:68px!important}
+.site-header .brand{color:#292820!important;font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.06em!important}
+.site-header .brand-mark{width:34px!important;height:34px!important;border-radius:50%!important;background:#a94736!important;color:#fff!important;box-shadow:none!important;font-family:Georgia,serif!important}
+.site-header nav a{color:#39372f!important;font-family:Arial,Helvetica,sans-serif!important;font-size:.83rem!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
+.site-header nav a:hover{color:#a94736!important}
+.container{max-width:1160px}
+.hero{position:relative!important;background:#eee8dc!important;border-bottom:1px solid #a79c8b!important}
+.hero-inner{padding-block:clamp(54px,7vw,86px)!important}
+.hero .eyebrow,.intro-section .eyebrow,.library-section .eyebrow,.editorial-section .eyebrow{color:#a94736!important;font-family:Arial,Helvetica,sans-serif!important;font-size:.66rem!important;letter-spacing:.13em!important}
+.hero h1,.article-wrap h1,.library-intro h1{
+  max-width:980px!important;margin:0!important;color:#292820!important;
+  font:400 clamp(3rem,7vw,6.2rem)/.94 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-.065em!important;
+}
+.hero-lead{max-width:820px!important;margin:24px 0 27px!important;color:#514d43!important;font:400 clamp(1.08rem,1.6vw,1.28rem)/1.65 Georgia,"Times New Roman",serif!important}
+.primary-link{display:inline-flex!important;align-items:center!important;gap:16px!important;padding:11px 0!important;border:0!important;border-bottom:2px solid #a94736!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#292820!important;font:700 .83rem/1.4 Arial,Helvetica,sans-serif!important}
+.primary-link:hover{background:transparent!important;color:#a94736!important}
+.intro-section{padding-block:clamp(42px,6vw,70px)!important;gap:clamp(28px,5vw,68px)!important;border-bottom:1px solid #d2cabb}
+.section-heading h2,.library-section .section-heading h2,.editorial-section .section-heading h2{
+  color:#292820!important;font:400 clamp(2rem,4vw,3.6rem)/1.02 Georgia,"Times New Roman",serif!important;letter-spacing:-.045em!important
+}
+.intro-section p,.editorial-section>p,.intro-section>div>p:not(.eyebrow){
+  color:#514d43!important;font:400 1rem/1.78 Arial,Helvetica,sans-serif!important
+}
+.library-section{padding-block:clamp(48px,7vw,82px)!important;background:#e8e2d6!important;border-block:1px solid #c3b9a8!important}
+.library-section .section-heading{max-width:780px!important}
+.library-section .section-heading>p:not(.eyebrow){color:#625d52!important}
+.topic-list{gap:0 30px!important;margin-top:25px!important}
+.topic-list li{padding:13px 4px!important;border:0!important;border-top:1px solid #c2b9aa!important;border-radius:0!important;background:transparent!important;color:#343229!important;font:400 1.02rem/1.4 Georgia,"Times New Roman",serif!important}
+.topic-list a{color:#526d54!important}
+.editorial-section{padding-block:clamp(48px,7vw,82px)!important}
+.principles-grid{gap:0 28px!important}
+.principles-grid article{padding:19px 0!important;border:0!important;border-top:1px solid #c2b9aa!important;background:transparent!important}
+.principles-grid h3{color:#292820!important;font:400 1.2rem/1.3 Georgia,"Times New Roman",serif!important}
+.principles-grid p{color:#625d52!important;font-size:.92rem!important}
+.category-link{margin-top:10px!important;padding:10px 0!important;border-top:1px solid #c2b9aa!important;border-radius:0!important;color:#526d54!important}
+.site-footer{background:#e5e1d5!important;border-top:1px solid #b9b09f!important;color:#292820!important}
+.site-footer .brand-mark{background:#a94736!important;color:#fff!important}
+.site-footer .brand-footer{color:#292820!important}
+.site-footer .footer-inner p,.site-footer .footer-inner small{color:#625d52!important}
+
+/* Publicaciones: lectura de revista, no plantilla tecnológica */
+.article-wrap{max-width:850px!important;padding-block:44px 82px!important}
+.article-wrap .breadcrumb{margin-bottom:34px!important;color:#756e61!important;font: .78rem/1.6 Arial,Helvetica,sans-serif!important}
+.article-wrap .breadcrumb a{color:#526d54!important}
+.article-wrap>header{padding:0 0 30px!important;border-bottom:1px solid #c9c0b1!important}
+.article-wrap .eyebrow{color:#a94736!important;font-family:Arial,Helvetica,sans-serif!important}
+.article-wrap h1{font-size:clamp(2.8rem,6vw,5rem)!important;line-height:.98!important;letter-spacing:-.06em!important}
+.article-wrap h2{margin:48px 0 15px!important;color:#292820!important;font:400 clamp(1.8rem,3.5vw,2.65rem)/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:-.035em!important}
+.article-wrap h3{color:#526d54!important;font:400 1.35rem/1.25 Georgia,"Times New Roman",serif!important}
+.article-wrap p,.article-wrap li{color:#454238!important;font:400 1.04rem/1.85 Georgia,"Times New Roman",serif!important}
+.article-wrap .lead{max-width:780px!important;color:#514d43!important;font:400 clamp(1.15rem,1.8vw,1.35rem)/1.7 Georgia,"Times New Roman",serif!important}
+.article-meta{color:#837a6c!important;font:700 .68rem/1.6 Arial,Helvetica,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+.article-note{margin:30px 0!important;padding:20px 22px!important;border:0!important;border-left:3px solid #a94736!important;border-radius:0!important;background:#eae3d6!important;color:#454238!important}
+.article-note strong{color:#292820!important}
+.article-wrap table{border-collapse:collapse!important}
+.article-wrap th,.article-wrap td{border-color:#c9c0b1!important}
+.article-wrap th{background:#e8e2d6!important;color:#292820!important}
+.article-wrap a{color:#526d54!important;text-decoration-thickness:1px;text-underline-offset:3px}
+.article-wrap a:hover{color:#a94736!important}
+
+/* Biblioteca de autores: fichas editoriales sobre papel */
+.library-intro{padding-block:clamp(48px,7vw,78px) 30px!important}
+.library-intro h1{font-size:clamp(2.8rem,6vw,5rem)!important}
+.library-intro>p:not(.eyebrow){max-width:820px!important;color:#514d43!important;font:400 1.05rem/1.8 Georgia,"Times New Roman",serif!important}
+.book-list{gap:0 30px!important;padding-bottom:72px!important}
+.book-card{padding:23px 0!important;border:0!important;border-top:1px solid #c2b9aa!important;border-radius:0!important;background:transparent!important}
+.book-card h2{color:#292820!important;font:400 1.45rem/1.2 Georgia,"Times New Roman",serif!important}
+.book-author{color:#a94736!important;font-size:.82rem!important}
+.book-card p:last-child{color:#625d52!important;font:400 .94rem/1.7 Georgia,"Times New Roman",serif!important}
+.book-state{border-radius:0!important;background:#dce3d8!important;color:#405843!important}
+.book-state.pending{background:#eee0cf!important;color:#8a4d34!important}
+.book-state.partial{background:#e6dfcf!important;color:#6a5b3d!important}
+.method-note{padding:20px 22px!important;border-left:3px solid #a94736!important;background:#eae3d6!important;color:#514d43!important}
+@media(max-width:650px){
+ .hero-inner{padding-block:45px!important}
+ .hero h1,.article-wrap h1,.library-intro h1{font-size:clamp(2.65rem,13vw,4rem)!important}
+ .intro-section{grid-template-columns:1fr!important;gap:8px!important}
+ .book-list{grid-template-columns:1fr!important}
+ .article-wrap{padding-block:30px 58px!important}
+ .article-wrap p,.article-wrap li{font-size:1rem!important}
+}
