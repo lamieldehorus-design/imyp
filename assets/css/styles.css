@@ -473,3 +473,11 @@ a{color:#526d54}
   font:700 .75rem/1.5 Arial,sans-serif;text-decoration:none
 }
 .category-publication-card .publication-read:hover{color:#a94736;border-color:#a94736}
+
+
+/* Ilustraciones documentales de las publicaciones */
+.article-illustration{margin:30px 0 38px;}
+.article-illustration img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#f3f5f6;border-radius:8px;}
+.article-illustration figcaption{margin-top:9px;color:#687684;font-size:.82rem;line-height:1.55;}
+.article-illustration figcaption a{color:#315f7e;text-decoration:underline;text-underline-offset:2px;}
+@media(max-width:600px){.article-illustration{margin:22px 0 30px}.article-illustration img{max-height:440px;border-radius:6px}}
