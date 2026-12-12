@@ -34,4 +34,5 @@ La primera versión se está construyendo en la rama `reconstruccion-editorial`.
 - Las páginas públicas `/sobre-el-proyecto/` y `/criterios-editoriales/` explican el propósito, la responsabilidad editorial y el método de investigación.
 - `python scripts/audit_google_quality.py` genera un informe de revisión técnica/editorial sin imponer un mínimo artificial de palabras.
 - `python scripts/sync_site_seo.py` incluye las páginas informativas y conserva fechas `lastmod` reales en lugar de renovarlas todas en cada ejecución.
+- El workflow de GitHub Actions valida la sintaxis Python, ejecuta la auditoría y guarda el informe como artefacto.
 - El control automatizado detecta problemas para revisión humana; no reemplaza la lectura, la verificación de fuentes ni la decisión editorial.
