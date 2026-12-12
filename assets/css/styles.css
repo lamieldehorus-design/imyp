@@ -481,3 +481,22 @@ a{color:#526d54}
 .article-illustration figcaption{margin-top:9px;color:#687684;font-size:.82rem;line-height:1.55;}
 .article-illustration figcaption a{color:#315f7e;text-decoration:underline;text-underline-offset:2px;}
 @media(max-width:600px){.article-illustration{margin:22px 0 30px}.article-illustration img{max-height:440px;border-radius:6px}}
+
+
+/* Transparencia editorial y páginas de confianza */
+.footer-trust-links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.footer-trust-links a{color:#d8e5ee;font-size:.84rem;text-decoration:underline;text-decoration-color:rgba(216,229,238,.45);text-underline-offset:3px}
+.footer-trust-links a:hover{color:#fff;text-decoration-color:#fff}
+.trust-page{max-width:920px;padding-block:clamp(42px,7vw,78px)}
+.trust-page .section-heading{max-width:790px;margin-bottom:28px}
+.trust-page .section-heading h1{margin:0;color:#173f5f;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.04em}
+.trust-page .trust-lead{max-width:790px;color:#435363;font-size:1.13rem;line-height:1.8}
+.trust-page .trust-panel{margin:24px 0;padding:24px 26px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;background:#f7f9fb}
+.trust-page .trust-panel h2{margin:0 0 10px;color:#173f5f;font-size:1.25rem}
+.trust-page .trust-panel p:last-child{margin-bottom:0}
+.trust-page h2{margin:34px 0 10px;color:#173f5f;font-size:1.55rem;line-height:1.25}
+.trust-page p,.trust-page li{color:#435363;line-height:1.8}
+.trust-page ul{padding-left:22px}
+.trust-page li{padding:3px 0}
+.trust-page .trust-updated{color:#687684;font-size:.84rem}
+@media(max-width:600px){.footer-trust-links{width:100%;gap:10px 16px}.trust-page{padding-block:38px}.trust-page .trust-panel{padding:19px}}
