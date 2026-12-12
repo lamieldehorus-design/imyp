@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Sincroniza Statcounter y sitemap.xml para todas las páginas públicas.
+"""Sincroniza Statcounter y sitemap.xml sin falsear fechas de actualización.
 
 Ejecutar desde la raíz del repositorio:
     python scripts/sync_site_seo.py
 
-Descubre portada, biblioteca, categorías y publicaciones, instala Statcounter
-una sola vez en cada HTML indexable y regenera el sitemap desde sus canonicals.
+Incluye portada, biblioteca, páginas informativas, categorías y publicaciones.
+Conserva lastmod cuando el contenido no declara una fecha de modificación nueva.
 """
 from datetime import date
 from html import unescape
@@ -27,7 +27,12 @@ STATCOUNTER = """  <!-- Statcounter: IMAGENES Y POSTALES -->
 """
 
 def page_files():
-    files = [ROOT / "index.html", ROOT / "biblioteca" / "index.html"]
+    files = [
+        ROOT / "index.html",
+        ROOT / "biblioteca" / "index.html",
+        ROOT / "sobre-el-proyecto" / "index.html",
+        ROOT / "criterios-editoriales" / "index.html",
+    ]
     for section in ("categorias", "publicaciones"):
         files.extend(sorted((ROOT / section).glob("*/index.html")))
     return [p for p in files if p.is_file()]
@@ -46,9 +51,31 @@ def canonical_url(html, path):
             return url
     raise RuntimeError(f"Falta canonical: {path.relative_to(ROOT)}")
 
+def previous_lastmods():
+    path = ROOT / "sitemap.xml"
+    if not path.is_file():
+        return {}
+    content = path.read_text(encoding="utf-8")
+    return {
+        unescape(url).strip(): value.strip()
+        for url, value in re.findall(
+            r"<loc>(.*?)</loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>",
+            content,
+            flags=re.S,
+        )
+    }
+
+def declared_modified_date(html):
+    dates = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
+    return dates[0] if dates else None
+
 def main():
     urls = set()
+    old_lastmods = previous_lastmods()
+    lastmods = {}
     files = page_files()
+    today = date.today().isoformat()
+
     for path in files:
         html = path.read_text(encoding="utf-8")
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, re.I):
@@ -63,11 +90,13 @@ def main():
             raise RuntimeError(f"Falta </head>: {path.relative_to(ROOT)}")
         html = re.sub(r'</head>', STATCOUNTER + "\n</head>", html, count=1, flags=re.I)
         path.write_text(html, encoding="utf-8")
-        urls.add(canonical_url(html, path))
 
-    today = date.today().isoformat()
+        url = canonical_url(html, path)
+        urls.add(url)
+        lastmods[url] = declared_modified_date(html) or old_lastmods.get(url) or today
+
     entries = "\n".join(
-        f"  <url><loc>{escape(url)}</loc><lastmod>{today}</lastmod></url>"
+        f"  <url><loc>{escape(url)}</loc><lastmod>{lastmods[url]}</lastmod></url>"
         for url in sorted(urls)
     )
     sitemap = (
