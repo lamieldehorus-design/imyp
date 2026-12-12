@@ -27,3 +27,11 @@ Reconstrucción editorial de https://imagenesypostales.com/ como biblioteca tem�
 
 ## Publicación
 La primera versión se está construyendo en la rama `reconstruccion-editorial`. No se modifica `main` hasta revisar y aprobar el resultado.
+
+
+## Calidad de búsqueda y confianza editorial
+- Las pautas de trabajo están documentadas en `GOOGLE_SEARCH_QUALITY.md`.
+- Las páginas públicas `/sobre-el-proyecto/` y `/criterios-editoriales/` explican el propósito, la responsabilidad editorial y el método de investigación.
+- `python scripts/audit_google_quality.py` genera un informe de revisión técnica/editorial sin imponer un mínimo artificial de palabras.
+- `python scripts/sync_site_seo.py` incluye las páginas informativas y conserva fechas `lastmod` reales en lugar de renovarlas todas en cada ejecución.
+- El control automatizado detecta problemas para revisión humana; no reemplaza la lectura, la verificación de fuentes ni la decisión editorial.
