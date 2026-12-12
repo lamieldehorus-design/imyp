@@ -1,0 +1,32 @@
+name: Google Search quality audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Python scripts
+        run: python -m py_compile scripts/*.py
+      - name: Audit static pages
+        run: python scripts/audit_google_quality.py
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-search-quality-audit
+          path: reports/google-search-quality-audit.md
+          if-no-files-found: error
