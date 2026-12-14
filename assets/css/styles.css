@@ -555,3 +555,37 @@ a{color:#526d54}
  .storefront-cover .store-description{font-size:1rem;line-height:1.75}
 }
 @media(prefers-reduced-motion:reduce){.category-plate,.category-photo-mat img{transition:none!important}}
+
+
+/* Quince vitrinas, una identidad compartida y una pieza visual propia por tema */
+.category-plate{position:relative!important}
+.category-plate::before{
+  content:var(--vitrine-label,"OBJETOS EN EXHIBICIÓN");
+  position:absolute;z-index:3;top:22px;left:22px;padding:7px 11px;
+  border:1px solid var(--vitrine-accent,#c19a5c);background:rgba(35,25,16,.88);
+  color:#f6e6c8;font:700 .58rem/1.2 Arial,sans-serif;letter-spacing:.13em;
+}
+.category-plate figcaption{border-top:1px solid rgba(220,184,119,.35)}
+.category-astrologia-alquimia-cosmos{--vitrine-accent:#c69b58;--vitrine-label:"VITRINA 01 · ASTROS Y ALQUIMIA"}
+.category-chakras-energia-cuerpo-sutil{--vitrine-accent:#a66a83;--vitrine-label:"VITRINA 02 · ENERGÍA Y CUERPO SUTIL"}
+.category-civilizaciones-antiguas-origenes{--vitrine-accent:#c18b4b;--vitrine-label:"VITRINA 03 · CIVILIZACIONES"}
+.category-conciencia-despertar{--vitrine-accent:#b6a36b;--vitrine-label:"VITRINA 04 · CONCIENCIA"}
+.category-conocimiento-oculto-esoterismo{--vitrine-accent:#9875a8;--vitrine-label:"VITRINA 05 · CONOCIMIENTO OCULTO"}
+.category-conspiraciones-falsa-bandera{--vitrine-accent:#a94736;--vitrine-label:"VITRINA 06 · PODER Y OPERACIONES"}
+.category-dimensiones-universo{--vitrine-accent:#6688a8;--vitrine-label:"VITRINA 07 · DIMENSIONES"}
+.category-dioses-mitologias-seres-antiguos{--vitrine-accent:#c39a55;--vitrine-label:"VITRINA 08 · DIOSES Y SERES"}
+.category-espiritualidad-evolucion-interior{--vitrine-accent:#8e9b72;--vitrine-label:"VITRINA 09 · ESPIRITUALIDAD"}
+.category-filosofia-existencia{--vitrine-accent:#9a8972;--vitrine-label:"VITRINA 10 · FILOSOFÍA"}
+.category-geometria-sagrada-simbolos{--vitrine-accent:#b39b60;--vitrine-label:"VITRINA 11 · GEOMETRÍA Y SÍMBOLOS"}
+.category-matrix-realidad-simulacion{--vitrine-accent:#5e9b75;--vitrine-label:"VITRINA 12 · MATRIX Y REALIDAD"}
+.category-mente-pensamiento-percepcion{--vitrine-accent:#7d91a2;--vitrine-label:"VITRINA 13 · MENTE Y PERCEPCIÓN"}
+.category-poder-elites-sociedades-secretas{--vitrine-accent:#a94736;--vitrine-label:"VITRINA 14 · ÉLITES Y SOCIEDADES"}
+.category-universo-extraterrestres-enigmas{--vitrine-accent:#7784b4;--vitrine-label:"VITRINA 15 · UNIVERSO Y ENIGMAS"}
+.category-hero .category-plate::after{
+  content:"";position:absolute;inset:5px;z-index:2;pointer-events:none;
+  border:1px solid rgba(220,184,119,.32);
+}
+@media(max-width:760px){
+ .category-plate::before{top:18px;left:18px;font-size:.52rem}
+ .category-plate::after{inset:5px}
+}
