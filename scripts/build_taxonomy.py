@@ -109,7 +109,6 @@ def add_statcounter(html):
   <script>var sc_project=13359488;var sc_invisible=1;var sc_security="c65a5a39";</script>
   <script src="https://www.statcounter.com/counter/counter.js" async></script>
   <!-- End Statcounter -->'''
-    return re.sub(r"</head>", block+"\n</head>", html, count=1, flags=re.I)
 def main():
     articles=[]; category_map=defaultdict(list); counts=Counter()
     tag_defs=make_tag_map(); tag_by_slug={t["slug"]:t for t in tag_defs}
@@ -129,7 +128,6 @@ def main():
     (ROOT/"data"/"taxonomy.json").write_text(json.dumps({
         "generated":"content-derived","tags":used,
         "articles":[{"slug":a["slug"],"category":a["category"].strip("/").split("/")[-1],"tags":a["tags"]} for a in articles]
-    },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     ticker=ticker_html(used[:18])
     # Article chips and ticker are idempotent markers, updated on every build.
     for a in articles:
@@ -139,10 +137,8 @@ def main():
         block=f'{MARK_CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
         if MARK_CHIPS in html: html=re.sub(re.escape(MARK_CHIPS)+r".*?</div>",block,html,count=1,flags=re.S)
         elif re.search(r'(<p class="article-meta".*?</p>)',html,re.S):
-            html=re.sub(r'(<p class="article-meta".*?</p>)',r'\1\n'+block,html,count=1,flags=re.S)
         # Add ticker directly below site header on article pages.
         if MARK_TICKER not in html:
-            html=re.sub(r'(</header>)',r'\1\n'+MARK_TICKER+"\n"+ticker,html,count=1,flags=re.I)
         a["path"].write_text(add_statcounter(html),encoding="utf-8")
     # Category pages retain their bespoke hero and receive a complete generated catalogue.
     for cat,items in category_map.items():
@@ -154,7 +150,6 @@ def main():
         if MARK_CATEGORY in html: html=re.sub(re.escape(MARK_CATEGORY)+r".*?</section>",block,html,count=1,flags=re.S)
         else:
             # Insert before main closes, preserving the category's original editorial presentation.
-            html=re.sub(r"</main>",block+"\n</main>",html,count=1,flags=re.I)
         html=add_statcounter(html)
         p.write_text(html,encoding="utf-8")
     # Static tag archives and discoverable tag index.
@@ -172,17 +167,13 @@ def main():
     index_body='<p class="eyebrow">Índice de navegación</p><h1>Explorar por etiquetas</h1><p class="hero-lead">Un vocabulario temático para recorrer las investigaciones por nombres, culturas, ideas y preguntas compartidas.</p><ul class="taxonomy-tag-index">'+"".join(tag_index)+"</ul>"
     index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)
     (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
-    index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)\n    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
     # Global ticker on every existing HTML page. Homepage ticker follows the hero, all others follow header.
     for p in sorted(ROOT.rglob("*.html")):
         if ".git" in p.parts or "reports" in p.parts or p.is_relative_to(TAG_ROOT): continue
         html=p.read_text(encoding="utf-8")
         if MARK_TICKER in html: continue
         if p == ROOT/"index.html":
-            html=re.sub(r'(</section>\s*)(?=<main|<section)',r'\1'+MARK_TICKER+"\n"+ticker+"\n",html,count=1,flags=re.I)
-            if MARK_TICKER not in html: html=re.sub(r'(</header>)',r'\1\n',html,count=1,flags=re.I)
         else:
-            html=re.sub(r'(</header>)',r'\1\n'+MARK_TICKER+"\n"+ticker,html,count=1,flags=re.I)
         p.write_text(add_statcounter(html),encoding="utf-8")
     print(f"Taxonomía generada: {len(articles)} publicaciones, {len(category_map)} categorías, {len(used)} etiquetas.")
 if __name__=="__main__": main()
