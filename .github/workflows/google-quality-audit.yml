@@ -1,4 +1,4 @@
-name: Google Search quality audit
+name: Google Search quality audit and static publishing
 on:
   push:
     branches: [main]
@@ -6,18 +6,21 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
-  audit:
+  build-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          token: \${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate Python scripts
         run: python -m py_compile scripts/*.py
-      - name: Build and validate taxonomy
+      - name: Build static taxonomy and synchronize tracking
         run: |
           python scripts/build_taxonomy.py
           python scripts/sync_site_seo.py
@@ -30,3 +33,13 @@ jobs:
           name: google-search-quality-audit
           path: reports/google-search-quality-audit.md
           if-no-files-found: error
+      - name: Publish generated HTML, taxonomy and sitemap
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publicaciones categorias etiquetas data/taxonomy.json sitemap.xml index.html privacidad cookies assets/css/styles.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Build static taxonomy and refresh sitemap"
+            git push
+          fi
