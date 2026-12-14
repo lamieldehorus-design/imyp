@@ -844,3 +844,17 @@ body.home-page .human-panorama img{
 .taxonomy-tag-index li>a{font-weight:750}
 .taxonomy-tag-index p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
 @media(max-width:650px){.taxonomy-grid,.taxonomy-tag-index{grid-template-columns:1fr}.tag-ticker-track{gap:16px}}
+
+
+/* Compartir investigaciones */
+.article-share{margin:34px 0 28px;padding:20px 0;border-block:1px solid var(--line)}
+.article-share-title{margin:0 0 13px;color:var(--ink);font-weight:750;font-size:1rem}
+.article-share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.share-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #cbd8e1;border-radius:6px;background:#fff;color:#21465f;font:700 .9rem/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.share-button:hover,.share-button:focus-visible{background:#f0f6fa;border-color:#789bb2}
+.share-button:focus-visible{outline:3px solid #8bb9d5;outline-offset:2px}
+.share-whatsapp{border-color:#b8ddc2;color:#176b36}
+.share-instagram{border-color:#e3c5d7;color:#923d70}
+.share-facebook{border-color:#c5d4ec;color:#24539a}
+.share-copy{border-color:#cbd8e1;color:#334b5b}
+@media(max-width:520px){.article-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.share-button{width:100%;padding-inline:8px}}
