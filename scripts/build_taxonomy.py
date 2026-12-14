@@ -47,21 +47,21 @@ VOCAB = [
 ]
 CATEGORY_TAGS = {
 "africa-ancestral-pueblos-originarios":("África ancestral","africa-ancestral",["zulú","zulúes","Credo Mutwa","África"]),
-"astrologia-alquimia-cosmos":("Astrología y cosmos","astrologia-cosmos",["astrología","alquimia","cosmos"]),
-"chakras-energia-cuerpo-sutil":("Chakras y energía","chakras-energia",["chakras","energía","cuerpo sutil"]),
+"astrologia-alquimia-cosmos":("Astrología","astrologia",["astrología","alquimia","cosmos"]),
+"chakras-energia-cuerpo-sutil":("Chakras","chakras",["chakras","energía","cuerpo sutil"]),
 "civilizaciones-antiguas-origenes":("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","Sumeria","Egipto","Palenque"]),
 "conciencia-despertar":("Conciencia","conciencia",["conciencia","consciencia","despertar"]),
 "conocimiento-oculto-esoterismo":("Conocimiento oculto","conocimiento-oculto",["esoterismo","hermetismo","conocimiento oculto"]),
-"conspiraciones-falsa-bandera":("Conspiraciones y falsa bandera","conspiraciones-falsa-bandera",["conspiraciones","falsa bandera","operaciones"]),
-"dimensiones-universo":("Dimensiones y universo","dimensiones-universo",["dimensiones","universo","espacio-tiempo"]),
+"conspiraciones-falsa-bandera":("Conspiraciones","conspiraciones",["conspiraciones","falsa bandera","operaciones"]),
+"dimensiones-universo":("Dimensiones","dimensiones",["dimensiones","universo","espacio-tiempo"]),
 "dioses-mitologias-seres-antiguos":("Dioses y mitologías","dioses-mitologias",["dioses","mitología","Anunnaki","Enki","Enlil"]),
 "espiritualidad-evolucion-interior":("Espiritualidad","espiritualidad",["espiritualidad","meditación","evolución interior"]),
 "filosofia-existencia":("Filosofía y existencia","filosofia-existencia",["filosofía","Platón","existencia"]),
 "geometria-sagrada-simbolos":("Geometría sagrada","geometria-sagrada",["geometría sagrada","símbolos","proporción"]),
-"matrix-realidad-simulacion":("Matrix y simulación","matrix-simulacion",["Matrix","simulación","realidad"]),
-"mente-pensamiento-percepcion":("Mente y percepción","mente-percepcion",["mente","pensamiento","percepción"]),
+"matrix-realidad-simulacion":("Simulación y Matrix","simulacion-matrix",["Matrix","simulación","realidad"]),
+"mente-pensamiento-percepcion":("Psicología y percepción","psicologia-percepcion",["mente","pensamiento","percepción"]),
 "poder-elites-sociedades-secretas":("Poder y sociedades secretas","poder-sociedades",["poder","élites","sociedades secretas"]),
-"universo-extraterrestres-enigmas":("Extraterrestres y enigmas","extraterrestres-enigmas",["extraterrestres","enigmas","universo"]),
+"universo-extraterrestres-enigmas":("Extraterrestres","extraterrestres",["extraterrestres","enigmas","universo"]),
 }
 def norm(value):
     value = unicodedata.normalize("NFD", value.casefold())
@@ -95,9 +95,14 @@ def vocabulary():
             seen.add(slug)
     return result
 def matches(html, tag):
-    main = re.search(r"(?is)<main\b.*?</main>",html)
-    body = norm(plain(main.group(0) if main else html))
-    return any(re.search(r"(?<!\w)"+re.escape(norm(alias))+r"(?!\w)",body) for alias in tag["aliases"])
+    article = re.search(r"(?is)<article\\b.*?</article>", html)
+    source = article.group(0) if article else html
+    source = re.sub(r"(?is)<!-- TAXONOMY_CHIPS -->.*?</div>", " ", source)
+    source = re.sub(r"(?is)<section[^>]*related-reading[^>]*>.*?</section>", " ", source)
+    source = re.sub(r"(?is)<ol[^>]*source-list[^>]*>.*?</ol>", " ", source)
+    source = re.sub(r"(?is)<nav\\b.*?</nav>", " ", source)
+    body = norm(plain(source))
+    return any(re.search(r"(?<!\\w)"+re.escape(norm(alias))+r"(?!\\w)", body) for alias in tag["aliases"])
 def ticker_html(tags):
     links=" ".join(f'<a href="/etiquetas/{t["slug"]}/">{escape(t["name"])}</a>' for t in tags)
     return f'<nav class="tag-ticker" aria-label="Explorar etiquetas"><div class="tag-ticker-track">{links} {links}</div></nav>' if links else ""
