@@ -46,7 +46,8 @@ if (carousel && postCards.length >= 3) {
   let activeIndex = 0;
   let timer = null;
   let manuallyPaused = false;
-  let temporarilyPaused = false;
+  let hoverPaused = false;
+  let focusPaused = false;
 
   function randomThree(items) {
     const shuffled = items.slice();
@@ -132,18 +133,30 @@ if (carousel && postCards.length >= 3) {
 
   function startTimer() {
     stopTimer();
-    if (manuallyPaused || temporarilyPaused || reducedMotion.matches || document.hidden) return;
+    if (manuallyPaused || hoverPaused || focusPaused || reducedMotion.matches || document.hidden) return;
     timer = window.setInterval(() => showSlide(activeIndex + 1), 3000);
   }
 
-  function pauseTemporarily() {
-    temporarilyPaused = true;
+  function pauseOnHover() {
+    hoverPaused = true;
     stopTimer();
   }
 
-  function resumeIfPossible() {
-    temporarilyPaused = false;
+  function resumeFromHover() {
+    hoverPaused = false;
     startTimer();
+  }
+
+  function pauseOnFocus() {
+    focusPaused = true;
+    stopTimer();
+  }
+
+  function resumeFromFocus(event) {
+    if (!carousel.contains(event.relatedTarget)) {
+      focusPaused = false;
+      startTimer();
+    }
   }
 
   const selected = randomThree(postCards);
@@ -163,12 +176,10 @@ if (carousel && postCards.length >= 3) {
       pauseButton.textContent = manuallyPaused ? "Reanudar" : "Pausar";
       startTimer();
     });
-    carousel.addEventListener("pointerenter", pauseTemporarily);
-    carousel.addEventListener("pointerleave", resumeIfPossible);
-    carousel.addEventListener("focusin", pauseTemporarily);
-    carousel.addEventListener("focusout", (event) => {
-      if (!carousel.contains(event.relatedTarget)) resumeIfPossible();
-    });
+    carousel.addEventListener("pointerenter", pauseOnHover);
+    carousel.addEventListener("pointerleave", resumeFromHover);
+    carousel.addEventListener("focusin", pauseOnFocus);
+    carousel.addEventListener("focusout", resumeFromFocus);
     document.addEventListener("visibilitychange", startTimer);
     reducedMotion.addEventListener?.("change", startTimer);
   }
