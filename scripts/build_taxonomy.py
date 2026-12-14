@@ -143,7 +143,7 @@ document.addEventListener("click", async function(event) {
   const url = canonical ? canonical.href : window.location.href;
   const title = document.querySelector("h1")?.textContent?.trim() || document.title;
   const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
-  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const shareText = [title, description].filter(Boolean).join("\\n\\n");
   const action = button.dataset.shareAction;
   const copyUrl = async () => {
     if (navigator.clipboard && window.isSecureContext) {
@@ -162,7 +162,7 @@ document.addEventListener("click", async function(event) {
   };
   try {
     if (action === "whatsapp") {
-      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\\n\\n" + url), "_blank", "noopener,noreferrer");
     } else if (action === "facebook") {
       window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
     } else if (action === "instagram") {
