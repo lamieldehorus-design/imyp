@@ -132,6 +132,83 @@ def add_chips(html,slugs,tag_by_slug):
         return html[:meta.end()]+"\n"+block+html[meta.end():]
     article_end=html.lower().rfind("</article>")
     return html[:article_end]+"\n"+block+"\n"+html[article_end:] if article_end>=0 else html
+SHARE_MARKER = "<!-- ARTICLE_SHARE_BUTTONS -->"
+SHARE_SCRIPT_MARKER = "<!-- ARTICLE_SHARE_SCRIPT -->"
+SHARE_SCRIPT = """<!-- ARTICLE_SHARE_SCRIPT -->
+<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: title, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>"""
+def add_share_buttons(html):
+    buttons = SHARE_MARKER + """
+<section class="article-share" aria-label="Compartir esta investigación">
+  <p class="article-share-title">¿Te resultó interesante? Compartila.</p>
+  <div class="article-share-actions">
+    <button type="button" class="share-button share-whatsapp" data-share-action="whatsapp">WhatsApp</button>
+    <button type="button" class="share-button share-instagram" data-share-action="instagram">Instagram</button>
+    <button type="button" class="share-button share-facebook" data-share-action="facebook">Facebook</button>
+    <button type="button" class="share-button share-copy" data-share-action="copy">Copiar URL</button>
+  </div>
+</section>"""
+    if SHARE_MARKER in html:
+        html = re.sub(re.escape(SHARE_MARKER) + r".*?</section>", buttons, html, count=1, flags=re.S)
+    else:
+        end = html.lower().rfind("</article>")
+        if end >= 0:
+            html = html[:end] + buttons + "\\n" + html[end:]
+    if SHARE_SCRIPT_MARKER not in html:
+        pos = html.lower().rfind("</body>")
+        if pos >= 0:
+            html = html[:pos] + SHARE_SCRIPT + "\\n" + html[pos:]
+    return html
 def page_shell(title,desc,canonical,main,extra=""):
     return f'''<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -177,6 +254,7 @@ def main():
     for item in articles:
         html=item["path"].read_text(encoding="utf-8")
         html=add_chips(html,item["tags"],tag_by_slug)
+        html=add_share_buttons(html)
         html=add_ticker(html,ticker)
         item["path"].write_text(html,encoding="utf-8")
     for category,items in category_map.items():
