@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
 - Páginas HTML revisadas: 118
-- Páginas con incidencias: 65
+- Páginas con incidencias: 52
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -128,13 +128,13 @@
 
 ### etiquetas/anunnaki/index.html
 - Palabras en contenido principal: 478 · Imágenes: 0 · Enlaces internos: 25
-- Title: Anunnaki: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Anunnaki | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre anunnaki, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/astrologia/index.html
 - Palabras en contenido principal: 174 · Imágenes: 0 · Enlaces internos: 9
-- Title: Astrología: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Astrología | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -146,7 +146,7 @@
 
 ### etiquetas/chakras/index.html
 - Palabras en contenido principal: 165 · Imágenes: 0 · Enlaces internos: 9
-- Title: Chakras: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Chakras | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -158,13 +158,13 @@
 
 ### etiquetas/civilizaciones-antiguas/index.html
 - Palabras en contenido principal: 392 · Imágenes: 0 · Enlaces internos: 21
-- Title: Civilizaciones antiguas: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Civilizaciones antiguas | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/conciencia/index.html
 - Palabras en contenido principal: 208 · Imágenes: 0 · Enlaces internos: 11
-- Title: Conciencia: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Conciencia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre conciencia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -176,7 +176,7 @@
 
 ### etiquetas/conspiraciones/index.html
 - Palabras en contenido principal: 86 · Imágenes: 0 · Enlaces internos: 5
-- Title: Conspiraciones: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Conspiraciones | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -188,19 +188,19 @@
 
 ### etiquetas/credo-mutwa/index.html
 - Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
-- Title: Credo Mutwa: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Credo Mutwa | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre credo mutwa, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/diluvio-mesopotamico/index.html
 - Palabras en contenido principal: 295 · Imágenes: 0 · Enlaces internos: 15
-- Title: Diluvio mesopotámico: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Diluvio mesopotámico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre diluvio mesopotámico, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/dimensiones/index.html
 - Palabras en contenido principal: 133 · Imágenes: 0 · Enlaces internos: 7
-- Title: Dimensiones: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Dimensiones | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre dimensiones, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -218,27 +218,27 @@
 
 ### etiquetas/enki/index.html
 - Palabras en contenido principal: 519 · Imágenes: 0 · Enlaces internos: 27
-- Title: Enki: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Enki | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre enki, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/enlil/index.html
 - Palabras en contenido principal: 358 · Imágenes: 0 · Enlaces internos: 19
-- Title: Enlil: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Enlil | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/espiritualidad/index.html
 - Palabras en contenido principal: 290 · Imágenes: 0 · Enlaces internos: 17
-- Title: Espiritualidad: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Espiritualidad | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/extraterrestres/index.html
 - Palabras en contenido principal: 369 · Imágenes: 0 · Enlaces internos: 19
-- Title: Extraterrestres: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Extraterrestres | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/extraterrestres-enigmas/index.html
 - Palabras en contenido principal: 1290 · Imágenes: 0 · Enlaces internos: 69
@@ -248,7 +248,7 @@
 
 ### etiquetas/filosofia/index.html
 - Palabras en contenido principal: 515 · Imágenes: 0 · Enlaces internos: 27
-- Title: Filosofía: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Filosofía | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre filosofía, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -260,25 +260,25 @@
 
 ### etiquetas/geometria-sagrada/index.html
 - Palabras en contenido principal: 253 · Imágenes: 0 · Enlaces internos: 13
-- Title: Geometría sagrada: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Geometría sagrada | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/gobekli-tepe/index.html
 - Palabras en contenido principal: 127 · Imágenes: 0 · Enlaces internos: 7
-- Title: Göbekli Tepe: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Göbekli Tepe | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/hermetismo/index.html
 - Palabras en contenido principal: 283 · Imágenes: 0 · Enlaces internos: 15
-- Title: Hermetismo: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Hermetismo | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/inanna/index.html
 - Palabras en contenido principal: 136 · Imágenes: 0 · Enlaces internos: 7
-- Title: Inanna: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Inanna | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre inanna, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
@@ -290,15 +290,15 @@
 
 ### etiquetas/luna/index.html
 - Palabras en contenido principal: 221 · Imágenes: 0 · Enlaces internos: 11
-- Title: Luna: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Luna | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/marduk-tiamat/index.html
 - Palabras en contenido principal: 105 · Imágenes: 0 · Enlaces internos: 5
-- Title: Marduk y Tiamat: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Marduk y Tiamat | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre marduk y tiamat, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/matrix-simulacion/index.html
 - Palabras en contenido principal: 954 · Imágenes: 0 · Enlaces internos: 49
@@ -314,73 +314,73 @@
 
 ### etiquetas/mesopotamia/index.html
 - Palabras en contenido principal: 680 · Imágenes: 0 · Enlaces internos: 35
-- Title: Mesopotamia: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Mesopotamia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/mitologia-egipcia/index.html
 - Palabras en contenido principal: 582 · Imágenes: 0 · Enlaces internos: 31
-- Title: Mitología egipcia: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Mitología egipcia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/mitologia-griega/index.html
 - Palabras en contenido principal: 220 · Imágenes: 0 · Enlaces internos: 11
-- Title: Mitología griega: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Mitología griega | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología griega, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/mitologia-hitita/index.html
 - Palabras en contenido principal: 144 · Imágenes: 0 · Enlaces internos: 7
-- Title: Mitología hitita: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Mitología hitita | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología hitita, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/pakal-palenque/index.html
 - Palabras en contenido principal: 137 · Imágenes: 0 · Enlaces internos: 7
-- Title: Pakal y Palenque: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Pakal y Palenque | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pakal y palenque, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/pensamiento-critico/index.html
 - Palabras en contenido principal: 341 · Imágenes: 0 · Enlaces internos: 17
-- Title: Pensamiento crítico: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Pensamiento crítico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/poder-sociedades/index.html
 - Palabras en contenido principal: 57 · Imágenes: 0 · Enlaces internos: 3
-- Title: Poder y sociedades secretas: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Poder y sociedades secretas | La Tienda de Antigüedades
 - Meta description: Archivo temático sobre poder y sociedades secretas: investigaciones, fuentes, contexto y preguntas abiertas.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/psicologia-percepcion/index.html
 - Palabras en contenido principal: 215 · Imágenes: 0 · Enlaces internos: 11
-- Title: Psicología y percepción: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Psicología y percepción | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/pueblos-zulues/index.html
 - Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
-- Title: Pueblos zulúes: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Pueblos zulúes | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pueblos zulúes, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/sacsayhuaman/index.html
 - Palabras en contenido principal: 92 · Imágenes: 0 · Enlaces internos: 5
-- Title: Sacsayhuamán: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Sacsayhuamán | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/simulacion-matrix/index.html
 - Palabras en contenido principal: 490 · Imágenes: 0 · Enlaces internos: 25
-- Title: Simulación y Matrix: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Simulación y Matrix | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre simulación y matrix, sus fuentes, contexto y distintas interpretaciones.
-- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- Sin alertas automáticas.
 
 ### etiquetas/sumeria/index.html
 - Palabras en contenido principal: 574 · Imágenes: 0 · Enlaces internos: 31
-- Title: Sumeria: investigaciones y lecturas | La Tienda de Antigüedades
+- Title: Sumeria | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
