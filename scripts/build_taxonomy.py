@@ -131,8 +131,8 @@ def add_chips(html,slugs,tag_by_slug):
         f'<a class="tag-chip" href="/etiquetas/{s}/">{escape(tag_by_slug[s]["name"])}</a>' for s in slugs)
     block=f'{CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
     # Una sola zona de etiquetas por artículo, incluso si el HTML ya fue generado antes.
-    html = re.sub(r'<!-- TAXONOMY_CHIPS -->\\s*<div\\b[^>]*class=["'][^"']*article-tags[^"']*["'][^>]*>.*?</div>', "", html, flags=re.S)
-    html = re.sub(r'<div\\b[^>]*class=["'][^"']*article-tags[^"']*["'][^>]*>.*?</div>', "", html, flags=re.S)
+    html = re.sub(r'<!-- TAXONOMY_CHIPS -->\s*<div\b[^>]*class="[^"]*article-tags[^"]*"[^>]*>.*?</div>', "", html, flags=re.S)
+    html = re.sub(r'<div\b[^>]*class="[^"]*article-tags[^"]*"[^>]*>.*?</div>', "", html, flags=re.S)
     meta=re.search(r"""(?is)<p\b[^>]*class=["'][^"']*article-meta[^"']*["'][^>]*>.*?</p>""",html)
     if meta:
         return html[:meta.end()]+"\n"+block+html[meta.end():]
@@ -197,8 +197,8 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
 </script>"""
 def add_share_buttons(html):
     # Limpia cualquier versión anterior, marcada o no, antes de crear los dos controles.
-    html = re.sub(r'<!-- ARTICLE_SHARE_[^>]*-->\\s*', "", html)
-    html = re.sub(r'<section\\b[^>]*class=["'][^"']*article-share[^"']*["'][^>]*>.*?</section>', "", html, flags=re.S)
+    html = re.sub(r'<!-- ARTICLE_SHARE_[^>]*-->\s*', "", html)
+    html = re.sub(r'<section\b[^>]*class="[^"]*article-share[^"]*"[^>]*>.*?</section>', "", html, flags=re.S)
 
     def share_block(position, heading, note):
         marker = f"<!-- ARTICLE_SHARE_{position} -->"
