@@ -122,7 +122,7 @@ def add_chips(html,slugs,tag_by_slug):
     block=f'{CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
     if CHIPS in html:
         return re.sub(re.escape(CHIPS)+r".*?</div>",block,html,count=1,flags=re.S)
-    meta=re.search(r'(?is)<p\b[^>]*class=["'][^"']*article-meta[^"']*["'][^>]*>.*?</p>',html)
+    meta=re.search(r"""(?is)<p\b[^>]*class=["'][^"']*article-meta[^"']*["'][^>]*>.*?</p>""",html)
     if meta:
         return html[:meta.end()]+"\n"+block+html[meta.end():]
     article_end=html.lower().rfind("</article>")
