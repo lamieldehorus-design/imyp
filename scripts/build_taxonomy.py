@@ -26,21 +26,21 @@ VOCAB = [
 ("Inanna","inanna",["Inanna","Ereshkigal","Dumuzi"]),
 ("Marduk y Tiamat","marduk-tiamat",["Marduk","Tiamat","Enūma Eliš","Enuma Elish"]),
 ("Diluvio mesopotámico","diluvio-mesopotamico",["Atrahasis","Ziusudra","Utnapishtim","diluvio"]),
-("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","antiguas civilizaciones","Göbekli Tepe","Gobekli Tepe","Sacsayhuamán","Sacsayhuaman","Palenque","Pakal"]),
+("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","antiguas civilizaciones","Göbekli Tepe","Gobekli Tepe","Sacsayhuamán","Sacsayhuaman","Palenque","Pakal","ciudades antiguas"]),
 ("Luna","luna",["la Luna","lunar","fases lunares","Apollo"]),
 ("Simulación y Matrix","simulacion-matrix",["simulación","simulacion","Matrix","universo holográfico","holografía"]),
-("Conciencia","conciencia",["conciencia","consciencia"]),
-("Pensamiento crítico","pensamiento-critico",["pensamiento crítico","pensamiento critico","sesgo cognitivo","manipulación"]),
+("Conciencia","conciencia",["conciencia humana","estado de conciencia","estados de conciencia","conciencia colectiva","consciencia"]),
+("Pensamiento crítico","pensamiento-critico",["pensamiento crítico","pensamiento critico","sesgo cognitivo","evaluación de fuentes","contrastar fuentes"]),
 ("Chakras","chakras",["chakras","chakra"]),
 ("Astrología","astrologia",["astrología","astrologia","zodiaco","horóscopo"]),
 ("Geometría sagrada","geometria-sagrada",["geometría sagrada","geometria sagrada","flor de la vida","proporción áurea"]),
-("Conspiraciones","conspiraciones",["conspiración","conspiracion","falsa bandera","Operación Northwoods"]),
-("Extraterrestres","extraterrestres",["extraterrestre","extraterrestres","SETI","Chitauri"]),
-("Dimensiones","dimensiones",["dimensiones extra","dimensión","dimensiones","espacio-tiempo"]),
+("Conspiraciones","conspiraciones",["teoría de la conspiración","teorías de conspiración","falsa bandera","Operación Northwoods"]),
+("Extraterrestres","extraterrestres",["inteligencia extraterrestre","vida extraterrestre","civilización extraterrestre","SETI","Chitauri"]),
+("Dimensiones","dimensiones",["dimensiones extra","dimensión superior","dimensiones superiores","otras dimensiones","realidad multidimensional"]),
 ("Hermetismo","hermetismo",["hermetismo","Corpus Hermeticum","Hermes Trismegisto"]),
 ("Espiritualidad","espiritualidad",["espiritualidad","karma","reencarnación","meditación"]),
-("Filosofía","filosofia",["filosofía","filosofia","libre albedrío","determinismo","Platón"]),
-("Psicología y percepción","psicologia-percepcion",["psicología","psicologia","percepción","percepcion","memoria","disonancia cognitiva"]),
+("Filosofía","filosofia",["libre albedrío","determinismo","Platón","alegoría de la caverna","teoría del conocimiento"]),
+("Psicología y percepción","psicologia-percepcion",["sesgo cognitivo","disonancia cognitiva","ceguera por falta de atención","percepción selectiva","memoria de trabajo","procesamiento perceptivo"]),
 ("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
 ("Pakal y Palenque","pakal-palenque",["Pakal","Palenque","K’inich Janaab’"]),
 ("Sacsayhuamán","sacsayhuaman",["Sacsayhuamán","Sacsayhuaman"]),
@@ -91,7 +91,7 @@ def vocabulary():
             seen.add(slug)
     for name,slug,aliases in CATEGORY_TAGS.values():
         if slug not in seen:
-            result.append({"name":name,"slug":slug,"aliases":aliases,"description":f"Archivo temático sobre {name.lower()}: investigaciones, fuentes, contexto y preguntas abiertas."})
+            result.append({"name":name,"slug":slug,"aliases":[],"description":f"Archivo temático sobre {name.lower()}: investigaciones, fuentes, contexto y preguntas abiertas."})
             seen.add(slug)
     return result
 def matches(html, tag):
