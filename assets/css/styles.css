@@ -846,15 +846,41 @@ body.home-page .human-panorama img{
 @media(max-width:650px){.taxonomy-grid,.taxonomy-tag-index{grid-template-columns:1fr}.tag-ticker-track{gap:16px}}
 
 
-/* Compartir investigaciones */
-.article-share{margin:34px 0 28px;padding:20px 0;border-block:1px solid var(--line)}
-.article-share-title{margin:0 0 13px;color:var(--ink);font-weight:750;font-size:1rem}
-.article-share-actions{display:flex;flex-wrap:wrap;gap:10px}
-.share-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #cbd8e1;border-radius:6px;background:#fff;color:#21465f;font:700 .9rem/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
-.share-button:hover,.share-button:focus-visible{background:#f0f6fa;border-color:#789bb2}
-.share-button:focus-visible{outline:3px solid #8bb9d5;outline-offset:2px}
-.share-whatsapp{border-color:#b8ddc2;color:#176b36}
-.share-instagram{border-color:#e3c5d7;color:#923d70}
-.share-facebook{border-color:#c5d4ec;color:#24539a}
-.share-copy{border-color:#cbd8e1;color:#334b5b}
-@media(max-width:520px){.article-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.share-button{width:100%;padding-inline:8px}}
+/* Compartir investigaciones · dos estaciones de lectura con acabado de vitrina */
+.article-share{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;
+  margin:30px 0;padding:20px 22px;
+  border:1px solid #d8c8ad;border-left:4px solid #a87943;border-radius:5px;
+  background:linear-gradient(115deg,#f8f3e9 0%,#fffdf8 72%);
+  box-shadow:0 7px 20px rgba(55,39,20,.055)
+}
+.article-share-top{margin-top:24px;margin-bottom:34px}
+.article-share-middle{margin-top:38px;margin-bottom:38px}
+.article-share-copy{min-width:0}
+.article-share-kicker{margin:0 0 5px!important;color:#9b6840!important;font:700 .62rem/1.4 system-ui,sans-serif!important;letter-spacing:.13em}
+.article-share-title{margin:0!important;color:#35291d!important;font:600 1.08rem/1.3 Georgia,serif!important}
+.article-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;
+  padding:10px 13px;border:1px solid #d7c9b3;border-radius:4px;
+  background:#fffefa;color:#4b3c2b;font:700 .82rem/1.15 system-ui,sans-serif;
+  cursor:pointer;box-shadow:0 2px 5px rgba(45,32,18,.045);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease
+}
+.share-button span{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:.9rem;font-weight:800}
+.share-button:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(45,32,18,.1);background:#fff}
+.share-button:focus-visible{outline:3px solid #b98b51;outline-offset:3px}
+.share-whatsapp{border-color:#c4d9c2;color:#27643c}
+.share-whatsapp span{background:#e7f2e5}
+.share-instagram{border-color:#e4c9d5;color:#8c4567}
+.share-instagram span{background:#f8eaf0}
+.share-facebook{border-color:#cbd6e8;color:#31588a}
+.share-facebook span{background:#eaf0fa}
+.share-copy{border-color:#d7c9b3;color:#75542e}
+.share-copy span{background:#f3eadb}
+@media(max-width:760px){
+  .article-share{grid-template-columns:1fr;gap:14px;padding:18px}
+  .article-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .share-button{width:100%;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.share-button{transition:none}.share-button:hover{transform:none}}
