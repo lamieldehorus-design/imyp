@@ -2,18 +2,6 @@
   "generated": "2026-12-14",
   "tags": [
     {
-      "name": "Simulación y Matrix",
-      "slug": "simulacion-matrix",
-      "aliases": [
-        "simulación",
-        "simulacion",
-        "Matrix",
-        "universo holográfico",
-        "holografía"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre simulación y matrix, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Mesopotamia",
       "slug": "mesopotamia",
       "aliases": [
@@ -25,18 +13,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Filosofía",
-      "slug": "filosofia",
-      "aliases": [
-        "libre albedrío",
-        "determinismo",
-        "Platón",
-        "alegoría de la caverna",
-        "teoría del conocimiento"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre filosofía, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Sumeria",
       "slug": "sumeria",
       "aliases": [
@@ -45,17 +21,6 @@
         "sumerios"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Astrología",
-      "slug": "astrologia",
-      "aliases": [
-        "astrología",
-        "astrologia",
-        "zodiaco",
-        "horóscopo"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Mitología egipcia",
@@ -71,6 +36,18 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Filosofía",
+      "slug": "filosofia",
+      "aliases": [
+        "libre albedrío",
+        "determinismo",
+        "Platón",
+        "alegoría de la caverna",
+        "teoría del conocimiento"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre filosofía, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Enki",
       "slug": "enki",
       "aliases": [
@@ -79,13 +56,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre enki, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Chakras",
-      "slug": "chakras",
+      "name": "Simulación y Matrix",
+      "slug": "simulacion-matrix",
       "aliases": [
-        "chakras",
-        "chakra"
+        "simulación",
+        "simulacion",
+        "Matrix",
+        "universo holográfico",
+        "holografía"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre simulación y matrix, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Anunnaki",
@@ -113,29 +93,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Pensamiento crítico",
-      "slug": "pensamiento-critico",
-      "aliases": [
-        "pensamiento crítico",
-        "pensamiento critico",
-        "sesgo cognitivo",
-        "evaluación de fuentes",
-        "contrastar fuentes"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Conspiraciones",
-      "slug": "conspiraciones",
-      "aliases": [
-        "teoría de la conspiración",
-        "teorías de conspiración",
-        "falsa bandera",
-        "Operación Northwoods"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Enlil",
       "slug": "enlil",
       "aliases": [
@@ -156,6 +113,18 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Pensamiento crítico",
+      "slug": "pensamiento-critico",
+      "aliases": [
+        "pensamiento crítico",
+        "pensamiento critico",
+        "sesgo cognitivo",
+        "evaluación de fuentes",
+        "contrastar fuentes"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Espiritualidad",
       "slug": "espiritualidad",
       "aliases": [
@@ -165,6 +134,16 @@
         "meditación"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Hermetismo",
+      "slug": "hermetismo",
+      "aliases": [
+        "hermetismo",
+        "Corpus Hermeticum",
+        "Hermes Trismegisto"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Diluvio mesopotámico",
@@ -178,27 +157,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre diluvio mesopotámico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Hermetismo",
-      "slug": "hermetismo",
+      "name": "Geometría sagrada",
+      "slug": "geometria-sagrada",
       "aliases": [
-        "hermetismo",
-        "Corpus Hermeticum",
-        "Hermes Trismegisto"
+        "geometría sagrada",
+        "geometria sagrada",
+        "flor de la vida",
+        "proporción áurea"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Psicología y percepción",
-      "slug": "psicologia-percepcion",
-      "aliases": [
-        "sesgo cognitivo",
-        "disonancia cognitiva",
-        "ceguera por falta de atención",
-        "percepción selectiva",
-        "memoria de trabajo",
-        "procesamiento perceptivo"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Luna",
@@ -212,15 +179,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Geometría sagrada",
-      "slug": "geometria-sagrada",
+      "name": "Psicología y percepción",
+      "slug": "psicologia-percepcion",
       "aliases": [
-        "geometría sagrada",
-        "geometria sagrada",
-        "flor de la vida",
-        "proporción áurea"
+        "sesgo cognitivo",
+        "disonancia cognitiva",
+        "ceguera por falta de atención",
+        "percepción selectiva",
+        "memoria de trabajo",
+        "procesamiento perceptivo"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Conciencia",
@@ -264,6 +233,26 @@
         "Gaia"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología griega, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Astrología",
+      "slug": "astrologia",
+      "aliases": [
+        "astrología",
+        "astrologia",
+        "zodiaco",
+        "horóscopo"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Chakras",
+      "slug": "chakras",
+      "aliases": [
+        "chakras",
+        "chakra"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Dimensiones",
@@ -328,6 +317,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre marduk y tiamat, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Conspiraciones",
+      "slug": "conspiraciones",
+      "aliases": [
+        "teoría de la conspiración",
+        "teorías de conspiración",
+        "falsa bandera",
+        "Operación Northwoods"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Sacsayhuamán",
       "slug": "sacsayhuaman",
       "aliases": [
@@ -349,9 +349,7 @@
       "category": "filosofia-existencia",
       "tags": [
         "simulacion-matrix",
-        "pensamiento-critico",
-        "filosofia",
-        "psicologia-percepcion"
+        "filosofia"
       ]
     },
     {
@@ -374,9 +372,7 @@
         "mesopotamia",
         "civilizaciones-antiguas",
         "luna",
-        "simulacion-matrix",
-        "astrologia",
-        "conspiraciones"
+        "astrologia"
       ]
     },
     {
@@ -385,7 +381,6 @@
       "tags": [
         "simulacion-matrix",
         "pensamiento-critico",
-        "conspiraciones",
         "psicologia-percepcion"
       ]
     },
@@ -394,7 +389,6 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conspiraciones",
         "espiritualidad"
       ]
     },
@@ -420,7 +414,6 @@
       "tags": [
         "simulacion-matrix",
         "pensamiento-critico",
-        "conspiraciones",
         "filosofia",
         "psicologia-percepcion"
       ]
@@ -429,9 +422,7 @@
       "slug": "como-saber-si-algo-es-verdad-pensamiento-critico-manipulacion",
       "category": "filosofia-existencia",
       "tags": [
-        "simulacion-matrix",
-        "pensamiento-critico",
-        "filosofia"
+        "pensamiento-critico"
       ]
     },
     {
@@ -478,7 +469,6 @@
       "tags": [
         "simulacion-matrix",
         "conciencia",
-        "chakras",
         "dimensiones"
       ]
     },
@@ -486,7 +476,6 @@
       "slug": "disonancia-cognitiva-por-que-defendemos-nuestras-creencias",
       "category": "mente-pensamiento-percepcion",
       "tags": [
-        "simulacion-matrix",
         "pensamiento-critico",
         "psicologia-percepcion"
       ]
@@ -506,9 +495,6 @@
       "tags": [
         "mesopotamia",
         "luna",
-        "simulacion-matrix",
-        "chakras",
-        "astrologia",
         "filosofia"
       ]
     },
@@ -521,8 +507,7 @@
         "sumeria",
         "mesopotamia",
         "marduk-tiamat",
-        "diluvio-mesopotamico",
-        "astrologia"
+        "diluvio-mesopotamico"
       ]
     },
     {
@@ -548,7 +533,6 @@
         "mesopotamia",
         "mitologia-egipcia",
         "diluvio-mesopotamico",
-        "civilizaciones-antiguas",
         "filosofia"
       ]
     },
@@ -560,7 +544,6 @@
         "mitologia-griega",
         "simulacion-matrix",
         "conciencia",
-        "conspiraciones",
         "dimensiones"
       ]
     },
@@ -569,9 +552,6 @@
       "category": "geometria-sagrada-simbolos",
       "tags": [
         "sumeria",
-        "simulacion-matrix",
-        "chakras",
-        "astrologia",
         "geometria-sagrada",
         "extraterrestres",
         "hermetismo"
@@ -582,9 +562,7 @@
       "category": "dioses-mitologias-seres-antiguos",
       "tags": [
         "mitologia-griega",
-        "mitologia-hitita",
-        "chakras",
-        "astrologia"
+        "mitologia-hitita"
       ]
     },
     {
@@ -616,9 +594,7 @@
       "category": "dioses-mitologias-seres-antiguos",
       "tags": [
         "mitologia-griega",
-        "mitologia-hitita",
-        "simulacion-matrix",
-        "astrologia"
+        "mitologia-hitita"
       ]
     },
     {
@@ -627,7 +603,6 @@
       "tags": [
         "mitologia-egipcia",
         "mitologia-griega",
-        "chakras",
         "hermetismo",
         "espiritualidad"
       ]
@@ -659,7 +634,6 @@
         "luna",
         "simulacion-matrix",
         "conciencia",
-        "chakras",
         "extraterrestres",
         "filosofia"
       ]
@@ -671,10 +645,7 @@
         "mesopotamia",
         "mitologia-egipcia",
         "luna",
-        "simulacion-matrix",
-        "conciencia",
-        "astrologia",
-        "filosofia"
+        "conciencia"
       ]
     },
     {
@@ -695,7 +666,6 @@
       "slug": "libre-albedrio-determinismo-responsabilidad-filosofia",
       "category": "filosofia-existencia",
       "tags": [
-        "pensamiento-critico",
         "filosofia"
       ]
     },
@@ -722,8 +692,7 @@
         "sumeria",
         "mesopotamia",
         "mitologia-egipcia",
-        "inanna",
-        "astrologia"
+        "inanna"
       ]
     },
     {
@@ -743,7 +712,6 @@
         "pueblos-zulues",
         "mitologia-egipcia",
         "civilizaciones-antiguas",
-        "astrologia",
         "extraterrestres",
         "gobekli-tepe",
         "pakal-palenque",
@@ -757,9 +725,6 @@
         "enki",
         "sumeria",
         "mitologia-egipcia",
-        "simulacion-matrix",
-        "chakras",
-        "astrologia",
         "hermetismo",
         "espiritualidad",
         "filosofia"
@@ -783,7 +748,6 @@
       "slug": "psicologia-masas-creencias-colectivas-influencia-social",
       "category": "mente-pensamiento-percepcion",
       "tags": [
-        "simulacion-matrix",
         "pensamiento-critico",
         "filosofia"
       ]
@@ -797,7 +761,6 @@
         "pueblos-zulues",
         "mitologia-egipcia",
         "civilizaciones-antiguas",
-        "simulacion-matrix",
         "extraterrestres",
         "espiritualidad",
         "pakal-palenque"
@@ -814,7 +777,6 @@
         "pueblos-zulues",
         "sumeria",
         "mesopotamia",
-        "astrologia",
         "extraterrestres"
       ]
     },
@@ -823,10 +785,8 @@
       "category": "conocimiento-oculto-esoterismo",
       "tags": [
         "mitologia-egipcia",
-        "simulacion-matrix",
         "astrologia",
         "geometria-sagrada",
-        "conspiraciones",
         "hermetismo",
         "filosofia"
       ]
@@ -842,8 +802,7 @@
         "mesopotamia",
         "inanna",
         "diluvio-mesopotamico",
-        "civilizaciones-antiguas",
-        "conspiraciones"
+        "civilizaciones-antiguas"
       ]
     },
     {
@@ -888,7 +847,6 @@
       "slug": "seti-busqueda-vida-extraterrestre-senales-tecnologicas",
       "category": "universo-extraterrestres-enigmas",
       "tags": [
-        "chakras",
         "extraterrestres"
       ]
     },
@@ -906,25 +864,16 @@
       "tags": [
         "anunnaki",
         "enki",
-        "sumeria",
         "mesopotamia",
-        "mitologia-egipcia",
-        "diluvio-mesopotamico",
-        "civilizaciones-antiguas",
-        "simulacion-matrix",
-        "chakras",
-        "filosofia"
+        "mitologia-egipcia"
       ]
     },
     {
       "slug": "vivimos-en-una-simulacion-universo-holografico-conciencia-realidad",
       "category": "matrix-realidad-simulacion",
       "tags": [
-        "luna",
         "simulacion-matrix",
         "pensamiento-critico",
-        "astrologia",
-        "conspiraciones",
         "filosofia"
       ]
     }
