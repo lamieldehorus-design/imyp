@@ -207,7 +207,7 @@ def main():
         cards="".join(f'<article class="taxonomy-card"><h2><a href="/publicaciones/{a["slug"]}/">{escape(a["title"])}</a></h2><p>{escape(a["description"])}</p><p class="taxonomy-meta"><a href="{a["category"]}">{escape(a["category_name"] or "Categoría")}</a></p></article>' for a in members)
         body=f'<p class="eyebrow">Archivo temático · {len(members)} investigaciones</p><h1>{escape(tag["name"])}</h1><p class="hero-lead">{escape(tag["description"])}</p><div class="taxonomy-grid">{cards}</div><p><a href="/etiquetas/">Explorar todas las etiquetas</a></p>'
         folder=TAG_ROOT/tag["slug"];folder.mkdir(parents=True,exist_ok=True)
-        page=page_shell(f'{tag["name"]}: investigaciones y lecturas | La Tienda de Antigüedades',tag["description"],f'/etiquetas/{tag["slug"]}/',body)
+        page=page_shell(f'{tag["name"]} | La Tienda de Antigüedades',tag["description"],f'/etiquetas/{tag["slug"]}/',body)
         page=page.replace("<!-- TAXONOMY_TICKER_SLOT -->",ticker)
         (folder/"index.html").write_text(page,encoding="utf-8")
         index_items.append(f'<li><a href="/etiquetas/{tag["slug"]}/">{escape(tag["name"])}</a> <span>({len(members)})</span><p>{escape(tag["description"])}</p></li>')
