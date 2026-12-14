@@ -806,3 +806,11 @@ body.home-page .human-panorama img{
 .cookie-notice button{min-height:44px;padding:10px 18px;border:0;border-radius:3px;background:#008b57;color:#fff;font:750 .9rem/1 system-ui,sans-serif;cursor:pointer}
 .cookie-notice button:hover{background:#006b43}
 @media(max-width:650px){.cookie-notice{left:10px;right:10px;bottom:10px;display:block;padding:19px}.cookie-notice-actions{margin-top:14px}.cookie-notice button{width:100%}.footer-site-nav,.footer-legal-nav{gap:12px}}
+
+.legal-page{max-width:860px;padding-block:clamp(48px,7vw,86px)}
+.legal-page h1{margin:0 0 24px;color:#123d2a;font:500 clamp(2.4rem,5vw,4rem)/1.08 Georgia,serif;letter-spacing:-.04em}
+.legal-page h2{margin:38px 0 10px;color:#123d2a;font:700 clamp(1.2rem,2.5vw,1.55rem)/1.25 Georgia,serif}
+.legal-page p,.legal-page li{color:#43594b;font-size:1.02rem;line-height:1.8}
+.legal-page ul{padding-left:24px}
+.legal-page li{margin-block:9px}
+.legal-page a{color:#00784b}
