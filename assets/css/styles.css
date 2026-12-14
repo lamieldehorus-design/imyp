@@ -506,7 +506,7 @@ a{color:#526d54}
 .site-header{display:flex!important;flex-direction:column!important;background:#f4f0e7!important;border-bottom:1px solid #9b805b!important}
 .site-header::before{
   content:"";display:block;width:100%;aspect-ratio:3/2;max-height:620px;
-  background-color:#21170f;background-image:url("/assets/img/tienda-antiguedades-header-1200.webp");
+  background-color:#21170f;background-image:image-set(url("/assets/img/tienda-antiguedades-header-1200.webp") 1x,url("/assets/img/tienda-antiguedades-header-1536.webp") 2x);
   background-position:center;background-repeat:no-repeat;background-size:contain;
 }
 .site-header .header-inner{width:min(1160px,calc(100% - 40px));min-height:66px!important}
@@ -541,11 +541,11 @@ a{color:#526d54}
 .storefront-cover .store-description{max-width:900px;margin:0;color:#454238;font:400 clamp(1.03rem,1.5vw,1.18rem)/1.85 Georgia,"Times New Roman",serif}
 .storefront-cover .store-signature{margin:22px 0 0;color:#a94736;font:700 .72rem/1.5 Arial,sans-serif;letter-spacing:.13em}
 @media(max-width:900px){
- .site-header::before{background-image:url("/assets/img/tienda-antiguedades-header-768.webp")}
+ .site-header::before{background-image:image-set(url("/assets/img/tienda-antiguedades-header-768.webp") 1x,url("/assets/img/tienda-antiguedades-header-1200.webp") 2x,url("/assets/img/tienda-antiguedades-header-1536.webp") 3x)}
  .site-header .header-inner{align-items:center}
 }
 @media(max-width:600px){
- .site-header::before{background-image:url("/assets/img/tienda-antiguedades-header-480.webp")}
+ .site-header::before{background-image:image-set(url("/assets/img/tienda-antiguedades-header-480.webp") 1x,url("/assets/img/tienda-antiguedades-header-768.webp") 2x,url("/assets/img/tienda-antiguedades-header-1200.webp") 3x)}
  .site-header .header-inner{width:calc(100% - 30px);padding-block:12px!important;flex-direction:row!important;align-items:center!important}
  .site-header nav{gap:10px 14px!important;justify-content:flex-end}
  .site-header nav a{font-size:.76rem!important}
