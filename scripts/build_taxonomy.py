@@ -21,7 +21,7 @@ MARK_CATEGORY = '<!-- GENERATED_CATEGORY_CATALOG -->'
 # Canonical label, slug, aliases. Aliases are grounded in the site's subject matter.
 VOCAB = [
  ("Anunnaki","anunnaki",["Anunnaki","Anunna"]),
- ("Enki","enki",["Enki","Ea"]),
+ ("Enki","enki",["Enki"]),
  ("Enlil","enlil",["Enlil"]),
  ("Credo Mutwa","credo-mutwa",["Credo Mutwa"]),
  ("Pueblos zulúes","pueblos-zulues",["zulú","zulúes","zulu","zulus"]),
@@ -81,7 +81,7 @@ def tag_matches(html):
     body = norm(text_only(re.search(r"(?is)<main\b.*?</main>",html).group(0) if re.search(r"(?is)<main\b.*?</main>",html) else html))
     found=[]
     for name,slug,aliases in VOCAB:
-        if any(norm(alias) in body for alias in aliases):
+        if any(re.search(r"(?<!\\w)" + re.escape(norm(alias)) + r"(?!\\w)", body) for alias in aliases):
             found.append(slug)
     return found
 def page_shell(title, desc, canonical, main, extra_head=""):
@@ -95,7 +95,7 @@ def page_shell(title, desc, canonical, main, extra_head=""):
 <link rel="stylesheet" href="/assets/css/styles.css">{extra_head}
 </head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="La Tienda de Antigüedades, inicio"><span class="brand-mark" aria-hidden="true">I·P</span><span>LA TIENDA DE ANTIGÜEDADES</span></a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/etiquetas/">Etiquetas</a><a href="/biblioteca/">Autores y libros</a></nav></div></header>
-{ticker_html([])}
+<!-- TAXONOMY_TICKER_SLOT -->
 <main id="contenido" class="container taxonomy-page">{main}</main>
 <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="/">LA TIENDA DE ANTIGÜEDADES</a><p>Investigación, contexto y preguntas abiertas.</p><small>VERITAS-SENSACION22@@-THOT</small></div></footer>
 </body></html>'''
@@ -166,11 +166,11 @@ def main():
         body=f'<p class="eyebrow">Archivo temático</p><h1>{escape(tag["name"])}</h1><p class="hero-lead">{escape(tag["description"])}</p><p>{len(members)} investigaciones vinculadas a esta etiqueta.</p><div class="taxonomy-grid">{cards}</div><p><a href="/etiquetas/">Ver todas las etiquetas</a></p>'
         folder=TAG_ROOT/tag["slug"];folder.mkdir(parents=True,exist_ok=True)
         page=page_shell(f'{tag["name"]}: investigaciones y lecturas | La Tienda de Antigüedades',tag["description"],f'/etiquetas/{tag["slug"]}/',body)
-        (folder/"index.html").write_text(add_statcounter(page),encoding="utf-8")
+        page = page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)\n        (folder/"index.html").write_text(add_statcounter(page),encoding="utf-8")
         tag_index.append(f'<li><a href="/etiquetas/{tag["slug"]}/">{escape(tag["name"])}</a> <span>({len(members)})</span><p>{escape(tag["description"])}</p></li>')
     index_body='<p class="eyebrow">Índice de navegación</p><h1>Explorar por etiquetas</h1><p class="hero-lead">Un vocabulario temático para recorrer las investigaciones por nombres, culturas, ideas y preguntas compartidas.</p><ul class="taxonomy-tag-index">'+"".join(tag_index)+"</ul>"
     index_page=page_shell("Índice de etiquetas | La Tienda de Antigüedades","Explorá todas las etiquetas temáticas y encontrá investigaciones relacionadas por nombres, culturas, ideas y preguntas.", "/etiquetas/",index_body)
-    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
+    index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)\n    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
     # Global ticker on every existing HTML page. Homepage ticker follows the hero, all others follow header.
     for p in sorted(ROOT.rglob("*.html")):
         if ".git" in p.parts or "reports" in p.parts or p.is_relative_to(TAG_ROOT): continue
