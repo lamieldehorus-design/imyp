@@ -107,7 +107,7 @@
   function startTimer() {
     stopTimer();
     if (pausedByUser || hovered || focused || reduceMotion.matches || document.hidden) return;
-    timer = window.setInterval(() => show(active + 1), 5000);
+    timer = window.setInterval(() => show(active + 1), 3000);
   }
 
   function restartTimer() {
