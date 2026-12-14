@@ -189,12 +189,12 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
 </script>"""
 def add_share_buttons(html):
     # Limpia la versión anterior para que la regeneración nunca duplique controles.
-    html = re.sub(r"<!-- ARTICLE_SHARE_BUTTONS -->\\s*<section class=\"article-share\".*?</section>", "", html, flags=re.S)
-    html = re.sub(r"<!-- ARTICLE_SHARE_(?:TOP|MIDDLE) -->\\s*<section class=\"article-share[^\"]*\".*?</section>", "", html, flags=re.S)
+    html = re.sub(r"<!-- ARTICLE_SHARE_BUTTONS -->\s*<section class=\"article-share\".*?</section>", "", html, flags=re.S)
+    html = re.sub(r"<!-- ARTICLE_SHARE_(?:TOP|MIDDLE) -->\s*<section class=\"article-share[^\"]*\".*?</section>", "", html, flags=re.S)
 
     def share_block(position, heading, note):
         marker = f"<!-- ARTICLE_SHARE_{position} -->"
-        return marker + f\'''<section class="article-share article-share-{position.lower()}" aria-label="Compartir esta investigación">
+        return marker + f'''<section class="article-share article-share-{position.lower()}" aria-label="Compartir esta investigación">
   <div class="article-share-copy">
     <p class="article-share-kicker">{note}</p>
     <p class="article-share-title">{heading}</p>
@@ -205,37 +205,37 @@ def add_share_buttons(html):
     <button type="button" class="share-button share-facebook" data-share-action="facebook"><span aria-hidden="true">f</span> Facebook</button>
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
-</section>\'''
+</section>'''
 
     article_start = html.lower().find("<article")
     article_end = html.lower().rfind("</article>")
     if article_start >= 0 and article_end > article_start:
         top = share_block("TOP", "Compartí esta investigación", "UNA IDEA INTERESANTE MERECE CIRCULAR")
         # La primera barra queda junto a la presentación, antes de comenzar la lectura.
-        chips = re.search(r"(?is)<div\\b[^>]*class=[\"'][^\"']*article-tags[^\"']*[\"'][^>]*>.*?</div>", html[article_start:article_end])
+        chips = re.search(r"(?is)<div\b[^>]*class=[\"'][^\"']*article-tags[^\"']*[\"'][^>]*>.*?</div>", html[article_start:article_end])
         if chips:
             pos = article_start + chips.end()
         else:
-            meta = re.search(r"(?is)<p\\b[^>]*class=[\"'][^\"']*article-meta[^\"']*[\"'][^>]*>.*?</p>", html[article_start:article_end])
+            meta = re.search(r"(?is)<p\b[^>]*class=[\"'][^\"']*article-meta[^\"']*[\"'][^>]*>.*?</p>", html[article_start:article_end])
             pos = article_start + meta.end() if meta else article_start + len("<article>")
-        html = html[:pos] + "\\n" + top + html[pos:]
+        html = html[:pos] + "\n" + top + html[pos:]
 
         # La segunda barra aparece aproximadamente a mitad del recorrido, antes de una sección central.
         article_end = html.lower().rfind("</article>")
-        headings = list(re.finditer(r"(?i)<h2\\b", html[article_start:article_end]))
+        headings = list(re.finditer(r"(?i)<h2\b", html[article_start:article_end]))
         if headings:
             middle_heading = headings[len(headings)//2]
             pos = article_start + middle_heading.start()
         else:
-            paragraphs = list(re.finditer(r"(?i)<p\\b", html[article_start:article_end]))
+            paragraphs = list(re.finditer(r"(?i)<p\b", html[article_start:article_end]))
             pos = article_start + paragraphs[len(paragraphs)//2].start() if paragraphs else article_end
         middle = share_block("MIDDLE", "¿A quién le puede interesar esta lectura?", "SI TE DEJÓ PENSANDO, COMPARTILA")
-        html = html[:pos] + middle + "\\n" + html[pos:]
+        html = html[:pos] + middle + "\n" + html[pos:]
 
     if SHARE_SCRIPT_MARKER not in html:
         pos = html.lower().rfind("</body>")
         if pos >= 0:
-            html = html[:pos] + SHARE_SCRIPT + "\\n" + html[pos:]
+            html = html[:pos] + SHARE_SCRIPT + "\n" + html[pos:]
     return html
 
 def page_shell(title,desc,canonical,main,extra=""):
