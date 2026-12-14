@@ -500,3 +500,92 @@ a{color:#526d54}
 .trust-page li{padding:3px 0}
 .trust-page .trust-updated{color:#687684;font-size:.84rem}
 @media(max-width:600px){.footer-trust-links{width:100%;gap:10px 16px}.trust-page{padding-block:38px}.trust-page .trust-panel{padding:19px}}
+
+
+/* LA TIENDA DE ANTIGÜEDADES · identidad global y cabecera compartida */
+.site-header{display:flex!important;flex-direction:column!important;background:#f4f0e7!important;border-bottom:1px solid #9b805b!important}
+.site-header::before{
+  content:"";display:block;width:100%;aspect-ratio:3/2;max-height:620px;
+  background-color:#21170f;background-image:image-set(url("/assets/img/tienda-antiguedades-header-1200.webp") 1x,url("/assets/img/tienda-antiguedades-header-1536.webp") 2x);
+  background-position:center;background-repeat:no-repeat;background-size:contain;
+}
+.site-header .header-inner{width:min(1160px,calc(100% - 40px));min-height:66px!important}
+.site-header .brand{gap:0!important;font-size:0!important;letter-spacing:0!important}
+.site-header .brand-mark,.site-header .brand>span:not(.brand-mark){display:none!important}
+.site-header .brand::after{content:"LA TIENDA DE ANTIGÜEDADES";display:block;color:#392718;font:700 .9rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.075em}
+.site-header nav a{color:#46372a!important;font-family:Georgia,"Times New Roman",serif!important;font-size:.9rem!important}
+.site-header nav a:hover{color:#a94736!important}
+.site-footer .brand-footer{gap:0!important;font-size:0!important}
+.site-footer .brand-footer .brand-mark,.site-footer .brand-footer>span:not(.brand-mark){display:none!important}
+.site-footer .brand-footer::after{content:"LA TIENDA DE ANTIGÜEDADES";color:#292820;font:700 .8rem/1.2 Georgia,serif;letter-spacing:.06em}
+.category-hero{background:#eee7d9!important;border-bottom:1px solid #ad9672!important}
+.category-hero-inner{align-items:center}
+.category-plate{
+  padding:12px 12px 0!important;background:#352719!important;
+  border:1px solid #a88752!important;box-shadow:0 10px 28px rgba(39,25,12,.22),inset 0 0 0 3px rgba(219,181,111,.16)!important;
+}
+.category-photo-mat{border:1px solid #c19a5c;background:#21180f!important}
+.category-photo-mat img{filter:sepia(.18) saturate(.88) contrast(1.02)!important}
+.category-plate figcaption{padding:12px 8px 14px!important;color:#f1dfbd!important;font-family:Georgia,serif!important}
+.category-plate figcaption .plate-number{color:#e2b875!important}
+.category-plate figcaption a{color:#f0d19a!important}
+.category-copy .eyebrow::before{content:"VITRINA · ";color:#8a5b30}
+.category-copy .eyebrow{letter-spacing:.12em!important}
+.category-handnote{color:#92543c!important}
+.storefront-cover{
+  padding:clamp(34px,5vw,64px) 0;background:#f4f0e7;border-bottom:1px solid #c9c0b1;
+}
+.storefront-cover-inner{max-width:980px}
+.storefront-cover .eyebrow{margin:0 0 14px;color:#a94736;font:700 .68rem/1.5 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.storefront-cover h1{margin:0 0 18px;color:#292820;font:400 clamp(2.2rem,5vw,4rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.storefront-cover .store-description{max-width:900px;margin:0;color:#454238;font:400 clamp(1.03rem,1.5vw,1.18rem)/1.85 Georgia,"Times New Roman",serif}
+.storefront-cover .store-signature{margin:22px 0 0;color:#a94736;font:700 .72rem/1.5 Arial,sans-serif;letter-spacing:.13em}
+@media(max-width:900px){
+ .site-header::before{background-image:image-set(url("/assets/img/tienda-antiguedades-header-768.webp") 1x,url("/assets/img/tienda-antiguedades-header-1200.webp") 2x,url("/assets/img/tienda-antiguedades-header-1536.webp") 3x)}
+ .site-header .header-inner{align-items:center}
+}
+@media(max-width:600px){
+ .site-header::before{background-image:image-set(url("/assets/img/tienda-antiguedades-header-480.webp") 1x,url("/assets/img/tienda-antiguedades-header-768.webp") 2x,url("/assets/img/tienda-antiguedades-header-1200.webp") 3x)}
+ .site-header .header-inner{width:calc(100% - 30px);padding-block:12px!important;flex-direction:row!important;align-items:center!important}
+ .site-header nav{gap:10px 14px!important;justify-content:flex-end}
+ .site-header nav a{font-size:.76rem!important}
+ .site-header .brand::after{max-width:115px;font-size:.72rem;line-height:1.15}
+ .storefront-cover{padding-block:34px}
+ .storefront-cover h1{font-size:2.45rem}
+ .storefront-cover .store-description{font-size:1rem;line-height:1.75}
+}
+@media(prefers-reduced-motion:reduce){.category-plate,.category-photo-mat img{transition:none!important}}
+
+
+/* Quince vitrinas, una identidad compartida y una pieza visual propia por tema */
+.category-plate{position:relative!important}
+.category-plate::before{
+  content:var(--vitrine-label,"OBJETOS EN EXHIBICIÓN");
+  position:absolute;z-index:3;top:22px;left:22px;padding:7px 11px;
+  border:1px solid var(--vitrine-accent,#c19a5c);background:rgba(35,25,16,.88);
+  color:#f6e6c8;font:700 .58rem/1.2 Arial,sans-serif;letter-spacing:.13em;
+}
+.category-plate figcaption{border-top:1px solid rgba(220,184,119,.35)}
+.category-astrologia-alquimia-cosmos{--vitrine-accent:#c69b58;--vitrine-label:"VITRINA 01 · ASTROS Y ALQUIMIA"}
+.category-chakras-energia-cuerpo-sutil{--vitrine-accent:#a66a83;--vitrine-label:"VITRINA 02 · ENERGÍA Y CUERPO SUTIL"}
+.category-civilizaciones-antiguas-origenes{--vitrine-accent:#c18b4b;--vitrine-label:"VITRINA 03 · CIVILIZACIONES"}
+.category-conciencia-despertar{--vitrine-accent:#b6a36b;--vitrine-label:"VITRINA 04 · CONCIENCIA"}
+.category-conocimiento-oculto-esoterismo{--vitrine-accent:#9875a8;--vitrine-label:"VITRINA 05 · CONOCIMIENTO OCULTO"}
+.category-conspiraciones-falsa-bandera{--vitrine-accent:#a94736;--vitrine-label:"VITRINA 06 · PODER Y OPERACIONES"}
+.category-dimensiones-universo{--vitrine-accent:#6688a8;--vitrine-label:"VITRINA 07 · DIMENSIONES"}
+.category-dioses-mitologias-seres-antiguos{--vitrine-accent:#c39a55;--vitrine-label:"VITRINA 08 · DIOSES Y SERES"}
+.category-espiritualidad-evolucion-interior{--vitrine-accent:#8e9b72;--vitrine-label:"VITRINA 09 · ESPIRITUALIDAD"}
+.category-filosofia-existencia{--vitrine-accent:#9a8972;--vitrine-label:"VITRINA 10 · FILOSOFÍA"}
+.category-geometria-sagrada-simbolos{--vitrine-accent:#b39b60;--vitrine-label:"VITRINA 11 · GEOMETRÍA Y SÍMBOLOS"}
+.category-matrix-realidad-simulacion{--vitrine-accent:#5e9b75;--vitrine-label:"VITRINA 12 · MATRIX Y REALIDAD"}
+.category-mente-pensamiento-percepcion{--vitrine-accent:#7d91a2;--vitrine-label:"VITRINA 13 · MENTE Y PERCEPCIÓN"}
+.category-poder-elites-sociedades-secretas{--vitrine-accent:#a94736;--vitrine-label:"VITRINA 14 · ÉLITES Y SOCIEDADES"}
+.category-universo-extraterrestres-enigmas{--vitrine-accent:#7784b4;--vitrine-label:"VITRINA 15 · UNIVERSO Y ENIGMAS"}
+.category-hero .category-plate::after{
+  content:"";position:absolute;inset:5px;z-index:2;pointer-events:none;
+  border:1px solid rgba(220,184,119,.32);
+}
+@media(max-width:760px){
+ .category-plate::before{top:18px;left:18px;font-size:.52rem}
+ .category-plate::after{inset:5px}
+}
