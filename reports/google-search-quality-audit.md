@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 118
-- Páginas con incidencias: 52
+- Páginas HTML revisadas: 120
+- Páginas con incidencias: 53
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -73,7 +73,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/filosofia-existencia/index.html
-- Palabras en contenido principal: 1109 · Imágenes: 1 · Enlaces internos: 30
+- Palabras en contenido principal: 1199 · Imágenes: 1 · Enlaces internos: 37
 - Title: Filosofía y existencia: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Libertad, destino, identidad, verdad y sentido de la vida. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -313,13 +313,13 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/mesopotamia/index.html
-- Palabras en contenido principal: 680 · Imágenes: 0 · Enlaces internos: 35
+- Palabras en contenido principal: 715 · Imágenes: 0 · Enlaces internos: 37
 - Title: Mesopotamia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/mitologia-egipcia/index.html
-- Palabras en contenido principal: 582 · Imágenes: 0 · Enlaces internos: 31
+- Palabras en contenido principal: 658 · Imágenes: 0 · Enlaces internos: 35
 - Title: Mitología egipcia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -474,6 +474,12 @@
 - Meta description: De las coordenadas del espacio-tiempo a las dimensiones extra propuestas por algunas teorías físicas: conceptos, modelos y límites de la evidencia.
 - Sin alertas automáticas.
 
+### publicaciones/dinero-nos-cambia-compartir-deuda-y-supervivencia/index.html
+- Palabras en contenido principal: 1675 · Imágenes: 1 · Enlaces internos: 13
+- Title: ¿El dinero nos cambia? Compartir, deuda y supervivencia
+- Meta description: Una investigación sobre el origen del dinero, la deuda y cómo la lógica del precio puede transformar los vínculos, la generosidad y nuestra forma de relacionarnos.
+- Sin alertas automáticas.
+
 ### publicaciones/disonancia-cognitiva-por-que-defendemos-nuestras-creencias/index.html
 - Palabras en contenido principal: 3964 · Imágenes: 1 · Enlaces internos: 23
 - Title: Disonancia cognitiva: por qué defendemos nuestras creencias
@@ -546,6 +552,12 @@
 - Title: La Teogonía de Hesíodo: cómo nació el orden de los dioses griegos
 - Meta description: Un recorrido por la Teogonía, desde Caos y Gea hasta Zeus, para comprender cómo los griegos narraron el origen del cosmos y la autoridad divina.
 - Sin alertas automáticas.
+
+### publicaciones/historia-cien-dolares-cadena-deudas/index.html
+- Palabras en contenido principal: 1245 · Imágenes: 1 · Enlaces internos: 10
+- Title: Los 100 dólares mágicos: la historia que canceló una cadena de deudas
+- Meta description: Un viajero deja 100 dólares en un hotel y ese mismo billete recorre el pueblo pagando deudas hasta regresar al punto de partida. ¿Qué demuestra realmente esta historia?
+- **REVISAR:** No se detectó una sección de fuentes/referencias; comprobar manualmente.
 
 ### publicaciones/iniciacion-esoterica-misterios-antiguos-contexto-historico/index.html
 - Palabras en contenido principal: 3239 · Imágenes: 1 · Enlaces internos: 26

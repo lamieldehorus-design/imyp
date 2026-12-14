@@ -13,16 +13,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Sumeria",
-      "slug": "sumeria",
-      "aliases": [
-        "Sumeria",
-        "sumerio",
-        "sumerios"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Mitología egipcia",
       "slug": "mitologia-egipcia",
       "aliases": [
@@ -34,6 +24,16 @@
         "Ma'at"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Sumeria",
+      "slug": "sumeria",
+      "aliases": [
+        "Sumeria",
+        "sumerio",
+        "sumerios"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Filosofía",
@@ -473,6 +473,14 @@
       ]
     },
     {
+      "slug": "dinero-nos-cambia-compartir-deuda-y-supervivencia",
+      "category": "filosofia-existencia",
+      "tags": [
+        "mesopotamia",
+        "mitologia-egipcia"
+      ]
+    },
+    {
       "slug": "disonancia-cognitiva-por-que-defendemos-nuestras-creencias",
       "category": "mente-pensamiento-percepcion",
       "tags": [
@@ -595,6 +603,13 @@
       "tags": [
         "mitologia-griega",
         "mitologia-hitita"
+      ]
+    },
+    {
+      "slug": "historia-cien-dolares-cadena-deudas",
+      "category": "filosofia-existencia",
+      "tags": [
+        "mitologia-egipcia"
       ]
     },
     {
