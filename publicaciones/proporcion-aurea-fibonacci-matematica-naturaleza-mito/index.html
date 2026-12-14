@@ -41,7 +41,68 @@
 <h2>Una matemática hermosa no necesita ser una llave secreta</h2>
 <p>El número áureo merece interés por su definición, sus propiedades algebraicas, su relación con ciertas recurrencias y sus apariciones en modelos de crecimiento. No necesita ser presentado como una ley oculta que gobierna todo. Su atractivo aumenta cuando distinguimos los casos matemáticamente bien establecidos de las asociaciones culturales y las leyendas modernas.</p>
 <p>La pregunta fértil no es «¿dónde puedo encontrar phi en cualquier cosa?», sino «¿en qué sistemas aparece, bajo qué condiciones y qué mecanismo explica su aparición?». Ese cambio transforma una búsqueda de coincidencias en una investigación sobre geometría, crecimiento, historia y percepción estética.</p>
-<div class="article-note"><strong>Nota editorial:</strong> esta publicación distingue hechos documentados, interpretaciones, hipótesis y creencias. Las fuentes se ofrecen para que cada lector pueda revisar el contexto y formar su propio criterio.</div></article>
+<div class="article-note"><strong>Nota editorial:</strong> esta publicación distingue hechos documentados, interpretaciones, hipótesis y creencias. Las fuentes se ofrecen para que cada lector pueda revisar el contexto y formar su propio criterio.</div><!-- ARTICLE_SHARE_BUTTONS -->
+<section class="article-share" aria-label="Compartir esta investigación">
+  <p class="article-share-title">¿Te resultó interesante? Compartila.</p>
+  <div class="article-share-actions">
+    <button type="button" class="share-button share-whatsapp" data-share-action="whatsapp">WhatsApp</button>
+    <button type="button" class="share-button share-instagram" data-share-action="instagram">Instagram</button>
+    <button type="button" class="share-button share-facebook" data-share-action="facebook">Facebook</button>
+    <button type="button" class="share-button share-copy" data-share-action="copy">Copiar URL</button>
+  </div>
+</section>\n</article>
 <p class="article-back"><a href="/categorias/geometria-sagrada-simbolos/">← Volver a Geometría sagrada y símbolos</a></p></main>
 <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true">I·P</span><span>LA TIENDA DE ANTIGÜEDADES</span></a><p>Una idea abre una pregunta. La investigación le da contexto.</p><small>© <span id="year"></span> Imágenes y Postales</small></div></footer><script src="/assets/js/site.js" defer></script><script src="/assets/js/site-experience.js?v=20261214-1" defer></script>
-</body></html>
+<!-- ARTICLE_SHARE_SCRIPT -->
+<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: title, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>\n</body></html>
