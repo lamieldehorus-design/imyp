@@ -21,7 +21,7 @@ def main():
             if not (ROOT/"etiquetas"/slug/"index.html").exists(): errors.append(f"Archivo de etiqueta ausente: {slug}")
             if f'href="/etiquetas/{slug}/"' not in h: errors.append(f"Chip ausente {slug}: {p}")
     for cat in expected_categories:
-        p=ROOT/cat.strip("/")/"index.html"
+        p=ROOT/"categorias"/cat/"index.html"
         if not p.exists(): errors.append(f"Categoría inexistente: {cat}"); continue
         h=p.read_text(encoding="utf-8")
         if "GENERATED_CATEGORY_CATALOG" not in h: errors.append(f"Catálogo de categoría ausente: {cat}")
@@ -36,7 +36,7 @@ def main():
         expected={BASE+"/publicaciones/"+a["slug"]+"/" for a in articles}
         expected|={BASE+"/etiquetas/"}
         expected|={BASE+"/etiquetas/"+s+"/" for s in tags}
-        expected|={BASE+"/"+c.strip("/")+"/" for c in expected_categories}
+        expected|={BASE+"/categorias/"+c+"/" for c in expected_categories}
         for url in sorted(expected-urls): errors.append(f"URL ausente del sitemap: {url}")
     except Exception as exc: errors.append(f"Sitemap inválido: {exc}")
     print(f"Taxonomy QA: {len(articles)} publicaciones, {len(expected_categories)} categorías, {len(tags)} etiquetas.")
