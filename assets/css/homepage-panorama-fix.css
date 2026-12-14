@@ -24,3 +24,88 @@ body.home-page .site-header nav{min-width:0;flex-wrap:wrap;justify-content:flex-
   body.home-page .site-header nav{justify-content:flex-start;width:100%}
   body.home-page .human-panorama img{aspect-ratio:auto!important;object-fit:contain!important}
 }
+
+/* Acabado editorial del carrusel: una vitrina, no una fila de botones sueltos. */
+body.home-page .home-carousel{
+  position:relative;
+  margin-top:clamp(30px,4.5vw,54px)!important;
+  padding:clamp(24px,4vw,44px)!important;
+  border:1px solid #c9bda8;
+  border-top:3px solid #9b5738;
+  background:linear-gradient(145deg,#faf6ed 0%,#f1eadc 100%);
+  box-shadow:0 12px 30px rgba(54,39,22,.09);
+}
+body.home-page .home-carousel-heading{
+  align-items:flex-end;
+  gap:12px 24px;
+  padding-bottom:16px;
+}
+body.home-page .home-carousel-heading .eyebrow{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.15rem,2vw,1.55rem);
+  font-weight:600;
+  letter-spacing:.01em;
+  text-transform:none;
+  color:#342d22;
+}
+body.home-page .home-carousel-window{
+  min-height:250px;
+  padding:clamp(26px,4vw,42px) clamp(4px,2vw,20px) 30px;
+}
+body.home-page .home-slide{
+  max-width:920px;
+  animation:shopSlideIn .42s ease both;
+}
+body.home-page .home-slide h2{
+  text-wrap:balance;
+}
+body.home-page .home-carousel-controls{
+  justify-content:flex-end;
+  gap:12px;
+  padding-top:18px;
+}
+body.home-page .carousel-arrow{
+  width:44px;height:44px;
+  border:1px solid #8d795e;
+  background:#fffaf1;
+  color:#493b2b;
+  font-size:1.35rem;
+  transition:background .18s ease,transform .18s ease;
+}
+body.home-page .carousel-arrow:hover{
+  background:#e8dcc8;
+  transform:translateY(-2px);
+}
+body.home-page .carousel-dot{
+  width:10px;height:10px;
+  border:0;
+  background:#b8a88e;
+}
+body.home-page .carousel-dot[aria-current="true"]{
+  width:28px;background:#96502f;
+}
+body.home-page .carousel-pause{
+  min-height:42px;
+  padding:8px 16px;
+  border:1px solid #8d795e;
+  background:transparent;
+  color:#493b2b;
+  letter-spacing:.04em;
+}
+body.home-page .carousel-pause:hover{
+  background:#e8dcc8;
+}
+@keyframes shopSlideIn{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:760px){
+  body.home-page .home-carousel{padding:22px 18px!important}
+  body.home-page .home-carousel-heading{display:block}
+  body.home-page .home-carousel-window{min-height:310px;padding:26px 0}
+  body.home-page .home-carousel-controls{justify-content:center;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-page .home-slide{animation:none}
+  body.home-page .carousel-arrow{transition:none}
+}
