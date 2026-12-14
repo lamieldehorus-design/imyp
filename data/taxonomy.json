@@ -13,6 +13,18 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Relaciones humanas",
+      "slug": "relaciones-humanas",
+      "aliases": [
+        "relaciones humanas",
+        "vínculos",
+        "vinculos",
+        "generosidad",
+        "compartir"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Mitología egipcia",
       "slug": "mitologia-egipcia",
       "aliases": [
@@ -91,6 +103,20 @@
         "ciudades antiguas"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Dinero y economía",
+      "slug": "dinero-economia",
+      "aliases": [
+        "dinero",
+        "economía",
+        "economia",
+        "moneda",
+        "monedas",
+        "billete",
+        "billetes"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre dinero y economía, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Enlil",
@@ -255,6 +281,20 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Deuda y crédito",
+      "slug": "deuda-credito",
+      "aliases": [
+        "deuda",
+        "deudas",
+        "crédito",
+        "credito",
+        "acreedor",
+        "deudor",
+        "obligación de pago"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Dimensiones",
       "slug": "dimensiones",
       "aliases": [
@@ -287,6 +327,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre inanna, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Psicología social",
+      "slug": "psicologia-social",
+      "aliases": [
+        "psicología social",
+        "psicologia social",
+        "comportamiento social",
+        "conducta prosocial"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Mitología hitita",
       "slug": "mitologia-hitita",
       "aliases": [
@@ -317,17 +368,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre marduk y tiamat, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Conspiraciones",
-      "slug": "conspiraciones",
-      "aliases": [
-        "teoría de la conspiración",
-        "teorías de conspiración",
-        "falsa bandera",
-        "Operación Northwoods"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Sacsayhuamán",
       "slug": "sacsayhuaman",
       "aliases": [
@@ -337,10 +377,27 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Poder y sociedades secretas",
-      "slug": "poder-sociedades",
-      "aliases": [],
-      "description": "Archivo temático sobre poder y sociedades secretas: investigaciones, fuentes, contexto y preguntas abiertas."
+      "name": "Liquidez y circulación",
+      "slug": "liquidez-circulacion",
+      "aliases": [
+        "liquidez",
+        "circulación del dinero",
+        "circulacion del dinero",
+        "cadena de pagos",
+        "medio de pago"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre liquidez y circulación, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Conspiraciones",
+      "slug": "conspiraciones",
+      "aliases": [
+        "teoría de la conspiración",
+        "teorías de conspiración",
+        "falsa bandera",
+        "Operación Northwoods"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
     }
   ],
   "articles": [
@@ -405,7 +462,8 @@
       "slug": "circulos-poder-redes-influencia-instituciones-transparencia",
       "category": "poder-elites-sociedades-secretas",
       "tags": [
-        "poder-sociedades"
+        "dinero-economia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -415,14 +473,16 @@
         "simulacion-matrix",
         "pensamiento-critico",
         "filosofia",
-        "psicologia-percepcion"
+        "psicologia-percepcion",
+        "relaciones-humanas"
       ]
     },
     {
       "slug": "como-saber-si-algo-es-verdad-pensamiento-critico-manipulacion",
       "category": "filosofia-existencia",
       "tags": [
-        "pensamiento-critico"
+        "pensamiento-critico",
+        "relaciones-humanas"
       ]
     },
     {
@@ -477,7 +537,11 @@
       "category": "filosofia-existencia",
       "tags": [
         "mesopotamia",
-        "mitologia-egipcia"
+        "mitologia-egipcia",
+        "dinero-economia",
+        "deuda-credito",
+        "psicologia-social",
+        "relaciones-humanas"
       ]
     },
     {
@@ -485,7 +549,9 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "pensamiento-critico",
-        "psicologia-percepcion"
+        "psicologia-percepcion",
+        "dinero-economia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -494,7 +560,9 @@
       "tags": [
         "simulacion-matrix",
         "pensamiento-critico",
-        "filosofia"
+        "filosofia",
+        "dinero-economia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -541,7 +609,9 @@
         "mesopotamia",
         "mitologia-egipcia",
         "diluvio-mesopotamico",
-        "filosofia"
+        "filosofia",
+        "dinero-economia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -552,7 +622,8 @@
         "mitologia-griega",
         "simulacion-matrix",
         "conciencia",
-        "dimensiones"
+        "dimensiones",
+        "deuda-credito"
       ]
     },
     {
@@ -609,7 +680,12 @@
       "slug": "historia-cien-dolares-cadena-deudas",
       "category": "filosofia-existencia",
       "tags": [
-        "mitologia-egipcia"
+        "mitologia-egipcia",
+        "dinero-economia",
+        "deuda-credito",
+        "psicologia-social",
+        "relaciones-humanas",
+        "liquidez-circulacion"
       ]
     },
     {
@@ -619,7 +695,8 @@
         "mitologia-egipcia",
         "mitologia-griega",
         "hermetismo",
-        "espiritualidad"
+        "espiritualidad",
+        "relaciones-humanas"
       ]
     },
     {
@@ -681,14 +758,16 @@
       "slug": "libre-albedrio-determinismo-responsabilidad-filosofia",
       "category": "filosofia-existencia",
       "tags": [
-        "filosofia"
+        "filosofia",
+        "relaciones-humanas"
       ]
     },
     {
       "slug": "meditacion-atencion-historia-practicas-evidencia",
       "category": "espiritualidad-evolucion-interior",
       "tags": [
-        "espiritualidad"
+        "espiritualidad",
+        "relaciones-humanas"
       ]
     },
     {
@@ -707,7 +786,8 @@
         "sumeria",
         "mesopotamia",
         "mitologia-egipcia",
-        "inanna"
+        "inanna",
+        "relaciones-humanas"
       ]
     },
     {
@@ -742,7 +822,9 @@
         "mitologia-egipcia",
         "hermetismo",
         "espiritualidad",
-        "filosofia"
+        "filosofia",
+        "dinero-economia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -756,7 +838,7 @@
       "slug": "protocolo-investigar-conspiraciones-documentos-evidencia",
       "category": "conspiraciones-falsa-bandera",
       "tags": [
-        "conspiraciones"
+        "relaciones-humanas"
       ]
     },
     {
@@ -764,7 +846,9 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "pensamiento-critico",
-        "filosofia"
+        "filosofia",
+        "dinero-economia",
+        "psicologia-social"
       ]
     },
     {
@@ -778,6 +862,8 @@
         "civilizaciones-antiguas",
         "extraterrestres",
         "espiritualidad",
+        "dinero-economia",
+        "relaciones-humanas",
         "pakal-palenque"
       ]
     },
@@ -803,7 +889,8 @@
         "astrologia",
         "geometria-sagrada",
         "hermetismo",
-        "filosofia"
+        "filosofia",
+        "relaciones-humanas"
       ]
     },
     {
@@ -817,7 +904,8 @@
         "mesopotamia",
         "inanna",
         "diluvio-mesopotamico",
-        "civilizaciones-antiguas"
+        "civilizaciones-antiguas",
+        "dinero-economia"
       ]
     },
     {
@@ -862,7 +950,8 @@
       "slug": "seti-busqueda-vida-extraterrestre-senales-tecnologicas",
       "category": "universo-extraterrestres-enigmas",
       "tags": [
-        "extraterrestres"
+        "extraterrestres",
+        "relaciones-humanas"
       ]
     },
     {
@@ -880,7 +969,8 @@
         "anunnaki",
         "enki",
         "mesopotamia",
-        "mitologia-egipcia"
+        "mitologia-egipcia",
+        "deuda-credito"
       ]
     },
     {

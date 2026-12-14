@@ -1,6 +1,6 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 120
+- Páginas HTML revisadas: 125
 - Páginas con incidencias: 53
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
@@ -13,7 +13,7 @@
 - Sin alertas automáticas.
 
 ### categorias/africa-ancestral-pueblos-originarios/index.html
-- Palabras en contenido principal: 589 · Imágenes: 1 · Enlaces internos: 30
+- Palabras en contenido principal: 596 · Imágenes: 1 · Enlaces internos: 32
 - Title: África ancestral y pueblos originarios: historia, memoria y cosmologías | La Tienda de Antigüedades
 - Meta description: Investigaciones sobre los pueblos africanos, sus historias, lenguas, tradiciones orales, espiritualidad, cosmologías y conocimientos transmitidos entre generaciones.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -31,7 +31,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/civilizaciones-antiguas-origenes/index.html
-- Palabras en contenido principal: 1193 · Imágenes: 1 · Enlaces internos: 68
+- Palabras en contenido principal: 1204 · Imágenes: 1 · Enlaces internos: 71
 - Title: Civilizaciones antiguas y orígenes: mayas, Sumeria y mundos antiguos | La Tienda de Antigüedades
 - Meta description: Investigaciones sobre Sumeria, Egipto, el mundo maya, Palenque, Pakal, Göbekli Tepe y otras culturas antiguas. Historia, símbolos, arqueología y preguntas abiertas con fuentes.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -43,13 +43,13 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/conocimiento-oculto-esoterismo/index.html
-- Palabras en contenido principal: 749 · Imágenes: 1 · Enlaces internos: 28
+- Palabras en contenido principal: 755 · Imágenes: 1 · Enlaces internos: 30
 - Title: Conocimiento oculto y esoterismo: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Hermetismo, alquimia y simbolismo esotérico. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/conspiraciones-falsa-bandera/index.html
-- Palabras en contenido principal: 629 · Imágenes: 1 · Enlaces internos: 14
+- Palabras en contenido principal: 630 · Imágenes: 1 · Enlaces internos: 14
 - Title: Conspiraciones y operaciones de falsa bandera: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Operaciones de falsa bandera, inteligencia y controversias históricas. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -61,19 +61,19 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/dioses-mitologias-seres-antiguos/index.html
-- Palabras en contenido principal: 1634 · Imágenes: 1 · Enlaces internos: 101
+- Palabras en contenido principal: 1644 · Imágenes: 1 · Enlaces internos: 104
 - Title: Dioses, mitologías y seres antiguos: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Anunnaki, Enki, Enlil y mitos de la creación. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/espiritualidad-evolucion-interior/index.html
-- Palabras en contenido principal: 637 · Imágenes: 1 · Enlaces internos: 14
+- Palabras en contenido principal: 640 · Imágenes: 1 · Enlaces internos: 15
 - Title: Espiritualidad y evolución interior: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Alma, karma, reencarnación y trascendencia. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/filosofia-existencia/index.html
-- Palabras en contenido principal: 1199 · Imágenes: 1 · Enlaces internos: 37
+- Palabras en contenido principal: 1241 · Imágenes: 1 · Enlaces internos: 49
 - Title: Filosofía y existencia: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Libertad, destino, identidad, verdad y sentido de la vida. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -91,19 +91,19 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/mente-pensamiento-percepcion/index.html
-- Palabras en contenido principal: 1331 · Imágenes: 1 · Enlaces internos: 48
+- Palabras en contenido principal: 1355 · Imágenes: 1 · Enlaces internos: 55
 - Title: Mente, pensamiento y percepción: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Condicionamiento, subconsciente, memoria y percepción. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/poder-elites-sociedades-secretas/index.html
-- Palabras en contenido principal: 821 · Imágenes: 1 · Enlaces internos: 14
+- Palabras en contenido principal: 823 · Imágenes: 1 · Enlaces internos: 15
 - Title: Poder, élites y sociedades secretas: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Masonería, sociedades secretas, élites y control social. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/universo-extraterrestres-enigmas/index.html
-- Palabras en contenido principal: 881 · Imágenes: 1 · Enlaces internos: 28
+- Palabras en contenido principal: 888 · Imágenes: 1 · Enlaces internos: 30
 - Title: Universo, extraterrestres y enigmas: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Vida extraterrestre, antiguos astronautas y enigmas del universo. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -175,7 +175,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/conspiraciones/index.html
-- Palabras en contenido principal: 86 · Imágenes: 0 · Enlaces internos: 5
+- Palabras en contenido principal: 59 · Imágenes: 0 · Enlaces internos: 3
 - Title: Conspiraciones | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -190,6 +190,12 @@
 - Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
 - Title: Credo Mutwa | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre credo mutwa, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
+### etiquetas/deuda-credito/index.html
+- Palabras en contenido principal: 198 · Imágenes: 0 · Enlaces internos: 9
+- Title: Deuda y crédito | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/diluvio-mesopotamico/index.html
@@ -209,6 +215,12 @@
 - Title: Dimensiones y universo: investigaciones y lecturas | La Tienda de Antigüedades
 - Meta description: Archivo temático sobre dimensiones y universo: investigaciones, fuentes, contexto y preguntas abiertas.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+
+### etiquetas/dinero-economia/index.html
+- Palabras en contenido principal: 381 · Imágenes: 0 · Enlaces internos: 21
+- Title: Dinero y economía | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre dinero y economía, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
 
 ### etiquetas/dioses-mitologias/index.html
 - Palabras en contenido principal: 1006 · Imágenes: 0 · Enlaces internos: 53
@@ -283,9 +295,15 @@
 - Sin alertas automáticas.
 
 ### etiquetas/index.html
-- Palabras en contenido principal: 570 · Imágenes: 0 · Enlaces internos: 32
+- Palabras en contenido principal: 648 · Imágenes: 0 · Enlaces internos: 36
 - Title: Etiquetas e índices temáticos | La Tienda de Antigüedades
 - Meta description: Explorá todas las etiquetas y archivos temáticos de las investigaciones de La Tienda de Antigüedades.
+- Sin alertas automáticas.
+
+### etiquetas/liquidez-circulacion/index.html
+- Palabras en contenido principal: 69 · Imágenes: 0 · Enlaces internos: 3
+- Title: Liquidez y circulación | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre liquidez y circulación, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/luna/index.html
@@ -360,10 +378,22 @@
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
+### etiquetas/psicologia-social/index.html
+- Palabras en contenido principal: 142 · Imágenes: 0 · Enlaces internos: 7
+- Title: Psicología social | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
 ### etiquetas/pueblos-zulues/index.html
 - Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
 - Title: Pueblos zulúes | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pueblos zulúes, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
+### etiquetas/relaciones-humanas/index.html
+- Palabras en contenido principal: 613 · Imágenes: 0 · Enlaces internos: 35
+- Title: Relaciones humanas | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/sacsayhuaman/index.html
@@ -433,19 +463,19 @@
 - Sin alertas automáticas.
 
 ### publicaciones/circulos-poder-redes-influencia-instituciones-transparencia/index.html
-- Palabras en contenido principal: 2872 · Imágenes: 1 · Enlaces internos: 17
+- Palabras en contenido principal: 2873 · Imágenes: 1 · Enlaces internos: 18
 - Title: Cómo se organiza el poder: élites, redes de influencia e instituciones
 - Meta description: Una guía para estudiar concentración de poder, redes sociales e influencia institucional sin confundir evidencia estructural con acusaciones conspirativas.
 - Sin alertas automáticas.
 
 ### publicaciones/como-funciona-la-memoria-recuerdos-falsas-memorias-identidad/index.html
-- Palabras en contenido principal: 4199 · Imágenes: 1 · Enlaces internos: 26
+- Palabras en contenido principal: 4201 · Imágenes: 1 · Enlaces internos: 27
 - Title: Cómo funciona la memoria: recuerdos, falsas memorias e identidad
 - Meta description: ¿Recordamos el pasado tal como ocurrió? Cómo funciona la memoria, por qué cambia, cómo nacen falsas memorias y qué relación tiene con nuestra identidad.
 - Sin alertas automáticas.
 
 ### publicaciones/como-saber-si-algo-es-verdad-pensamiento-critico-manipulacion/index.html
-- Palabras en contenido principal: 3093 · Imágenes: 1 · Enlaces internos: 24
+- Palabras en contenido principal: 3095 · Imágenes: 1 · Enlaces internos: 25
 - Title: ¿Cómo saber si algo es verdad? Pensamiento crítico y manipulación
 - Meta description: Aprendé a evaluar información, reconocer sesgos, verificar fuentes y distinguir evidencia de opinión. Una guía de pensamiento crítico frente a la manipulación y la desinformación.
 - Sin alertas automáticas.
@@ -475,19 +505,19 @@
 - Sin alertas automáticas.
 
 ### publicaciones/dinero-nos-cambia-compartir-deuda-y-supervivencia/index.html
-- Palabras en contenido principal: 1675 · Imágenes: 1 · Enlaces internos: 13
+- Palabras en contenido principal: 1663 · Imágenes: 1 · Enlaces internos: 15
 - Title: ¿El dinero nos cambia? Compartir, deuda y supervivencia
 - Meta description: Una investigación sobre el origen del dinero, la deuda y cómo la lógica del precio puede transformar los vínculos, la generosidad y nuestra forma de relacionarnos.
 - Sin alertas automáticas.
 
 ### publicaciones/disonancia-cognitiva-por-que-defendemos-nuestras-creencias/index.html
-- Palabras en contenido principal: 3964 · Imágenes: 1 · Enlaces internos: 23
+- Palabras en contenido principal: 3969 · Imágenes: 1 · Enlaces internos: 25
 - Title: Disonancia cognitiva: por qué defendemos nuestras creencias
 - Meta description: Qué es la disonancia cognitiva, por qué justificamos decisiones y creencias, qué dice la psicología y cómo revisar nuestras propias contradicciones.
 - Sin alertas automáticas.
 
 ### publicaciones/el-poder-del-lenguaje-como-las-palabras-construyen-la-realidad/index.html
-- Palabras en contenido principal: 3890 · Imágenes: 1 · Enlaces internos: 22
+- Palabras en contenido principal: 3895 · Imágenes: 1 · Enlaces internos: 24
 - Title: El poder del lenguaje: cómo las palabras construyen nuestra percepción de la realidad
 - Meta description: Cómo el lenguaje influye en nuestra percepción: encuadres, metáforas, eufemismos, medios, política y relatividad lingüística. Ciencia, ejemplos y pensamiento crítico.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -511,13 +541,13 @@
 - Sin alertas automáticas.
 
 ### publicaciones/epopeya-gilgamesh-inundacion-inmortalidad-mesopotamia/index.html
-- Palabras en contenido principal: 4369 · Imágenes: 1 · Enlaces internos: 37
+- Palabras en contenido principal: 4374 · Imágenes: 1 · Enlaces internos: 39
 - Title: Gilgamesh: la búsqueda de la inmortalidad y el relato del gran diluvio
 - Meta description: Qué cuenta la epopeya mesopotámica de Gilgamesh sobre la amistad, la muerte, la memoria y las versiones antiguas del diluvio.
 - Sin alertas automáticas.
 
 ### publicaciones/expediente-rachel-richard-doty-nina-implantes-extraterrestres/index.html
-- Palabras en contenido principal: 2973 · Imágenes: 1 · Enlaces internos: 19
+- Palabras en contenido principal: 2976 · Imágenes: 1 · Enlaces internos: 20
 - Title: Rachel, la niña de siete años y los supuestos implantes extraterrestres: el expediente de Richard Doty | La Tienda de Antigüedades
 - Meta description: Qué cuenta Richard Doty sobre Rachel en Cosmic Disclosure: genialidad infantil, dos dispositivos atribuidos a especies ET y un experimento secreto. Fuentes, contexto y preguntas abiertas.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -554,13 +584,13 @@
 - Sin alertas automáticas.
 
 ### publicaciones/historia-cien-dolares-cadena-deudas/index.html
-- Palabras en contenido principal: 1245 · Imágenes: 1 · Enlaces internos: 10
+- Palabras en contenido principal: 1236 · Imágenes: 1 · Enlaces internos: 13
 - Title: Los 100 dólares mágicos: la historia que canceló una cadena de deudas
 - Meta description: Un viajero deja 100 dólares en un hotel y ese mismo billete recorre el pueblo pagando deudas hasta regresar al punto de partida. ¿Qué demuestra realmente esta historia?
 - **REVISAR:** No se detectó una sección de fuentes/referencias; comprobar manualmente.
 
 ### publicaciones/iniciacion-esoterica-misterios-antiguos-contexto-historico/index.html
-- Palabras en contenido principal: 3239 · Imágenes: 1 · Enlaces internos: 26
+- Palabras en contenido principal: 3241 · Imágenes: 1 · Enlaces internos: 27
 - Title: Iniciación y misterios antiguos: qué significaba acceder a un conocimiento reservado
 - Meta description: Una mirada histórica a los cultos mistéricos, los ritos de iniciación y la diferencia entre secreto religioso y conocimiento oculto moderno.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -596,13 +626,13 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/libre-albedrio-determinismo-responsabilidad-filosofia/index.html
-- Palabras en contenido principal: 3015 · Imágenes: 1 · Enlaces internos: 18
+- Palabras en contenido principal: 3017 · Imágenes: 1 · Enlaces internos: 19
 - Title: ¿Somos libres o estamos determinados? El viejo problema del libre albedrío
 - Meta description: Qué discuten las filosofías del determinismo, el compatibilismo y la libertad humana, y por qué la pregunta importa para la responsabilidad.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/meditacion-atencion-historia-practicas-evidencia/index.html
-- Palabras en contenido principal: 2870 · Imágenes: 1 · Enlaces internos: 18
+- Palabras en contenido principal: 2872 · Imágenes: 1 · Enlaces internos: 19
 - Title: Meditación: tradiciones, atención y qué puede decir la investigación científica
 - Meta description: Un recorrido por la diversidad histórica de la meditación y la evidencia sobre atención, estrés y bienestar, sin promesas universales.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -614,7 +644,7 @@
 - Sin alertas automáticas.
 
 ### publicaciones/nergal-ereshkigal-dos-versiones-reino-inframundo/index.html
-- Palabras en contenido principal: 3131 · Imágenes: 1 · Enlaces internos: 18
+- Palabras en contenido principal: 3133 · Imágenes: 1 · Enlaces internos: 19
 - Title: Nergal y Ereshkigal: dos versiones del mito y el poder del inframundo
 - Meta description: Dos versiones acadias, separadas por siglos, cuentan cómo Nergal llegó al trono del inframundo. Fuentes, tablillas y diferencias del mito.
 - Sin alertas automáticas.
@@ -632,7 +662,7 @@
 - Sin alertas automáticas.
 
 ### publicaciones/pesaje-corazon-maat-juicio-osiris-egipto/index.html
-- Palabras en contenido principal: 2873 · Imágenes: 1 · Enlaces internos: 20
+- Palabras en contenido principal: 2878 · Imágenes: 1 · Enlaces internos: 22
 - Title: El pesaje del corazón en el antiguo Egipto: Ma'at, verdad y juicio
 - Meta description: Qué significaba el pesaje del corazón en el antiguo Egipto: Ma
 - Sin alertas automáticas.
@@ -644,19 +674,19 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/protocolo-investigar-conspiraciones-documentos-evidencia/index.html
-- Palabras en contenido principal: 2939 · Imágenes: 1 · Enlaces internos: 18
+- Palabras en contenido principal: 2940 · Imágenes: 1 · Enlaces internos: 18
 - Title: Cómo investigar una conspiración: documentos, fuentes y pruebas que resisten
 - Meta description: Un método práctico para investigar hipótesis de coordinación secreta: autenticidad documental, cronología, corroboración y explicaciones alternativas.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/psicologia-masas-creencias-colectivas-influencia-social/index.html
-- Palabras en contenido principal: 4377 · Imágenes: 1 · Enlaces internos: 23
+- Palabras en contenido principal: 4382 · Imágenes: 1 · Enlaces internos: 25
 - Title: Psicología de las masas: cómo se forman las creencias colectivas
 - Meta description: ¿Por qué pensamos y actuamos distinto en grupo? Psicología de las masas, conformidad, identidad social, obediencia, propaganda y pensamiento crítico.
 - Sin alertas automáticas.
 
 ### publicaciones/pueblos-zulu-origen-historia-religion-tradiciones-orales/index.html
-- Palabras en contenido principal: 2662 · Imágenes: 2 · Enlaces internos: 25
+- Palabras en contenido principal: 2667 · Imágenes: 2 · Enlaces internos: 27
 - Title: Los pueblos zulúes: origen, historia, creencias, lengua y tradiciones orales
 - Meta description: Quiénes son los zulúes: pueblos Nguni, formación del reino, Shaka, tradición oral, izibongo, antepasados, sangomas y cambios bajo el colonialismo.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -668,13 +698,13 @@
 - Sin alertas automáticas.
 
 ### publicaciones/que-es-el-hermetismo-origenes-corpus-hermeticum/index.html
-- Palabras en contenido principal: 2178 · Imágenes: 1 · Enlaces internos: 17
+- Palabras en contenido principal: 2180 · Imágenes: 1 · Enlaces internos: 18
 - Title: Qué es el hermetismo: origen, Hermes Trismegisto y textos
 - Meta description: Qué es el hermetismo, quién fue Hermes Trismegisto y qué dicen los textos herméticos. Origen greco-egipcio, Corpus Hermeticum y su recepción histórica.
 - Sin alertas automáticas.
 
 ### publicaciones/que-fue-sumeria-ciudades-escritura-cuneiforme/index.html
-- Palabras en contenido principal: 3444 · Imágenes: 1 · Enlaces internos: 30
+- Palabras en contenido principal: 3447 · Imágenes: 1 · Enlaces internos: 31
 - Title: Qué fue Sumeria: ciudades, escritura cuneiforme y vida antigua
 - Meta description: Qué fue Sumeria, dónde se desarrolló, cómo crecieron ciudades como Uruk y qué sabemos de la escritura cuneiforme y la vida en la antigua Mesopotamia.
 - Sin alertas automáticas.
@@ -698,7 +728,7 @@
 - Sin alertas automáticas.
 
 ### publicaciones/seti-busqueda-vida-extraterrestre-senales-tecnologicas/index.html
-- Palabras en contenido principal: 2898 · Imágenes: 1 · Enlaces internos: 20
+- Palabras en contenido principal: 2900 · Imágenes: 1 · Enlaces internos: 21
 - Title: SETI: cómo se busca vida inteligente más allá de la Tierra
 - Meta description: Qué buscan los programas SETI, cómo se investigan señales tecnológicas y por qué un fenómeno inexplicado no equivale a una visita extraterrestre.
 - Sin alertas automáticas.
@@ -710,7 +740,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/tres-grandes-mentiras-evolucion-velocidad-luz-conservacion-energia/index.html
-- Palabras en contenido principal: 4429 · Imágenes: 1 · Enlaces internos: 34
+- Palabras en contenido principal: 4432 · Imágenes: 1 · Enlaces internos: 35
 - Title: Las tres grandes mentiras sobre la realidad: evolución humana, velocidad de la luz y energía
 - Meta description: ¿Y si el origen humano incluyera una intervención genética deliberada? Investigamos la hipótesis de los Anunnaki, los relatos mesopotámicos y los límites de la evidencia, junto con dos grandes preguntas de la física.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
