@@ -690,3 +690,97 @@ body.home-page .site-header::before{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .home-carousel *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* LA TIENDA · cabecera visual única, centrada y adaptable en todas las URLs.
+   La imagen mantiene su proporción original 3:2, sin recortes ni desplazamientos laterales. */
+.site-header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%;
+  overflow:visible;
+}
+.site-header::before{
+  content:""!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  background-color:#21170f!important;
+  background-image:url("/assets/img/tienda-antiguedades-header-1536.webp")!important;
+  background-position:50% 50%!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+}
+@media(max-width:1200px){
+  .site-header::before{
+    background-image:url("/assets/img/tienda-antiguedades-header-1200.webp")!important;
+  }
+}
+@media(max-width:767px){
+  .site-header::before{
+    background-image:url("/assets/img/tienda-antiguedades-header-768.webp")!important;
+  }
+}
+@media(max-width:520px){
+  .site-header::before{
+    background-image:url("/assets/img/tienda-antiguedades-header-480.webp")!important;
+  }
+}
+.site-header .header-inner{
+  width:min(1160px,calc(100% - 40px))!important;
+  max-width:1160px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box;
+}
+.site-header .brand{
+  flex:0 1 auto;
+  min-width:0;
+}
+.site-header .brand::after{
+  max-width:none;
+  white-space:normal;
+}
+@media(max-width:600px){
+  .site-header .header-inner{
+    width:calc(100% - 30px)!important;
+  }
+}
+/* En portada, el título va antes de la imagen; se oculta solo el fondo del header
+   y se saca la imagen del contenedor editorial para centrarla en el viewport. */
+body.home-page .site-header::before{display:none!important}
+body.home-page .human-panorama{
+  position:relative!important;
+  display:block!important;
+  width:100vw!important;
+  max-width:none!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+body.home-page .human-panorama picture{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto!important;
+}
+body.home-page .human-panorama img{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  margin:0 auto!important;
+}
