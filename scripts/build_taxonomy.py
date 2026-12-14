@@ -166,10 +166,12 @@ def main():
         body=f'<p class="eyebrow">Archivo temático</p><h1>{escape(tag["name"])}</h1><p class="hero-lead">{escape(tag["description"])}</p><p>{len(members)} investigaciones vinculadas a esta etiqueta.</p><div class="taxonomy-grid">{cards}</div><p><a href="/etiquetas/">Ver todas las etiquetas</a></p>'
         folder=TAG_ROOT/tag["slug"];folder.mkdir(parents=True,exist_ok=True)
         page=page_shell(f'{tag["name"]}: investigaciones y lecturas | La Tienda de Antigüedades',tag["description"],f'/etiquetas/{tag["slug"]}/',body)
-        page = page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)\n        (folder/"index.html").write_text(add_statcounter(page),encoding="utf-8")
+        page = page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)
+        (folder/"index.html").write_text(add_statcounter(page),encoding="utf-8")
         tag_index.append(f'<li><a href="/etiquetas/{tag["slug"]}/">{escape(tag["name"])}</a> <span>({len(members)})</span><p>{escape(tag["description"])}</p></li>')
     index_body='<p class="eyebrow">Índice de navegación</p><h1>Explorar por etiquetas</h1><p class="hero-lead">Un vocabulario temático para recorrer las investigaciones por nombres, culturas, ideas y preguntas compartidas.</p><ul class="taxonomy-tag-index">'+"".join(tag_index)+"</ul>"
-    index_page=page_shell("Índice de etiquetas | La Tienda de Antigüedades","Explorá todas las etiquetas temáticas y encontrá investigaciones relacionadas por nombres, culturas, ideas y preguntas.", "/etiquetas/",index_body)
+    index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)
+    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
     index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)\n    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
     # Global ticker on every existing HTML page. Homepage ticker follows the hero, all others follow header.
     for p in sorted(ROOT.rglob("*.html")):
