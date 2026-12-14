@@ -41,6 +41,11 @@ VOCAB = [
 ("Espiritualidad","espiritualidad",["espiritualidad","karma","reencarnación","meditación"]),
 ("Filosofía","filosofia",["libre albedrío","determinismo","Platón","alegoría de la caverna","teoría del conocimiento"]),
 ("Psicología y percepción","psicologia-percepcion",["sesgo cognitivo","disonancia cognitiva","ceguera por falta de atención","percepción selectiva","memoria de trabajo","procesamiento perceptivo"]),
+("Dinero y economía","dinero-economia",["dinero","economía","economia","moneda","monedas","billete","billetes"]),
+("Deuda y crédito","deuda-credito",["deuda","deudas","crédito","credito","acreedor","deudor","obligación de pago"]),
+("Psicología social","psicologia-social",["psicología social","psicologia social","comportamiento social","conducta prosocial"]),
+("Relaciones humanas","relaciones-humanas",["relaciones humanas","vínculos","vinculos","generosidad","compartir"]),
+("Liquidez y circulación","liquidez-circulacion",["liquidez","circulación del dinero","circulacion del dinero","cadena de pagos","medio de pago"]),
 ("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
 ("Pakal y Palenque","pakal-palenque",["Pakal","Palenque","K’inich Janaab’"]),
 ("Sacsayhuamán","sacsayhuaman",["Sacsayhuamán","Sacsayhuaman"]),
@@ -125,8 +130,9 @@ def add_chips(html,slugs,tag_by_slug):
     chips=' <span class="article-taxonomy-label">Etiquetas:</span> '+" ".join(
         f'<a class="tag-chip" href="/etiquetas/{s}/">{escape(tag_by_slug[s]["name"])}</a>' for s in slugs)
     block=f'{CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
-    if CHIPS in html:
-        return re.sub(re.escape(CHIPS)+r".*?</div>",block,html,count=1,flags=re.S)
+    # Una sola zona de etiquetas por artículo, incluso si el HTML ya fue generado antes.
+    html = re.sub(r'<!-- TAXONOMY_CHIPS -->\\s*<div\\b[^>]*class=["'][^"']*article-tags[^"']*["'][^>]*>.*?</div>', "", html, flags=re.S)
+    html = re.sub(r'<div\\b[^>]*class=["'][^"']*article-tags[^"']*["'][^>]*>.*?</div>', "", html, flags=re.S)
     meta=re.search(r"""(?is)<p\b[^>]*class=["'][^"']*article-meta[^"']*["'][^>]*>.*?</p>""",html)
     if meta:
         return html[:meta.end()]+"\n"+block+html[meta.end():]
@@ -190,9 +196,9 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
 });
 </script>"""
 def add_share_buttons(html):
-    # Limpia la versión anterior para que la regeneración nunca duplique controles.
-    html = re.sub(r"<!-- ARTICLE_SHARE_BUTTONS -->\s*<section class=\"article-share\".*?</section>", "", html, flags=re.S)
-    html = re.sub(r"<!-- ARTICLE_SHARE_(?:TOP|MIDDLE) -->\s*<section class=\"article-share[^\"]*\".*?</section>", "", html, flags=re.S)
+    # Limpia cualquier versión anterior, marcada o no, antes de crear los dos controles.
+    html = re.sub(r'<!-- ARTICLE_SHARE_[^>]*-->\\s*', "", html)
+    html = re.sub(r'<section\\b[^>]*class=["'][^"']*article-share[^"']*["'][^>]*>.*?</section>', "", html, flags=re.S)
 
     def share_block(position, heading, note):
         marker = f"<!-- ARTICLE_SHARE_{position} -->"
