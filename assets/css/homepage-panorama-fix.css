@@ -109,3 +109,21 @@ body.home-page .carousel-pause:hover{
   body.home-page .home-slide{animation:none}
   body.home-page .carousel-arrow{transition:none}
 }
+
+
+/* Última capa de seguridad: imagen de portada centrada en el viewport, nunca en el container. */
+body.home-page .human-panorama{
+  width:100vw!important;
+  max-width:none!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;
+}
+body.home-page .human-panorama img{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  margin:0 auto!important;
+}
