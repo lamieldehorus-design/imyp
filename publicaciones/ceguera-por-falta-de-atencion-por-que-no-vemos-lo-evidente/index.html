@@ -48,6 +48,8 @@
 
 
 
+
+
 <p class="lead">Estás mirando una escena. Tenés los ojos abiertos. La luz llega, los objetos están delante tuyo y, sin embargo, algo importante puede pasar sin que lo adviertas. No porque seas distraído por naturaleza ni porque tus ojos hayan dejado de funcionar, sino porque tu atención está ocupada en otra cosa.</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20anatomy%20of%20the%20brain.%20Wellcome%20L0019330.jpg?width=1400" alt="Lámina anatómica histórica del cerebro realizada por Charles Bell, útil como referencia visual para una investigación sobre atención y percepción." loading="lazy" decoding="async"><figcaption>Charles Bell, 1823; Wellcome Collection, licencia CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:The_anatomy_of_the_brain._Wellcome_L0019330.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <p>La psicología estudia este fenómeno con el nombre de ceguera por falta de atención, o <em>inattentional blindness</em>. Una persona concentra sus recursos en una tarea y puede no advertir un objeto inesperado que aparece en su campo visual. El objeto puede ser visible, incluso llamativo, pero no llegar a formar parte de lo que la persona informa haber notado.</p>
@@ -97,6 +99,7 @@
 <p>Es tentador pensar que algunas personas son naturalmente más observadoras y otras viven distraídas. La investigación sobre diferencias individuales intenta examinar si ciertas capacidades o características predicen quién detectará un estímulo inesperado. Pero los resultados no permiten reducir el fenómeno a una clasificación simple entre personas «despiertas» y «despistadas».</p>
 <p>Una revisión publicada en 2024 por Daniel Simons, Connor Hults y Yifan Ding examinó estudios sobre diferencias individuales en ceguera por falta de atención. El trabajo identificó 38 registros que cumplían sus criterios y revisó las medidas utilizadas. Su existencia muestra que el campo investiga estas diferencias, pero también que las conclusiones dependen de cómo se define y mide la detección.</p>
 <p>La tarea y el contexto siguen siendo centrales. Una persona puede detectar un objeto inesperado en una actividad y no detectarlo en otra. La atención es dinámica: cambia con la dificultad, las instrucciones, la familiaridad, la motivación y el entorno.</p>
+
 
 
 
@@ -254,7 +257,61 @@ document.addEventListener("click", async function(event) {
 document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
-</script>\n<!-- ARTICLE_SHARE_SCRIPT -->
+</script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<!-- ARTICLE_SHARE_SCRIPT -->
 <script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");

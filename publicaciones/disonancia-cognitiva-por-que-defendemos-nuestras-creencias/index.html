@@ -48,6 +48,8 @@
 
 
 
+
+
 <p class="lead">Imaginá que descubrís información seria que contradice una idea que defendiste durante años. Podrías examinarla, cambiar de opinión o reconocer que todavía no sabés. Pero también podrías buscar rápidamente un motivo para descartarla, cuestionar a quien la presenta o encontrar una explicación que permita conservar intacta tu postura. ¿Por qué pasa eso?</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cognitive%20Dissonance.jpg?width=1400" alt="Ilustración contemporánea que representa el conflicto entre actitudes, creencias y comportamientos, núcleo del concepto de disonancia cognitiva." loading="lazy" decoding="async"><figcaption>Winterspirit28, 2016; licencia indicada en Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Cognitive_Dissonance.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <p>La psicología tiene un concepto para estudiar una parte de ese fenómeno: la disonancia cognitiva. La teoría no dice que toda persona rechace cualquier dato incómodo ni que cambiar de opinión sea imposible. Propone que ciertas contradicciones entre nuestras cogniciones, decisiones y conductas pueden generar malestar, y que ese malestar puede motivarnos a recuperar una sensación de coherencia.</p>
@@ -107,6 +109,7 @@
 <p>El sesgo de confirmación describe tendencias a buscar, interpretar o recordar información de manera favorable a nuestras creencias previas. El razonamiento motivado se refiere a cómo los objetivos que tenemos pueden orientar la evaluación de la información: a veces queremos llegar a una conclusión precisa; otras, queremos llegar a una conclusión determinada porque protege intereses, valores o identidad.</p>
 <p>La disonancia cognitiva, en cambio, se ocupa de la tensión que puede surgir cuando cogniciones o conductas relevantes entran en conflicto y de las respuestas que buscan reducirla. Puede contribuir a ciertas formas de razonamiento motivado, pero no explica todas. Tampoco todo sesgo de confirmación requiere que la persona esté sintiendo un malestar consciente.</p>
 <p>Una revisión de Flynn, Nyhan y Reifler sobre percepciones políticas erróneas examinó cómo las motivaciones direccionales pueden dificultar la corrección de creencias. Un estudio preregistrado publicado en <em>Cognition</em> en 2026 también encontró evidencia de razonamiento motivado en distintos temas, aunque las asociaciones con medidas de control cognitivo fueron pequeñas y dependieron del tipo de asunto. No hay una fórmula simple según la cual pensar más o tener mayor capacidad intelectual garantice escapar de los sesgos.</p>
+
 
 
 
@@ -273,7 +276,61 @@ document.addEventListener("click", async function(event) {
 document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
-</script>\n<!-- ARTICLE_SHARE_SCRIPT -->
+</script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<!-- ARTICLE_SHARE_SCRIPT -->
 <script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");

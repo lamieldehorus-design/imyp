@@ -415,7 +415,7 @@
 - Sin alertas automáticas.
 
 ### index.html
-- Palabras en contenido principal: 2529 · Imágenes: 1 · Enlaces internos: 167
+- Palabras en contenido principal: 2611 · Imágenes: 1 · Enlaces internos: 171
 - Title: La Tienda de Antigüedades | Historias, misterios y conocimientos olvidados
 - Meta description: Una historia de dioses, extraterrestres, imperios y conocimientos olvidados. Investigaciones sobre civilizaciones antiguas, símbolos, conciencia y la realidad.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.

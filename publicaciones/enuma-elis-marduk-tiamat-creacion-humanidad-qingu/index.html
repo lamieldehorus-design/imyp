@@ -67,6 +67,8 @@
 
 
 
+
+
 <p class="lead">En el poema babilónico Enūma Eliš, el mundo no aparece simplemente porque alguien pronuncia una palabra y todo comienza. Antes hay una crisis entre generaciones divinas, una guerra que amenaza con deshacer el orden y un dios que consigue convertirse en soberano después de derrotar a Tiamat. Pero el relato guarda una segunda pregunta, menos comentada cuando se habla solamente de monstruos y batallas: ¿para qué se crea a la humanidad? La respuesta es bastante concreta. Los seres humanos aparecen para asumir tareas que permitan a los dioses descansar. Y su origen no se atribuye a la sangre de Tiamat, sino a la de Qingu, el dios al que el propio relato responsabiliza por la rebelión.</p>
 <figure class="article-illustration">
 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Enuma%20Elish%20K.3473.jpg?width=1200" alt="Fragmento de una tablilla cuneiforme del poema babilónico Enūma Eliš, hallado en Nínive y conservado en el British Museum." loading="lazy" decoding="async">
@@ -95,6 +97,7 @@
 <p>La comparación con <a href="/publicaciones/epopeya-atrahasis-creacion-humanidad-diluvio-mesopotamia/">Atrahasis</a> es especialmente reveladora porque ambos poemas relacionan la creación humana con el trabajo divino, pero no cuentan exactamente lo mismo. En Atrahasis, los dioses que realizan las tareas pesadas se rebelan y la humanidad es creada para asumir esa carga. La formación humana combina arcilla con la carne y la sangre de una divinidad sacrificada, llamada We-ila en la tradición textual que suele citarse. En el Enūma Eliš, la sangre utilizada es la de Qingu, el jefe de la facción de Tiamat, y el episodio queda integrado en la exaltación de Marduk y la fundación del orden babilónico.</p>
 <p>Las semejanzas pueden señalar una tradición literaria compartida, reelaboraciones y motivos que circularon en Mesopotamia. Pero no autorizan a borrar las diferencias ni a afirmar que un poema sea una copia exacta del otro. La función narrativa de cada sacrificio cambia: Atrahasis explica una crisis laboral entre dioses y el origen de los humanos; Enūma Eliš incorpora la creación humana a una historia de victoria, legitimidad y supremacía divina.</p>
 <p>También cambia el lugar del diluvio. Atrahasis desarrolla extensamente el conflicto entre Enlil y la humanidad, las calamidades y la inundación. Enūma Eliš no es una versión alternativa del mismo relato del diluvio: su eje es la consolidación de Marduk y el orden del cosmos. Para seguir las diferencias entre los relatos mesopotámicos, también podés leer <a href="/publicaciones/epopeya-gilgamesh-inundacion-inmortalidad-mesopotamia/">la tablilla XI de Gilgamesh y la historia de Utnapishtim</a>.</p>
+
 
 
 
@@ -199,7 +202,61 @@ document.addEventListener("click", async function(event) {
 document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
-</script>\n<!-- ARTICLE_SHARE_SCRIPT -->
+</script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<!-- ARTICLE_SHARE_SCRIPT -->
 <script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
