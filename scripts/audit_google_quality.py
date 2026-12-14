@@ -88,15 +88,17 @@ def inspect(path):
     if is_post and not sources: issues.append(("REVISAR", "No se detectó una sección de fuentes/referencias; comprobar manualmente."))
     if title and len(title) > 70: issues.append(("REVISAR", "Título largo para revisar su presentación; no es un límite de Google."))
     if description and len(description) > 180: issues.append(("REVISAR", "Descripción larga para revisar su presentación; no es un límite de Google."))
-    return {"path": path.relative_to(ROOT).as_posix(), "title": title, "canonical": canon,
+    return {"path": path.relative_to(ROOT).as_posix(), "title": title, "description": description, "canonical": canon,
             "words": words, "images": len(images), "internal_links": len(hrefs), "issues": issues}
 
 def main():
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "reports" not in p.parts)
     results = [inspect(p) for p in pages]
     titles = Counter(r["title"].casefold() for r in results if r["title"])
+    descriptions = Counter(r["description"].casefold() for r in results if r["description"])
     canonicals = Counter(r["canonical"] for r in results if r["canonical"])
     duplicate_titles = [t for t, n in titles.items() if n > 1]
+    duplicate_descriptions = [d for d, n in descriptions.items() if n > 1]
     duplicate_canonicals = [u for u, n in canonicals.items() if n > 1]
     lines = ["# Auditoría de calidad de búsqueda · Imágenes y Postales", "",
              f"- Páginas HTML revisadas: {len(results)}",
@@ -104,13 +106,16 @@ def main():
              "- El recuento de palabras es informativo: no existe un mínimo universal de Google.", ""]
     if duplicate_titles:
         lines += ["## Títulos duplicados", *[f"- {t}" for t in duplicate_titles], ""]
+    if duplicate_descriptions:
+        lines += ["## Meta descriptions duplicadas", *[f"- {d}" for d in duplicate_descriptions], ""]
     if duplicate_canonicals:
         lines += ["## Canonicals duplicados", *[f"- {u}" for u in duplicate_canonicals], ""]
     lines += ["## Detalle por página", ""]
     for r in results:
         lines += [f"### {r['path']}",
                   f"- Palabras en contenido principal: {r['words']} · Imágenes: {r['images']} · Enlaces internos: {r['internal_links']}",
-                  f"- Title: {r['title'] or 'FALTA'}"]
+                  f"- Title: {r['title'] or 'FALTA'}",
+                  f"- Meta description: {r['description'] or 'FALTA'}"]
         lines += [f"- **{level}:** {message}" for level, message in r["issues"]]
         if not r["issues"]:
             lines.append("- Sin alertas automáticas.")
