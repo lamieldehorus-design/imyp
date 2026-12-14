@@ -203,11 +203,11 @@ def add_share_buttons(html):
     else:
         end = html.lower().rfind("</article>")
         if end >= 0:
-            html = html[:end] + buttons + "\\n" + html[end:]
+            html = html[:end] + buttons + "\n" + html[end:]
     if SHARE_SCRIPT_MARKER not in html:
         pos = html.lower().rfind("</body>")
         if pos >= 0:
-            html = html[:pos] + SHARE_SCRIPT + "\\n" + html[pos:]
+            html = html[:pos] + SHARE_SCRIPT + "\n" + html[pos:]
     return html
 def page_shell(title,desc,canonical,main,extra=""):
     return f'''<!doctype html>
