@@ -814,3 +814,8 @@ body.home-page .human-panorama img{
 .legal-page ul{padding-left:24px}
 .legal-page li{margin-block:9px}
 .legal-page a{color:#00784b}
+
+/* Vitrina propia: África ancestral. Se conserva el acabado visual dentro del sistema compartido. */
+.category-africa-ancestral-pueblos-originarios .category-hero{background:linear-gradient(120deg,#f6f3ed 0%,#fff 68%)}
+.category-africa-ancestral-pueblos-originarios .category-photo-mat{background:#e9e1d4}
+.category-africa-ancestral-pueblos-originarios .category-plate img{object-fit:cover}
