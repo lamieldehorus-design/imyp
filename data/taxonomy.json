@@ -2,132 +2,16 @@
   "generated": "2026-12-14",
   "tags": [
     {
-      "name": "Poder y sociedades secretas",
-      "slug": "poder-sociedades",
+      "name": "Simulación y Matrix",
+      "slug": "simulacion-matrix",
       "aliases": [
-        "poder",
-        "élites",
-        "sociedades secretas"
-      ],
-      "description": "Archivo temático sobre poder y sociedades secretas: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Dimensiones y universo",
-      "slug": "dimensiones-universo",
-      "aliases": [
-        "dimensiones",
-        "universo",
-        "espacio-tiempo"
-      ],
-      "description": "Archivo temático sobre dimensiones y universo: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Psicología y percepción",
-      "slug": "psicologia-percepcion",
-      "aliases": [
-        "psicología",
-        "psicologia",
-        "percepción",
-        "percepcion",
-        "memoria",
-        "disonancia cognitiva"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Mente y percepción",
-      "slug": "mente-percepcion",
-      "aliases": [
-        "mente",
-        "pensamiento",
-        "percepción"
-      ],
-      "description": "Archivo temático sobre mente y percepción: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Filosofía y existencia",
-      "slug": "filosofia-existencia",
-      "aliases": [
-        "filosofía",
-        "Platón",
-        "existencia"
-      ],
-      "description": "Archivo temático sobre filosofía y existencia: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Extraterrestres y enigmas",
-      "slug": "extraterrestres-enigmas",
-      "aliases": [
-        "extraterrestres",
-        "enigmas",
-        "universo"
-      ],
-      "description": "Archivo temático sobre extraterrestres y enigmas: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Dimensiones",
-      "slug": "dimensiones",
-      "aliases": [
-        "dimensiones extra",
-        "dimensión",
-        "dimensiones",
-        "espacio-tiempo"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre dimensiones, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Conciencia",
-      "slug": "conciencia",
-      "aliases": [
-        "conciencia",
-        "consciencia"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre conciencia, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Dioses y mitologías",
-      "slug": "dioses-mitologias",
-      "aliases": [
-        "dioses",
-        "mitología",
-        "Anunnaki",
-        "Enki",
-        "Enlil"
-      ],
-      "description": "Archivo temático sobre dioses y mitologías: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Filosofía",
-      "slug": "filosofia",
-      "aliases": [
-        "filosofía",
-        "filosofia",
-        "libre albedrío",
-        "determinismo",
-        "Platón"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre filosofía, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Matrix y simulación",
-      "slug": "matrix-simulacion",
-      "aliases": [
-        "Matrix",
         "simulación",
-        "realidad"
+        "simulacion",
+        "Matrix",
+        "universo holográfico",
+        "holografía"
       ],
-      "description": "Archivo temático sobre matrix y simulación: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
-      "name": "Extraterrestres",
-      "slug": "extraterrestres",
-      "aliases": [
-        "extraterrestre",
-        "extraterrestres",
-        "SETI",
-        "Chitauri"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre simulación y matrix, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Mesopotamia",
@@ -141,6 +25,18 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Filosofía",
+      "slug": "filosofia",
+      "aliases": [
+        "libre albedrío",
+        "determinismo",
+        "Platón",
+        "alegoría de la caverna",
+        "teoría del conocimiento"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre filosofía, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Sumeria",
       "slug": "sumeria",
       "aliases": [
@@ -151,26 +47,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Simulación y Matrix",
-      "slug": "simulacion-matrix",
-      "aliases": [
-        "simulación",
-        "simulacion",
-        "Matrix",
-        "universo holográfico",
-        "holografía"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre simulación y matrix, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Astrología y cosmos",
-      "slug": "astrologia-cosmos",
+      "name": "Astrología",
+      "slug": "astrologia",
       "aliases": [
         "astrología",
-        "alquimia",
-        "cosmos"
+        "astrologia",
+        "zodiaco",
+        "horóscopo"
       ],
-      "description": "Archivo temático sobre astrología y cosmos: investigaciones, fuentes, contexto y preguntas abiertas."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Mitología egipcia",
@@ -194,14 +79,13 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre enki, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Chakras y energía",
-      "slug": "chakras-energia",
+      "name": "Chakras",
+      "slug": "chakras",
       "aliases": [
         "chakras",
-        "energía",
-        "cuerpo sutil"
+        "chakra"
       ],
-      "description": "Archivo temático sobre chakras y energía: investigaciones, fuentes, contexto y preguntas abiertas."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Anunnaki",
@@ -223,7 +107,8 @@
         "Sacsayhuamán",
         "Sacsayhuaman",
         "Palenque",
-        "Pakal"
+        "Pakal",
+        "ciudades antiguas"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones."
     },
@@ -234,19 +119,21 @@
         "pensamiento crítico",
         "pensamiento critico",
         "sesgo cognitivo",
-        "manipulación"
+        "evaluación de fuentes",
+        "contrastar fuentes"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Conspiraciones y falsa bandera",
-      "slug": "conspiraciones-falsa-bandera",
+      "name": "Conspiraciones",
+      "slug": "conspiraciones",
       "aliases": [
-        "conspiraciones",
+        "teoría de la conspiración",
+        "teorías de conspiración",
         "falsa bandera",
-        "operaciones"
+        "Operación Northwoods"
       ],
-      "description": "Archivo temático sobre conspiraciones y falsa bandera: investigaciones, fuentes, contexto y preguntas abiertas."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Enlil",
@@ -257,15 +144,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Conspiraciones",
-      "slug": "conspiraciones",
+      "name": "Extraterrestres",
+      "slug": "extraterrestres",
       "aliases": [
-        "conspiración",
-        "conspiracion",
-        "falsa bandera",
-        "Operación Northwoods"
+        "inteligencia extraterrestre",
+        "vida extraterrestre",
+        "civilización extraterrestre",
+        "SETI",
+        "Chitauri"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Espiritualidad",
@@ -300,6 +188,19 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Psicología y percepción",
+      "slug": "psicologia-percepcion",
+      "aliases": [
+        "sesgo cognitivo",
+        "disonancia cognitiva",
+        "ceguera por falta de atención",
+        "percepción selectiva",
+        "memoria de trabajo",
+        "procesamiento perceptivo"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Luna",
       "slug": "luna",
       "aliases": [
@@ -309,16 +210,6 @@
         "Apollo"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Conocimiento oculto",
-      "slug": "conocimiento-oculto",
-      "aliases": [
-        "esoterismo",
-        "hermetismo",
-        "conocimiento oculto"
-      ],
-      "description": "Archivo temático sobre conocimiento oculto: investigaciones, fuentes, contexto y preguntas abiertas."
     },
     {
       "name": "Geometría sagrada",
@@ -332,15 +223,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Astrología",
-      "slug": "astrologia",
+      "name": "Conciencia",
+      "slug": "conciencia",
       "aliases": [
-        "astrología",
-        "astrologia",
-        "zodiaco",
-        "horóscopo"
+        "conciencia humana",
+        "estado de conciencia",
+        "estados de conciencia",
+        "conciencia colectiva",
+        "consciencia"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre conciencia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Credo Mutwa",
@@ -362,17 +254,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre pueblos zulúes, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "África ancestral",
-      "slug": "africa-ancestral",
-      "aliases": [
-        "zulú",
-        "zulúes",
-        "Credo Mutwa",
-        "África"
-      ],
-      "description": "Archivo temático sobre áfrica ancestral: investigaciones, fuentes, contexto y preguntas abiertas."
-    },
-    {
       "name": "Mitología griega",
       "slug": "mitologia-griega",
       "aliases": [
@@ -385,13 +266,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología griega, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Chakras",
-      "slug": "chakras",
+      "name": "Dimensiones",
+      "slug": "dimensiones",
       "aliases": [
-        "chakras",
-        "chakra"
+        "dimensiones extra",
+        "dimensión superior",
+        "dimensiones superiores",
+        "otras dimensiones",
+        "realidad multidimensional"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre dimensiones, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Pakal y Palenque",
@@ -451,6 +335,12 @@
         "Sacsayhuaman"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Poder y sociedades secretas",
+      "slug": "poder-sociedades",
+      "aliases": [],
+      "description": "Archivo temático sobre poder y sociedades secretas: investigaciones, fuentes, contexto y preguntas abiertas."
     }
   ],
   "articles": [
@@ -459,18 +349,9 @@
       "category": "filosofia-existencia",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
-        "conspiraciones",
-        "dimensiones",
         "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "psicologia-percepcion"
       ]
     },
     {
@@ -478,16 +359,8 @@
       "category": "matrix-realidad-simulacion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -501,16 +374,9 @@
         "mesopotamia",
         "civilizaciones-antiguas",
         "luna",
+        "simulacion-matrix",
         "astrologia",
-        "conspiraciones",
-        "dimensiones",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "conspiraciones-falsa-bandera",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "poder-sociedades"
+        "conspiraciones"
       ]
     },
     {
@@ -518,17 +384,9 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades"
+        "conspiraciones",
+        "psicologia-percepcion"
       ]
     },
     {
@@ -536,37 +394,23 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
-        "espiritualidad",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "conspiraciones",
+        "espiritualidad"
       ]
     },
     {
       "slug": "chakras-origenes-historia-sistemas-tantricos",
       "category": "chakras-energia-cuerpo-sutil",
       "tags": [
-        "conciencia",
         "chakras",
         "hermetismo",
-        "espiritualidad",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "conocimiento-oculto",
-        "filosofia-existencia",
-        "mente-percepcion"
+        "espiritualidad"
       ]
     },
     {
       "slug": "circulos-poder-redes-influencia-instituciones-transparencia",
       "category": "poder-elites-sociedades-secretas",
       "tags": [
-        "conspiraciones",
-        "mente-percepcion",
         "poder-sociedades"
       ]
     },
@@ -575,17 +419,10 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
+        "conspiraciones",
         "filosofia",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "psicologia-percepcion"
       ]
     },
     {
@@ -593,14 +430,8 @@
       "category": "filosofia-existencia",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
-        "filosofia",
-        "psicologia-percepcion",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades"
+        "filosofia"
       ]
     },
     {
@@ -609,15 +440,7 @@
       "tags": [
         "simulacion-matrix",
         "conciencia",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "psicologia-percepcion"
       ]
     },
     {
@@ -631,19 +454,9 @@
         "mitologia-egipcia",
         "diluvio-mesopotamico",
         "civilizaciones-antiguas",
-        "conciencia",
         "geometria-sagrada",
         "extraterrestres",
-        "dimensiones",
-        "psicologia-percepcion",
-        "pakal-palenque",
-        "africa-ancestral",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "pakal-palenque"
       ]
     },
     {
@@ -656,14 +469,7 @@
         "sumeria",
         "mesopotamia",
         "inanna",
-        "conciencia",
-        "chakras",
-        "dimensiones",
-        "chakras-energia",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "poder-sociedades"
+        "chakras"
       ]
     },
     {
@@ -672,29 +478,17 @@
       "tags": [
         "simulacion-matrix",
         "conciencia",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "chakras",
+        "dimensiones"
       ]
     },
     {
       "slug": "disonancia-cognitiva-por-que-defendemos-nuestras-creencias",
       "category": "mente-pensamiento-percepcion",
       "tags": [
+        "simulacion-matrix",
         "pensamiento-critico",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades"
+        "psicologia-percepcion"
       ]
     },
     {
@@ -702,16 +496,8 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
-        "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -721,21 +507,9 @@
         "mesopotamia",
         "luna",
         "simulacion-matrix",
-        "conciencia",
+        "chakras",
         "astrologia",
-        "conspiraciones",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "chakras-energia",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -748,12 +522,7 @@
         "mesopotamia",
         "marduk-tiamat",
         "diluvio-mesopotamico",
-        "extraterrestres",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "astrologia"
       ]
     },
     {
@@ -765,13 +534,7 @@
         "sumeria",
         "mesopotamia",
         "diluvio-mesopotamico",
-        "civilizaciones-antiguas",
-        "extraterrestres",
-        "dimensiones",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "civilizaciones-antiguas"
       ]
     },
     {
@@ -786,15 +549,7 @@
         "mitologia-egipcia",
         "diluvio-mesopotamico",
         "civilizaciones-antiguas",
-        "extraterrestres",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -805,15 +560,8 @@
         "mitologia-griega",
         "simulacion-matrix",
         "conciencia",
-        "extraterrestres",
-        "dimensiones",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "conspiraciones",
+        "dimensiones"
       ]
     },
     {
@@ -821,18 +569,12 @@
       "category": "geometria-sagrada-simbolos",
       "tags": [
         "sumeria",
-        "conciencia",
+        "simulacion-matrix",
+        "chakras",
+        "astrologia",
         "geometria-sagrada",
         "extraterrestres",
-        "hermetismo",
-        "astrologia-cosmos",
-        "chakras-energia",
-        "conocimiento-oculto",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "hermetismo"
       ]
     },
     {
@@ -841,12 +583,8 @@
       "tags": [
         "mitologia-griega",
         "mitologia-hitita",
-        "conciencia",
-        "astrologia-cosmos",
-        "chakras-energia",
-        "dioses-mitologias",
-        "mente-percepcion",
-        "poder-sociedades"
+        "chakras",
+        "astrologia"
       ]
     },
     {
@@ -859,12 +597,7 @@
         "mitologia-egipcia",
         "civilizaciones-antiguas",
         "geometria-sagrada",
-        "extraterrestres",
-        "gobekli-tepe",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "gobekli-tepe"
       ]
     },
     {
@@ -875,15 +608,7 @@
         "astrologia",
         "geometria-sagrada",
         "hermetismo",
-        "filosofia",
-        "astrologia-cosmos",
-        "conocimiento-oculto",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -892,16 +617,8 @@
       "tags": [
         "mitologia-griega",
         "mitologia-hitita",
-        "dimensiones",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "simulacion-matrix",
+        "astrologia"
       ]
     },
     {
@@ -910,35 +627,17 @@
       "tags": [
         "mitologia-egipcia",
         "mitologia-griega",
-        "conspiraciones",
+        "chakras",
         "hermetismo",
-        "espiritualidad",
-        "filosofia",
-        "chakras-energia",
-        "conocimiento-oculto",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "espiritualidad"
       ]
     },
     {
       "slug": "karma-reencarnacion-espiritualidad-tradiciones",
       "category": "espiritualidad-evolucion-interior",
       "tags": [
-        "conciencia",
         "chakras",
-        "dimensiones",
-        "espiritualidad",
-        "filosofia",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "espiritualidad"
       ]
     },
     {
@@ -948,9 +647,7 @@
         "mesopotamia",
         "mitologia-griega",
         "mitologia-hitita",
-        "marduk-tiamat",
-        "dioses-mitologias",
-        "poder-sociedades"
+        "marduk-tiamat"
       ]
     },
     {
@@ -962,18 +659,9 @@
         "luna",
         "simulacion-matrix",
         "conciencia",
+        "chakras",
         "extraterrestres",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -985,18 +673,8 @@
         "luna",
         "simulacion-matrix",
         "conciencia",
-        "extraterrestres",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "astrologia",
+        "filosofia"
       ]
     },
     {
@@ -1009,56 +687,31 @@
         "civilizaciones-antiguas",
         "luna",
         "astrologia",
-        "conspiraciones",
         "extraterrestres",
-        "dimensiones",
-        "hermetismo",
-        "astrologia-cosmos",
-        "dioses-mitologias",
-        "mente-percepcion",
-        "poder-sociedades"
+        "hermetismo"
       ]
     },
     {
       "slug": "libre-albedrio-determinismo-responsabilidad-filosofia",
       "category": "filosofia-existencia",
       "tags": [
-        "conciencia",
         "pensamiento-critico",
-        "filosofia",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
       "slug": "meditacion-atencion-historia-practicas-evidencia",
       "category": "espiritualidad-evolucion-interior",
       "tags": [
-        "dimensiones",
-        "espiritualidad",
-        "filosofia",
-        "psicologia-percepcion",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades"
+        "espiritualidad"
       ]
     },
     {
       "slug": "nadis-prana-cuerpo-sutil-yoga-tradiciones",
       "category": "chakras-energia-cuerpo-sutil",
       "tags": [
-        "conciencia",
         "chakras",
-        "espiritualidad",
-        "filosofia",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "filosofia-existencia",
-        "mente-percepcion"
+        "espiritualidad"
       ]
     },
     {
@@ -1070,13 +723,7 @@
         "mesopotamia",
         "mitologia-egipcia",
         "inanna",
-        "extraterrestres",
-        "dimensiones",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "astrologia"
       ]
     },
     {
@@ -1084,12 +731,7 @@
       "category": "conspiraciones-falsa-bandera",
       "tags": [
         "pensamiento-critico",
-        "conspiraciones",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades"
+        "conspiraciones"
       ]
     },
     {
@@ -1101,17 +743,11 @@
         "pueblos-zulues",
         "mitologia-egipcia",
         "civilizaciones-antiguas",
+        "astrologia",
         "extraterrestres",
-        "psicologia-percepcion",
         "gobekli-tepe",
         "pakal-palenque",
-        "sacsayhuaman",
-        "africa-ancestral",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "sacsayhuaman"
       ]
     },
     {
@@ -1121,58 +757,35 @@
         "enki",
         "sumeria",
         "mitologia-egipcia",
-        "conciencia",
-        "dimensiones",
+        "simulacion-matrix",
+        "chakras",
+        "astrologia",
         "hermetismo",
         "espiritualidad",
-        "filosofia",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "chakras-energia",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
       "slug": "proporcion-aurea-fibonacci-matematica-naturaleza-mito",
       "category": "geometria-sagrada-simbolos",
       "tags": [
-        "geometria-sagrada",
-        "dimensiones",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "mente-percepcion"
+        "geometria-sagrada"
       ]
     },
     {
       "slug": "protocolo-investigar-conspiraciones-documentos-evidencia",
       "category": "conspiraciones-falsa-bandera",
       "tags": [
-        "conspiraciones",
-        "psicologia-percepcion",
-        "conspiraciones-falsa-bandera",
-        "filosofia-existencia",
-        "mente-percepcion",
-        "poder-sociedades"
+        "conspiraciones"
       ]
     },
     {
       "slug": "psicologia-masas-creencias-colectivas-influencia-social",
       "category": "mente-pensamiento-percepcion",
       "tags": [
+        "simulacion-matrix",
         "pensamiento-critico",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades"
+        "filosofia"
       ]
     },
     {
@@ -1184,16 +797,10 @@
         "pueblos-zulues",
         "mitologia-egipcia",
         "civilizaciones-antiguas",
+        "simulacion-matrix",
         "extraterrestres",
         "espiritualidad",
-        "psicologia-percepcion",
-        "pakal-palenque",
-        "africa-ancestral",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "matrix-simulacion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "pakal-palenque"
       ]
     },
     {
@@ -1207,12 +814,8 @@
         "pueblos-zulues",
         "sumeria",
         "mesopotamia",
-        "extraterrestres",
-        "africa-ancestral",
-        "astrologia-cosmos",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "extraterrestres-enigmas"
+        "astrologia",
+        "extraterrestres"
       ]
     },
     {
@@ -1220,21 +823,12 @@
       "category": "conocimiento-oculto-esoterismo",
       "tags": [
         "mitologia-egipcia",
-        "conciencia",
+        "simulacion-matrix",
         "astrologia",
         "geometria-sagrada",
-        "dimensiones",
+        "conspiraciones",
         "hermetismo",
-        "filosofia",
-        "astrologia-cosmos",
-        "conocimiento-oculto",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "extraterrestres-enigmas"
+        "filosofia"
       ]
     },
     {
@@ -1249,14 +843,7 @@
         "inanna",
         "diluvio-mesopotamico",
         "civilizaciones-antiguas",
-        "extraterrestres",
-        "psicologia-percepcion",
-        "conocimiento-oculto",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "conspiraciones"
       ]
     },
     {
@@ -1271,13 +858,7 @@
         "sumeria",
         "mesopotamia",
         "diluvio-mesopotamico",
-        "extraterrestres",
-        "dimensiones",
-        "psicologia-percepcion",
-        "africa-ancestral",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "extraterrestres-enigmas"
+        "extraterrestres"
       ]
     },
     {
@@ -1289,15 +870,7 @@
         "enlil",
         "sumeria",
         "mesopotamia",
-        "diluvio-mesopotamico",
-        "extraterrestres",
-        "dimensiones",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "diluvio-mesopotamico"
       ]
     },
     {
@@ -1307,24 +880,16 @@
         "sumeria",
         "mitologia-egipcia",
         "civilizaciones-antiguas",
-        "extraterrestres",
-        "dimensiones",
         "gobekli-tepe",
-        "sacsayhuaman",
-        "dimensiones-universo",
-        "poder-sociedades"
+        "sacsayhuaman"
       ]
     },
     {
       "slug": "seti-busqueda-vida-extraterrestre-senales-tecnologicas",
       "category": "universo-extraterrestres-enigmas",
       "tags": [
-        "extraterrestres",
-        "dimensiones",
-        "chakras-energia",
-        "dimensiones-universo",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "chakras",
+        "extraterrestres"
       ]
     },
     {
@@ -1332,13 +897,7 @@
       "category": "mente-pensamiento-percepcion",
       "tags": [
         "simulacion-matrix",
-        "conciencia",
-        "dimensiones",
-        "psicologia-percepcion",
-        "dimensiones-universo",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades"
+        "psicologia-percepcion"
       ]
     },
     {
@@ -1352,19 +911,9 @@
         "mitologia-egipcia",
         "diluvio-mesopotamico",
         "civilizaciones-antiguas",
-        "conciencia",
-        "extraterrestres",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "chakras-energia",
-        "dimensiones-universo",
-        "dioses-mitologias",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "simulacion-matrix",
+        "chakras",
+        "filosofia"
       ]
     },
     {
@@ -1373,19 +922,10 @@
       "tags": [
         "luna",
         "simulacion-matrix",
-        "conciencia",
         "pensamiento-critico",
-        "dimensiones",
-        "filosofia",
-        "psicologia-percepcion",
-        "astrologia-cosmos",
-        "conspiraciones-falsa-bandera",
-        "dimensiones-universo",
-        "filosofia-existencia",
-        "matrix-simulacion",
-        "mente-percepcion",
-        "poder-sociedades",
-        "extraterrestres-enigmas"
+        "astrologia",
+        "conspiraciones",
+        "filosofia"
       ]
     }
   ]
