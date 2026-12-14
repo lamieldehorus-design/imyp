@@ -95,14 +95,14 @@ def vocabulary():
             seen.add(slug)
     return result
 def matches(html, tag):
-    article = re.search(r"(?is)<article\\b.*?</article>", html)
+    article = re.search(r"(?is)<article\b.*?</article>", html)
     source = article.group(0) if article else html
     source = re.sub(r"(?is)<!-- TAXONOMY_CHIPS -->.*?</div>", " ", source)
     source = re.sub(r"(?is)<section[^>]*related-reading[^>]*>.*?</section>", " ", source)
     source = re.sub(r"(?is)<ol[^>]*source-list[^>]*>.*?</ol>", " ", source)
-    source = re.sub(r"(?is)<nav\\b.*?</nav>", " ", source)
+    source = re.sub(r"(?is)<nav\b.*?</nav>", " ", source)
     body = norm(plain(source))
-    return any(re.search(r"(?<!\\w)"+re.escape(norm(alias))+r"(?!\\w)", body) for alias in tag["aliases"])
+    return any(re.search(r"(?<!\w)"+re.escape(norm(alias))+r"(?!\w)", body) for alias in tag["aliases"])
 def ticker_html(tags):
     links=" ".join(f'<a href="/etiquetas/{t["slug"]}/">{escape(t["name"])}</a>' for t in tags)
     return f'<nav class="tag-ticker" aria-label="Explorar etiquetas"><div class="tag-ticker-track">{links} {links}</div></nav>' if links else ""
