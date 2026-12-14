@@ -1,179 +1,219 @@
 #!/usr/bin/env python3
-"""Build static, content-derived tag archives and complete category listings.
-
-The vocabulary is deliberately specific: a tag is assigned only when its
-canonical phrase or a documented alias occurs in the visible article text.
-This avoids title-only tagging and generic keyword stuffing.
-"""
+"""Genera archivos estáticos de etiquetas, catálogos de categoría y navegación."""
 from collections import Counter, defaultdict
-from datetime import date
 from html import escape, unescape
 from pathlib import Path
+from datetime import date
 import json, re, unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://imagenesypostales.com"
 TAG_ROOT = ROOT / "etiquetas"
-MARK_TICKER = '<!-- TAXONOMY_TICKER -->'
-MARK_CHIPS = '<!-- TAXONOMY_CHIPS -->'
-MARK_CATEGORY = '<!-- GENERATED_CATEGORY_CATALOG -->'
+TICKER = "<!-- TAXONOMY_TICKER -->"
+CHIPS = "<!-- TAXONOMY_CHIPS -->"
+CATALOG = "<!-- GENERATED_CATEGORY_CATALOG -->"
 
-# Canonical label, slug, aliases. Aliases are grounded in the site's subject matter.
 VOCAB = [
- ("Anunnaki","anunnaki",["Anunnaki","Anunna"]),
- ("Enki","enki",["Enki"]),
- ("Enlil","enlil",["Enlil"]),
- ("Credo Mutwa","credo-mutwa",["Credo Mutwa"]),
- ("Pueblos zulúes","pueblos-zulues",["zulú","zulúes","zulu","zulus"]),
- ("Sumeria","sumeria",["Sumeria","sumerio","sumerios"]),
- ("Mesopotamia","mesopotamia",["Mesopotamia","acadio","acadios","cuneiforme"]),
- ("Mitología egipcia","mitologia-egipcia",["mitología egipcia","dioses egipcios","Osiris","Thot","Maat"]),
- ("Mitología griega","mitologia-griega",["mitología griega","Hesíodo","Teogonía","Gea","Gaia"]),
- ("Mitología hitita","mitologia-hitita",["hitita","Kumarbi","Teššub"]),
- ("Inanna","inanna",["Inanna","Ereshkigal","Dumuzi"]),
- ("Marduk y Tiamat","marduk-tiamat",["Marduk","Tiamat","Enūma Eliš","Enuma Elish"]),
- ("Diluvio mesopotámico","diluvio-mesopotamico",["Atrahasis","Ziusudra","Utnapishtim","Diluvio"]),
- ("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","antiguas civilizaciones"]),
- ("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
- ("Pakal y Palenque","pakal-palenque",["Pakal","Palenque","K’inich Janaab’"]),
- ("Sacsayhuamán","sacsayhuaman",["Sacsayhuamán","Sacsayhuaman"]),
- ("Luna","luna",["Luna","lunar","fases lunares"]),
- ("Simulación y Matrix","simulacion-matrix",["simulación","simulacion","Matrix","universo holográfico","holografía"]),
- ("Conciencia","conciencia",["conciencia","consciencia"]),
- ("Pensamiento crítico","pensamiento-critico",["pensamiento crítico","pensamiento critico","sesgo cognitivo","manipulación"]),
- ("Chakras","chakras",["chakras","chakra"]),
- ("Astrología","astrologia",["astrología","astrologia","zodiaco","horóscopo"]),
- ("Geometría sagrada","geometria-sagrada",["geometría sagrada","geometria sagrada","flor de la vida","proporción áurea"]),
- ("Conspiraciones","conspiraciones",["conspiración","conspiracion","falsa bandera","Operación Northwoods"]),
- ("Extraterrestres","extraterrestres",["extraterrestre","extraterrestres","SETI","Chitauri"]),
- ("Dimensiones","dimensiones",["dimensiones extra","dimensión","dimensiones","espacio-tiempo"]),
- ("Hermetismo","hermetismo",["hermetismo","Corpus Hermeticum","Hermes Trismegisto"]),
- ("Espiritualidad","espiritualidad",["espiritualidad","karma","reencarnación","meditación"]),
- ("Filosofía","filosofia",["filosofía","filosofia","libre albedrío","determinismo"]),
- ("Psicología y percepción","psicologia-percepcion",["psicología","psicologia","percepción","percepcion","memoria","disonancia cognitiva"]),
+("Anunnaki","anunnaki",["Anunnaki","Anunna"]),
+("Enki","enki",["Enki"]),("Enlil","enlil",["Enlil"]),
+("Credo Mutwa","credo-mutwa",["Credo Mutwa"]),
+("Pueblos zulúes","pueblos-zulues",["zulú","zulúes","zulu","zulus"]),
+("Sumeria","sumeria",["Sumeria","sumerio","sumerios"]),
+("Mesopotamia","mesopotamia",["Mesopotamia","acadio","acadios","cuneiforme"]),
+("Mitología egipcia","mitologia-egipcia",["mitología egipcia","dioses egipcios","Osiris","Thot","Maat","Ma'at"]),
+("Mitología griega","mitologia-griega",["mitología griega","Hesíodo","Teogonía","Gea","Gaia"]),
+("Mitología hitita","mitologia-hitita",["hitita","Kumarbi","Teššub"]),
+("Inanna","inanna",["Inanna","Ereshkigal","Dumuzi"]),
+("Marduk y Tiamat","marduk-tiamat",["Marduk","Tiamat","Enūma Eliš","Enuma Elish"]),
+("Diluvio mesopotámico","diluvio-mesopotamico",["Atrahasis","Ziusudra","Utnapishtim","diluvio"]),
+("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","antiguas civilizaciones","Göbekli Tepe","Gobekli Tepe","Sacsayhuamán","Sacsayhuaman","Palenque","Pakal"]),
+("Luna","luna",["la Luna","lunar","fases lunares","Apollo"]),
+("Simulación y Matrix","simulacion-matrix",["simulación","simulacion","Matrix","universo holográfico","holografía"]),
+("Conciencia","conciencia",["conciencia","consciencia"]),
+("Pensamiento crítico","pensamiento-critico",["pensamiento crítico","pensamiento critico","sesgo cognitivo","manipulación"]),
+("Chakras","chakras",["chakras","chakra"]),
+("Astrología","astrologia",["astrología","astrologia","zodiaco","horóscopo"]),
+("Geometría sagrada","geometria-sagrada",["geometría sagrada","geometria sagrada","flor de la vida","proporción áurea"]),
+("Conspiraciones","conspiraciones",["conspiración","conspiracion","falsa bandera","Operación Northwoods"]),
+("Extraterrestres","extraterrestres",["extraterrestre","extraterrestres","SETI","Chitauri"]),
+("Dimensiones","dimensiones",["dimensiones extra","dimensión","dimensiones","espacio-tiempo"]),
+("Hermetismo","hermetismo",["hermetismo","Corpus Hermeticum","Hermes Trismegisto"]),
+("Espiritualidad","espiritualidad",["espiritualidad","karma","reencarnación","meditación"]),
+("Filosofía","filosofia",["filosofía","filosofia","libre albedrío","determinismo","Platón"]),
+("Psicología y percepción","psicologia-percepcion",["psicología","psicologia","percepción","percepcion","memoria","disonancia cognitiva"]),
+("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
+("Pakal y Palenque","pakal-palenque",["Pakal","Palenque","K’inich Janaab’"]),
+("Sacsayhuamán","sacsayhuaman",["Sacsayhuamán","Sacsayhuaman"]),
 ]
-def norm(s):
-    s = unicodedata.normalize("NFD", s.casefold())
-    return "".join(c for c in s if unicodedata.category(c) != "Mn")
-def text_only(s):
-    s = re.sub(r"(?is)<script\b.*?</script>|<style\b.*?</style>", " ", s)
-    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+CATEGORY_TAGS = {
+"africa-ancestral-pueblos-originarios":("África ancestral","africa-ancestral",["zulú","zulúes","Credo Mutwa","África"]),
+"astrologia-alquimia-cosmos":("Astrología y cosmos","astrologia-cosmos",["astrología","alquimia","cosmos"]),
+"chakras-energia-cuerpo-sutil":("Chakras y energía","chakras-energia",["chakras","energía","cuerpo sutil"]),
+"civilizaciones-antiguas-origenes":("Civilizaciones antiguas","civilizaciones-antiguas",["civilizaciones antiguas","Sumeria","Egipto","Palenque"]),
+"conciencia-despertar":("Conciencia","conciencia",["conciencia","consciencia","despertar"]),
+"conocimiento-oculto-esoterismo":("Conocimiento oculto","conocimiento-oculto",["esoterismo","hermetismo","conocimiento oculto"]),
+"conspiraciones-falsa-bandera":("Conspiraciones y falsa bandera","conspiraciones-falsa-bandera",["conspiraciones","falsa bandera","operaciones"]),
+"dimensiones-universo":("Dimensiones y universo","dimensiones-universo",["dimensiones","universo","espacio-tiempo"]),
+"dioses-mitologias-seres-antiguos":("Dioses y mitologías","dioses-mitologias",["dioses","mitología","Anunnaki","Enki","Enlil"]),
+"espiritualidad-evolucion-interior":("Espiritualidad","espiritualidad",["espiritualidad","meditación","evolución interior"]),
+"filosofia-existencia":("Filosofía y existencia","filosofia-existencia",["filosofía","Platón","existencia"]),
+"geometria-sagrada-simbolos":("Geometría sagrada","geometria-sagrada",["geometría sagrada","símbolos","proporción"]),
+"matrix-realidad-simulacion":("Matrix y simulación","matrix-simulacion",["Matrix","simulación","realidad"]),
+"mente-pensamiento-percepcion":("Mente y percepción","mente-percepcion",["mente","pensamiento","percepción"]),
+"poder-elites-sociedades-secretas":("Poder y sociedades secretas","poder-sociedades",["poder","élites","sociedades secretas"]),
+"universo-extraterrestres-enigmas":("Extraterrestres y enigmas","extraterrestres-enigmas",["extraterrestres","enigmas","universo"]),
+}
+def norm(value):
+    value = unicodedata.normalize("NFD", value.casefold())
+    return "".join(c for c in value if unicodedata.category(c) != "Mn")
+def plain(value):
+    value = re.sub(r"(?is)<script\b.*?</script>|<style\b.*?</style>", " ", value)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", value))).strip()
 def article_files():
     return sorted((ROOT/"publicaciones").glob("*/index.html"))
 def category_for(html):
-    # The article breadcrumb/meta category link is the authoritative existing assignment.
-    m = re.search(r'href=["\'](/categorias/[^"\']+/)["\'][^>]*>([^<]+)</a>', html, re.I)
-    if not m:
-        m = re.search(r'href=["\'](/categorias/[^"\']+/)["\']', html, re.I)
-    return (m.group(1), text_only(m.group(2)) if m.lastindex and m.lastindex >= 2 else "") if m else ("","")
+    match = re.search(r"""href=["'](/categorias/[^"']+/)["'][^>]*>(.*?)</a>""", html, re.I|re.S)
+    if not match:
+        match = re.search(r"""href=["'](/categorias/[^"']+/)["']""", html, re.I)
+    return (match.group(1), plain(match.group(2)) if match.lastindex and match.lastindex >= 2 else "") if match else ("","")
 def article_title(html):
-    m = re.search(r"(?is)<article\b.*?<h1\b[^>]*>(.*?)</h1>", html)
-    if not m: m = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", html)
-    return text_only(m.group(1)) if m else "Investigación"
-def article_description(html):
-    m = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)', html, re.I)
-    return unescape(m.group(1)).strip() if m else ""
-def make_tag_map():
-    return [{"name":n,"slug":s,"aliases":a,
-             "description":f"Investigaciones y lecturas de La Tienda de Antigüedades relacionadas con {n.lower()}, sus fuentes, contexto histórico y distintas interpretaciones."}
-            for n,s,a in VOCAB]
-def tag_matches(html):
-    body = norm(text_only(re.search(r"(?is)<main\b.*?</main>",html).group(0) if re.search(r"(?is)<main\b.*?</main>",html) else html))
-    found=[]
+    match = re.search(r"(?is)<article\b.*?<h1\b[^>]*>(.*?)</h1>",html) or re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>",html)
+    return plain(match.group(1)) if match else "Investigación"
+def description(html):
+    match = re.search(r"""<meta\s+name=["']description["']\s+content=["']([^"']*)""",html,re.I)
+    return unescape(match.group(1)).strip() if match else "Investigación de La Tienda de Antigüedades."
+def vocabulary():
+    result=[]
+    seen=set()
     for name,slug,aliases in VOCAB:
-        if any(re.search(r"(?<!\\w)" + re.escape(norm(alias)) + r"(?!\\w)", body) for alias in aliases):
-            found.append(slug)
-    return found
-def page_shell(title, desc, canonical, main, extra_head=""):
+        if slug not in seen:
+            result.append({"name":name,"slug":slug,"aliases":aliases,"description":f"Investigaciones de La Tienda de Antigüedades sobre {name.lower()}, sus fuentes, contexto y distintas interpretaciones."})
+            seen.add(slug)
+    for name,slug,aliases in CATEGORY_TAGS.values():
+        if slug not in seen:
+            result.append({"name":name,"slug":slug,"aliases":aliases,"description":f"Archivo temático sobre {name.lower()}: investigaciones, fuentes, contexto y preguntas abiertas."})
+            seen.add(slug)
+    return result
+def matches(html, tag):
+    main = re.search(r"(?is)<main\b.*?</main>",html)
+    body = norm(plain(main.group(0) if main else html))
+    return any(re.search(r"(?<!\w)"+re.escape(norm(alias))+r"(?!\w)",body) for alias in tag["aliases"])
+def ticker_html(tags):
+    links=" ".join(f'<a href="/etiquetas/{t["slug"]}/">{escape(t["name"])}</a>' for t in tags)
+    return f'<nav class="tag-ticker" aria-label="Explorar etiquetas"><div class="tag-ticker-track">{links} {links}</div></nav>' if links else ""
+def add_ticker(html,ticker,homepage=False):
+    if TICKER in html:
+        return re.sub(re.escape(TICKER)+r".*?(?=<main\b|<section\b)",TICKER+ticker,html,count=1,flags=re.S)
+    if homepage:
+        cover=html.find('class="human-cover"')
+        if cover >= 0:
+            end=html.find("</section>",cover)
+            if end >= 0:
+                end += len("</section>")
+                return html[:end]+"\n"+TICKER+ticker+html[end:]
+    header_end=html.lower().find("</header>")
+    if header_end >= 0:
+        header_end += len("</header>")
+        return html[:header_end]+"\n"+TICKER+ticker+html[header_end:]
+    return html
+def add_chips(html,slugs,tag_by_slug):
+    chips=' <span class="article-taxonomy-label">Etiquetas:</span> '+" ".join(
+        f'<a class="tag-chip" href="/etiquetas/{s}/">{escape(tag_by_slug[s]["name"])}</a>' for s in slugs)
+    block=f'{CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
+    if CHIPS in html:
+        return re.sub(re.escape(CHIPS)+r".*?</div>",block,html,count=1,flags=re.S)
+    meta=re.search(r'(?is)<p\b[^>]*class=["'][^"']*article-meta[^"']*["'][^>]*>.*?</p>',html)
+    if meta:
+        return html[:meta.end()]+"\n"+block+html[meta.end():]
+    article_end=html.lower().rfind("</article>")
+    return html[:article_end]+"\n"+block+"\n"+html[article_end:] if article_end>=0 else html
+def page_shell(title,desc,canonical,main,extra=""):
     return f'''<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(desc, quote=True)}">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}">
 <meta name="robots" content="index,follow"><link rel="canonical" href="{BASE}{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="La Tienda de Antigüedades">
-<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(desc, quote=True)}">
+<meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}">
 <meta property="og:url" content="{BASE}{canonical}"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/css/styles.css">{extra_head}
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":{json.dumps(title,ensure_ascii=False)},"description":{json.dumps(desc,ensure_ascii=False)},"url":{json.dumps(BASE+canonical)},"isPartOf":{{"@type":"WebSite","name":"La Tienda de Antigüedades","url":"{BASE}/"}}}}</script>
+<link rel="stylesheet" href="/assets/css/styles.css">{extra}
 </head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="La Tienda de Antigüedades, inicio"><span class="brand-mark" aria-hidden="true">I·P</span><span>LA TIENDA DE ANTIGÜEDADES</span></a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/etiquetas/">Etiquetas</a><a href="/biblioteca/">Autores y libros</a></nav></div></header>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="La Tienda de Antigüedades, inicio"><span class="brand-mark" aria-hidden="true">I·P</span><span>LA TIENDA DE ANTIGÜEDADES</span></a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/#categorias">Categorías</a><a href="/etiquetas/">Etiquetas</a><a href="/biblioteca/">Autores y libros</a></nav></div></header>
 <!-- TAXONOMY_TICKER_SLOT -->
 <main id="contenido" class="container taxonomy-page">{main}</main>
 <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="/">LA TIENDA DE ANTIGÜEDADES</a><p>Investigación, contexto y preguntas abiertas.</p><small>VERITAS-SENSACION22@@-THOT</small></div></footer>
 </body></html>'''
-def ticker_html(tags):
-    if not tags: return ""
-    links = " ".join(f'<a href="/etiquetas/{t["slug"]}/">{escape(t["name"])}</a>' for t in tags)
-    return f'<nav class="tag-ticker" aria-label="Explorar etiquetas"><div class="tag-ticker-track">{links} {links}</div></nav>'
-def add_statcounter(html):
-    if "sc_project=13359488" in html: return html
-    block = '''  <!-- Statcounter: IMAGENES Y POSTALES -->
-  <script>var sc_project=13359488;var sc_invisible=1;var sc_security="c65a5a39";</script>
-  <script src="https://www.statcounter.com/counter/counter.js" async></script>
-  <!-- End Statcounter -->'''
 def main():
-    articles=[]; category_map=defaultdict(list); counts=Counter()
-    tag_defs=make_tag_map(); tag_by_slug={t["slug"]:t for t in tag_defs}
+    tag_defs=vocabulary()
+    tag_by_slug={t["slug"]:t for t in tag_defs}
+    articles=[]; category_map=defaultdict(list); used_counts=Counter()
     for path in article_files():
         html=path.read_text(encoding="utf-8")
-        cat,cat_name=category_for(html)
-        if not cat: raise SystemExit(f"Falta categoría reconocible en {path}")
-        tags=tag_matches(html)
-        # Do not publish an article with zero meaningful tags; flag it for editorial curation.
-        if not tags: raise SystemExit(f"Sin etiquetas semánticas: {path}")
-        item={"path":path,"slug":path.parent.name,"title":article_title(html),
-              "description":article_description(html),"category":cat,"category_name":cat_name,"tags":tags}
-        articles.append(item); category_map[cat].append(item); counts.update(tags)
-    # Keep all tags that are actually used; order by coverage then editorial vocabulary.
-    used=[tag_by_slug[s] for s,n in counts.most_common() if n >= 1]
+        category,cat_name=category_for(html)
+        if not category:
+            raise SystemExit(f"Falta categoría reconocible en {path.relative_to(ROOT)}")
+        slugs=[t["slug"] for t in tag_defs if matches(html,t)]
+        if not slugs:
+            cat_slug=category.strip("/").split("/")[-1]
+            fallback=CATEGORY_TAGS.get(cat_slug)
+            if fallback:
+                slugs=[fallback[1]]
+        if not slugs:
+            raise SystemExit(f"Sin etiquetas semánticas ni etiqueta de categoría: {path.relative_to(ROOT)}")
+        item={"path":path,"slug":path.parent.name,"title":article_title(html),"description":description(html),"category":category,"category_name":cat_name,"tags":slugs}
+        articles.append(item);category_map[category].append(item);used_counts.update(slugs)
+    used=[tag_by_slug[s] for s,n in used_counts.most_common() if n>0]
     (ROOT/"data").mkdir(exist_ok=True)
     (ROOT/"data"/"taxonomy.json").write_text(json.dumps({
-        "generated":"content-derived","tags":used,
+        "generated":date.today().isoformat(),"tags":used,
         "articles":[{"slug":a["slug"],"category":a["category"].strip("/").split("/")[-1],"tags":a["tags"]} for a in articles]
-    ticker=ticker_html(used[:18])
-    # Article chips and ticker are idempotent markers, updated on every build.
-    for a in articles:
-        html=a["path"].read_text(encoding="utf-8")
-        chips=' <span class="article-taxonomy-label">Etiquetas:</span> '+" ".join(
-            f'<a class="tag-chip" href="/etiquetas/{s}/">{escape(tag_by_slug[s]["name"])}</a>' for s in a["tags"])
-        block=f'{MARK_CHIPS}<div class="article-tags" aria-label="Etiquetas de esta investigación">{chips}</div>'
-        if MARK_CHIPS in html: html=re.sub(re.escape(MARK_CHIPS)+r".*?</div>",block,html,count=1,flags=re.S)
-        elif re.search(r'(<p class="article-meta".*?</p>)',html,re.S):
-        # Add ticker directly below site header on article pages.
-        if MARK_TICKER not in html:
-        a["path"].write_text(add_statcounter(html),encoding="utf-8")
-    # Category pages retain their bespoke hero and receive a complete generated catalogue.
-    for cat,items in category_map.items():
-        p=ROOT/cat.strip("/")/"index.html"
-        if not p.exists(): raise SystemExit(f"Página de categoría inexistente: {p}")
-        html=p.read_text(encoding="utf-8")
-        cards="".join(f'<article class="taxonomy-card"><p class="eyebrow">Investigación</p><h3><a href="/publicaciones/{a["slug"]}/">{escape(a["title"])}</a></h3><p>{escape(a["description"])}</p><a href="/publicaciones/{a["slug"]}/">Leer investigación →</a></article>' for a in sorted(items,key=lambda x:x["title"].casefold()))
-        block=f'{MARK_CATEGORY}<section class="container taxonomy-category-list" aria-label="Todas las investigaciones de esta categoría"><div class="taxonomy-grid">{cards}</div></section>'
-        if MARK_CATEGORY in html: html=re.sub(re.escape(MARK_CATEGORY)+r".*?</section>",block,html,count=1,flags=re.S)
+    },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    ticker=ticker_html(used[:20])
+    for item in articles:
+        html=item["path"].read_text(encoding="utf-8")
+        html=add_chips(html,item["tags"],tag_by_slug)
+        html=add_ticker(html,ticker)
+        item["path"].write_text(html,encoding="utf-8")
+    for category,items in category_map.items():
+        page=ROOT/category.strip("/")/"index.html"
+        if not page.exists():
+            raise SystemExit(f"Página de categoría inexistente: {page.relative_to(ROOT)}")
+        html=page.read_text(encoding="utf-8")
+        cards="".join(
+            f'<article class="taxonomy-card"><p class="eyebrow">Investigación</p><h3><a href="/publicaciones/{a["slug"]}/">{escape(a["title"])}</a></h3><p>{escape(a["description"])}</p><p class="taxonomy-meta">Etiquetas: '+", ".join(f'<a href="/etiquetas/{s}/">{escape(tag_by_slug[s]["name"])}</a>' for s in a["tags"])+f'</p><a href="/publicaciones/{a["slug"]}/">Leer investigación <span aria-hidden="true">→</span></a></article>'
+            for a in sorted(items,key=lambda x:x["title"].casefold()))
+        catalog=f'{CATALOG}<section class="taxonomy-category-list container" aria-labelledby="all-category-posts"><div class="section-heading"><p class="eyebrow">Archivo completo · {len(items)} publicaciones</p><h2 id="all-category-posts">Todas las investigaciones de esta vitrina</h2><p>El catálogo se actualiza automáticamente cuando se publica una nueva investigación.</p></div><div class="taxonomy-grid">{cards}</div></section>'
+        if CATALOG in html:
+            html=re.sub(re.escape(CATALOG)+r".*?</section>",catalog,html,count=1,flags=re.S)
         else:
-            # Insert before main closes, preserving the category's original editorial presentation.
-        html=add_statcounter(html)
-        p.write_text(html,encoding="utf-8")
-    # Static tag archives and discoverable tag index.
+            start=html.find('<div class="category-publications">')
+            next_section=html.find('<section class="intro-section',start+1) if start>=0 else -1
+            if start>=0 and next_section>=0:
+                close=html.rfind("</div>",start,next_section)
+                if close>=0: html=html[:close]+catalog+"\n"+html[close:]
+                else: html=html.replace("</main>",catalog+"</main>",1)
+            else: html=html.replace("</main>",catalog+"</main>",1)
+        html=add_ticker(html,ticker)
+        page.write_text(html,encoding="utf-8")
     TAG_ROOT.mkdir(exist_ok=True)
-    tag_index=[]
+    index_items=[]
     for tag in used:
         members=[a for a in articles if tag["slug"] in a["tags"]]
         cards="".join(f'<article class="taxonomy-card"><h2><a href="/publicaciones/{a["slug"]}/">{escape(a["title"])}</a></h2><p>{escape(a["description"])}</p><p class="taxonomy-meta"><a href="{a["category"]}">{escape(a["category_name"] or "Categoría")}</a></p></article>' for a in members)
-        body=f'<p class="eyebrow">Archivo temático</p><h1>{escape(tag["name"])}</h1><p class="hero-lead">{escape(tag["description"])}</p><p>{len(members)} investigaciones vinculadas a esta etiqueta.</p><div class="taxonomy-grid">{cards}</div><p><a href="/etiquetas/">Ver todas las etiquetas</a></p>'
+        body=f'<p class="eyebrow">Archivo temático · {len(members)} investigaciones</p><h1>{escape(tag["name"])}</h1><p class="hero-lead">{escape(tag["description"])}</p><div class="taxonomy-grid">{cards}</div><p><a href="/etiquetas/">Explorar todas las etiquetas</a></p>'
         folder=TAG_ROOT/tag["slug"];folder.mkdir(parents=True,exist_ok=True)
         page=page_shell(f'{tag["name"]}: investigaciones y lecturas | La Tienda de Antigüedades',tag["description"],f'/etiquetas/{tag["slug"]}/',body)
-        page = page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)
-        (folder/"index.html").write_text(add_statcounter(page),encoding="utf-8")
-        tag_index.append(f'<li><a href="/etiquetas/{tag["slug"]}/">{escape(tag["name"])}</a> <span>({len(members)})</span><p>{escape(tag["description"])}</p></li>')
-    index_body='<p class="eyebrow">Índice de navegación</p><h1>Explorar por etiquetas</h1><p class="hero-lead">Un vocabulario temático para recorrer las investigaciones por nombres, culturas, ideas y preguntas compartidas.</p><ul class="taxonomy-tag-index">'+"".join(tag_index)+"</ul>"
-    index_page = index_page.replace("<!-- TAXONOMY_TICKER_SLOT -->", ticker)
-    (TAG_ROOT/"index.html").write_text(add_statcounter(index_page),encoding="utf-8")
-    # Global ticker on every existing HTML page. Homepage ticker follows the hero, all others follow header.
-    for p in sorted(ROOT.rglob("*.html")):
-        if ".git" in p.parts or "reports" in p.parts or p.is_relative_to(TAG_ROOT): continue
-        html=p.read_text(encoding="utf-8")
-        if MARK_TICKER in html: continue
-        if p == ROOT/"index.html":
-        else:
-        p.write_text(add_statcounter(html),encoding="utf-8")
+        page=page.replace("<!-- TAXONOMY_TICKER_SLOT -->",ticker)
+        (folder/"index.html").write_text(page,encoding="utf-8")
+        index_items.append(f'<li><a href="/etiquetas/{tag["slug"]}/">{escape(tag["name"])}</a> <span>({len(members)})</span><p>{escape(tag["description"])}</p></li>')
+    index_body='<p class="eyebrow">Índice de navegación</p><h1>Explorar por etiquetas</h1><p class="hero-lead">Un vocabulario temático para recorrer las investigaciones por nombres, culturas, ideas y preguntas compartidas.</p><ul class="taxonomy-tag-index">'+"".join(index_items)+"</ul>"
+    index_page=page_shell("Etiquetas e índices temáticos | La Tienda de Antigüedades","Explorá todas las etiquetas y archivos temáticos de las investigaciones de La Tienda de Antigüedades.","/etiquetas/",index_body).replace("<!-- TAXONOMY_TICKER_SLOT -->",ticker)
+    (TAG_ROOT/"index.html").write_text(index_page,encoding="utf-8")
+    for page in sorted(ROOT.rglob("*.html")):
+        if ".git" in page.parts or "reports" in page.parts or page.is_relative_to(TAG_ROOT): continue
+        html=page.read_text(encoding="utf-8")
+        if TICKER not in html:
+            html=add_ticker(html,ticker,page==ROOT/"index.html")
+            page.write_text(html,encoding="utf-8")
     print(f"Taxonomía generada: {len(articles)} publicaciones, {len(category_map)} categorías, {len(used)} etiquetas.")
 if __name__=="__main__": main()
