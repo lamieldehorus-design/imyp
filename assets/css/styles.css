@@ -819,3 +819,28 @@ body.home-page .human-panorama img{
 .category-africa-ancestral-pueblos-originarios .category-hero{background:linear-gradient(120deg,#f6f3ed 0%,#fff 68%)}
 .category-africa-ancestral-pueblos-originarios .category-photo-mat{background:#e9e1d4}
 .category-africa-ancestral-pueblos-originarios .category-plate img{object-fit:cover}
+
+/* Taxonomía editorial: archivos estáticos, chips y cinta accesible */
+.tag-ticker{overflow:hidden;border-block:1px solid var(--line);background:#f7fafc;padding:9px 0}
+.tag-ticker-track{display:flex;width:max-content;gap:24px;white-space:nowrap;animation:taxonomy-scroll 65s linear infinite}
+.tag-ticker a{color:#245779;text-decoration:none;font-size:.88rem;font-weight:650}
+.tag-ticker a::before{content:"✦";margin-right:9px;color:#a57b35}
+.tag-ticker:hover .tag-ticker-track,.tag-ticker:focus-within .tag-ticker-track{animation-play-state:paused}
+@keyframes taxonomy-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tag-ticker-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal;padding-inline:12px}}
+.article-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 24px}
+.article-taxonomy-label{font-size:.86rem;color:var(--muted);font-weight:650}
+.tag-chip{display:inline-flex;padding:4px 10px;border:1px solid #cbdce8;border-radius:999px;background:#f5f9fc;color:#20577e;text-decoration:none;font-size:.82rem;line-height:1.5}
+.tag-chip:hover{background:#eaf3f9}
+.taxonomy-page{padding-block:48px 72px}
+.taxonomy-page h1{color:#123e60;font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.1}
+.taxonomy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:28px}
+.taxonomy-card{padding:22px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.taxonomy-card h2,.taxonomy-card h3{margin:0 0 10px;color:#173f5f;line-height:1.3}
+.taxonomy-card p{color:var(--muted)}
+.taxonomy-category-list{padding-block:34px}
+.taxonomy-tag-index{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.taxonomy-tag-index li{padding:17px;border:1px solid var(--line);border-radius:8px}
+.taxonomy-tag-index li>a{font-weight:750}
+.taxonomy-tag-index p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+@media(max-width:650px){.taxonomy-grid,.taxonomy-tag-index{grid-template-columns:1fr}.tag-ticker-track{gap:16px}}
