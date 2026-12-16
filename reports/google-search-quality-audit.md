@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 125
-- Páginas con incidencias: 53
+- Páginas HTML revisadas: 129
+- Páginas con incidencias: 54
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -31,7 +31,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/civilizaciones-antiguas-origenes/index.html
-- Palabras en contenido principal: 1204 · Imágenes: 1 · Enlaces internos: 71
+- Palabras en contenido principal: 1281 · Imágenes: 1 · Enlaces internos: 82
 - Title: Civilizaciones antiguas y orígenes: mayas, Sumeria y mundos antiguos | La Tienda de Antigüedades
 - Meta description: Investigaciones sobre Sumeria, Egipto, el mundo maya, Palenque, Pakal, Göbekli Tepe y otras culturas antiguas. Historia, símbolos, arqueología y preguntas abiertas con fuentes.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -79,7 +79,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/geometria-sagrada-simbolos/index.html
-- Palabras en contenido principal: 685 · Imágenes: 1 · Enlaces internos: 16
+- Palabras en contenido principal: 689 · Imágenes: 1 · Enlaces internos: 17
 - Title: Geometría sagrada y símbolos: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Flor de la Vida, Metatrón, sólidos platónicos y proporción áurea. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -157,7 +157,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/civilizaciones-antiguas/index.html
-- Palabras en contenido principal: 392 · Imágenes: 0 · Enlaces internos: 21
+- Palabras en contenido principal: 441 · Imágenes: 0 · Enlaces internos: 23
 - Title: Civilizaciones antiguas | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -240,6 +240,12 @@
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
+### etiquetas/espiral-fibonacci/index.html
+- Palabras en contenido principal: 111 · Imágenes: 0 · Enlaces internos: 5
+- Title: Espiral de Fibonacci | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre espiral de fibonacci, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
 ### etiquetas/espiritualidad/index.html
 - Palabras en contenido principal: 290 · Imágenes: 0 · Enlaces internos: 17
 - Title: Espiritualidad | La Tienda de Antigüedades
@@ -271,13 +277,13 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/geometria-sagrada/index.html
-- Palabras en contenido principal: 253 · Imágenes: 0 · Enlaces internos: 13
+- Palabras en contenido principal: 302 · Imágenes: 0 · Enlaces internos: 15
 - Title: Geometría sagrada | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/gobekli-tepe/index.html
-- Palabras en contenido principal: 127 · Imágenes: 0 · Enlaces internos: 7
+- Palabras en contenido principal: 176 · Imágenes: 0 · Enlaces internos: 9
 - Title: Göbekli Tepe | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -295,7 +301,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/index.html
-- Palabras en contenido principal: 648 · Imágenes: 0 · Enlaces internos: 36
+- Palabras en contenido principal: 708 · Imágenes: 0 · Enlaces internos: 39
 - Title: Etiquetas e índices temáticos | La Tienda de Antigüedades
 - Meta description: Explorá todas las etiquetas y archivos temáticos de las investigaciones de La Tienda de Antigüedades.
 - Sin alertas automáticas.
@@ -307,7 +313,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/luna/index.html
-- Palabras en contenido principal: 221 · Imágenes: 0 · Enlaces internos: 11
+- Palabras en contenido principal: 270 · Imágenes: 0 · Enlaces internos: 13
 - Title: Luna | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -337,7 +343,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/mitologia-egipcia/index.html
-- Palabras en contenido principal: 658 · Imágenes: 0 · Enlaces internos: 35
+- Palabras en contenido principal: 707 · Imágenes: 0 · Enlaces internos: 37
 - Title: Mitología egipcia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -364,6 +370,12 @@
 - Palabras en contenido principal: 341 · Imágenes: 0 · Enlaces internos: 17
 - Title: Pensamiento crítico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
+### etiquetas/piramides-bosnia/index.html
+- Palabras en contenido principal: 77 · Imágenes: 0 · Enlaces internos: 3
+- Title: Pirámides de Bosnia | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre pirámides de bosnia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/poder-sociedades/index.html
@@ -397,7 +409,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/sacsayhuaman/index.html
-- Palabras en contenido principal: 92 · Imágenes: 0 · Enlaces internos: 5
+- Palabras en contenido principal: 141 · Imágenes: 0 · Enlaces internos: 7
 - Title: Sacsayhuamán | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -414,8 +426,14 @@
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre sumeria, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
+### etiquetas/tuneles-ravne/index.html
+- Palabras en contenido principal: 77 · Imágenes: 0 · Enlaces internos: 3
+- Title: Túneles de Ravne | La Tienda de Antigüedades
+- Meta description: Investigaciones de La Tienda de Antigüedades sobre túneles de ravne, sus fuentes, contexto y distintas interpretaciones.
+- Sin alertas automáticas.
+
 ### index.html
-- Palabras en contenido principal: 2611 · Imágenes: 1 · Enlaces internos: 171
+- Palabras en contenido principal: 2655 · Imágenes: 1 · Enlaces internos: 173
 - Title: La Tienda de Antigüedades | Historias, misterios y conocimientos olvidados
 - Meta description: Una historia de dioses, extraterrestres, imperios y conocimientos olvidados. Investigaciones sobre civilizaciones antiguas, símbolos, conciencia y la realidad.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -667,8 +685,15 @@
 - Meta description: Qué significaba el pesaje del corazón en el antiguo Egipto: Ma
 - Sin alertas automáticas.
 
+### publicaciones/piramides-bosnia-visoko-tuneles-ravne-espiral-fibonacci/index.html
+- Palabras en contenido principal: 3041 · Imágenes: 2 · Enlaces internos: 28
+- Title: Pirámides de Bosnia: Visoko, los túneles de Ravne y la espiral de Fibonacci | La Tienda de Antigüedades
+- Meta description: Una investigación sobre las cinco formaciones de Visoko, los túneles de Ravne, las mediciones del aire, los iones negativos y la espiral Fibonacci: qué muestran las fuentes y qué sigue en debate.
+- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- **REVISAR:** Descripción larga para revisar su presentación; no es un límite de Google.
+
 ### publicaciones/proporcion-aurea-fibonacci-matematica-naturaleza-mito/index.html
-- Palabras en contenido principal: 2964 · Imágenes: 1 · Enlaces internos: 17
+- Palabras en contenido principal: 2967 · Imágenes: 1 · Enlaces internos: 18
 - Title: La proporción áurea: matemática, naturaleza y el mito de la fórmula universal
 - Meta description: Qué es la proporción áurea, dónde aparece en matemáticas y naturaleza, y por qué muchas atribuciones artísticas y arquitectónicas están exageradas.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.

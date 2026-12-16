@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "tags": [
     {
       "name": "Mesopotamia",
@@ -13,18 +13,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Relaciones humanas",
-      "slug": "relaciones-humanas",
-      "aliases": [
-        "relaciones humanas",
-        "vínculos",
-        "vinculos",
-        "generosidad",
-        "compartir"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Mitología egipcia",
       "slug": "mitologia-egipcia",
       "aliases": [
@@ -36,6 +24,18 @@
         "Ma'at"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Relaciones humanas",
+      "slug": "relaciones-humanas",
+      "aliases": [
+        "relaciones humanas",
+        "vínculos",
+        "vinculos",
+        "generosidad",
+        "compartir"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Sumeria",
@@ -295,6 +295,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Göbekli Tepe",
+      "slug": "gobekli-tepe",
+      "aliases": [
+        "Göbekli Tepe",
+        "Gobekli Tepe"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Dimensiones",
       "slug": "dimensiones",
       "aliases": [
@@ -348,13 +357,13 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología hitita, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Göbekli Tepe",
-      "slug": "gobekli-tepe",
+      "name": "Sacsayhuamán",
+      "slug": "sacsayhuaman",
       "aliases": [
-        "Göbekli Tepe",
-        "Gobekli Tepe"
+        "Sacsayhuamán",
+        "Sacsayhuaman"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Marduk y Tiamat",
@@ -368,13 +377,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre marduk y tiamat, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Sacsayhuamán",
-      "slug": "sacsayhuaman",
+      "name": "Espiral de Fibonacci",
+      "slug": "espiral-fibonacci",
       "aliases": [
-        "Sacsayhuamán",
-        "Sacsayhuaman"
+        "espiral de Fibonacci",
+        "espiral Fibonacci",
+        "secuencia de Fibonacci",
+        "phi",
+        "1.618"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre espiral de fibonacci, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Liquidez y circulación",
@@ -398,6 +410,31 @@
         "Operación Northwoods"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Pirámides de Bosnia",
+      "slug": "piramides-bosnia",
+      "aliases": [
+        "Pirámides de Bosnia",
+        "pirámides bosnias",
+        "Visoko",
+        "Visočica",
+        "Bosnian Pyramid"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre pirámides de bosnia, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Túneles de Ravne",
+      "slug": "tuneles-ravne",
+      "aliases": [
+        "túneles de Ravne",
+        "Ravne",
+        "Ravne 3",
+        "Ravne 4",
+        "Ravne 5",
+        "Ravne 6"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre túneles de ravne, sus fuentes, contexto y distintas interpretaciones."
     }
   ],
   "articles": [
@@ -828,10 +865,26 @@
       ]
     },
     {
+      "slug": "piramides-bosnia-visoko-tuneles-ravne-espiral-fibonacci",
+      "category": "civilizaciones-antiguas-origenes",
+      "tags": [
+        "mitologia-egipcia",
+        "civilizaciones-antiguas",
+        "luna",
+        "geometria-sagrada",
+        "piramides-bosnia",
+        "tuneles-ravne",
+        "espiral-fibonacci",
+        "gobekli-tepe",
+        "sacsayhuaman"
+      ]
+    },
+    {
       "slug": "proporcion-aurea-fibonacci-matematica-naturaleza-mito",
       "category": "geometria-sagrada-simbolos",
       "tags": [
-        "geometria-sagrada"
+        "geometria-sagrada",
+        "espiral-fibonacci"
       ]
     },
     {
