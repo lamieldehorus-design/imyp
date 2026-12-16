@@ -84,6 +84,8 @@
 
 
 
+
+
 <p class="lead">Hay relatos antiguos que empiezan por el principio del mundo. Atrahasis empieza con un problema bastante terrenal: alguien tiene que trabajar. En este poema acadio, los dioses cargan con tareas agotadoras, se rebelan contra el orden impuesto y terminan creando a los seres humanos para que asuman parte de ese trabajo. Mucho después, la misma humanidad que debía resolver el problema se vuelve, para Enlil, una fuente de ruido insoportable. Entonces aparece el diluvio. No es solamente una historia de supervivencia: es una narración sobre autoridad, esfuerzo, creación, límites y las consecuencias de un poder que no sabe convivir con aquello que ha creado.</p>
 <figure class="article-illustration">
 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Babylon%20Story%20of%20the%20Flood%2C%20Tablet%20containing%20the%20Epic%20of%20Atrahasis%2C%201635%20BCE%2C%20probably%20from%20Sipar.%20Currently%20at%20the%20British%20Museum.jpg?width=1200" alt="Fragmentos de una tablilla de arcilla que conserva parte del poema acadio de Atrahasis, procedente de Sippar y conservada en el Museo Británico." loading="lazy" decoding="async">
@@ -109,6 +111,7 @@
 <p>Enlil decide acabar con la humanidad mediante una inundación. Enki está comprometido por un juramento, pero encuentra una salida: transmite la advertencia a Atrahasis dirigiéndose a una pared o estructura de cañas, de modo que el mensaje pueda llegar al protagonista sin presentarse como una desobediencia directa ante los demás dioses. Atrahasis recibe instrucciones para construir una embarcación y preservar la vida.</p>
 <p>La escena es una de las partes que conectan Atrahasis con otros relatos mesopotámicos del diluvio. Sin embargo, cada versión conserva su propia organización. El relato sumerio de Zi-ud-sura, el poema acadio de Atrahasis y la historia de Utnapishtim en la tablilla XI de Gilgamesh comparten motivos, pero no son un único texto con tres nombres. En Atrahasis, el diluvio surge después de una historia sobre el trabajo de los dioses y la creación humana; en Gilgamesh, el episodio queda integrado en la búsqueda de inmortalidad del rey de Uruk.</p>
 <p>Para comparar las tres composiciones con más detalle, podés seguir con <a href="/publicaciones/que-fue-sumeria-ciudades-escritura-cuneiforme/">la investigación sobre Sumeria y el relato de Zi-ud-sura</a> y con <a href="/publicaciones/epopeya-gilgamesh-inundacion-inmortalidad-mesopotamia/">la tablilla XI de Gilgamesh y el viaje de Utnapishtim</a>.</p>
+
 
 
 
@@ -213,6 +216,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

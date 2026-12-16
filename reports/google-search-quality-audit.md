@@ -31,7 +31,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/civilizaciones-antiguas-origenes/index.html
-- Palabras en contenido principal: 1270 · Imágenes: 1 · Enlaces internos: 82
+- Palabras en contenido principal: 1268 · Imágenes: 1 · Enlaces internos: 81
 - Title: Civilizaciones antiguas y orígenes: mayas, Sumeria y mundos antiguos | La Tienda de Antigüedades
 - Meta description: Investigaciones sobre Sumeria, Egipto, el mundo maya, Palenque, Pakal, Göbekli Tepe y otras culturas antiguas. Historia, símbolos, arqueología y preguntas abiertas con fuentes.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -313,7 +313,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/luna/index.html
-- Palabras en contenido principal: 259 · Imágenes: 0 · Enlaces internos: 13
+- Palabras en contenido principal: 221 · Imágenes: 0 · Enlaces internos: 11
 - Title: Luna | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -686,7 +686,7 @@
 - Sin alertas automáticas.
 
 ### publicaciones/piramides-bosnia-visoko-tuneles-ravne-espiral-fibonacci/index.html
-- Palabras en contenido principal: 4052 · Imágenes: 2 · Enlaces internos: 42
+- Palabras en contenido principal: 4137 · Imágenes: 2 · Enlaces internos: 41
 - Title: Pirámides de Bosnia: Visoko, los túneles de Ravne y la espiral de Fibonacci | La Tienda de Antigüedades
 - Meta description: Investigación sobre los materiales de Visoko, ensayos de resistencia, las cuatro caras, los túneles de Ravne, mediciones ambientales y geometría Fibonacci.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
