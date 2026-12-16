@@ -127,6 +127,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Espiritualidad",
+      "slug": "espiritualidad",
+      "aliases": [
+        "espiritualidad",
+        "karma",
+        "reencarnación",
+        "meditación"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Extraterrestres",
       "slug": "extraterrestres",
       "aliases": [
@@ -151,15 +162,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Espiritualidad",
-      "slug": "espiritualidad",
+      "name": "Geometría sagrada",
+      "slug": "geometria-sagrada",
       "aliases": [
-        "espiritualidad",
-        "karma",
-        "reencarnación",
-        "meditación"
+        "geometría sagrada",
+        "geometria sagrada",
+        "flor de la vida",
+        "proporción áurea"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Hermetismo",
@@ -183,15 +194,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre diluvio mesopotámico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Geometría sagrada",
-      "slug": "geometria-sagrada",
+      "name": "Conciencia",
+      "slug": "conciencia",
       "aliases": [
-        "geometría sagrada",
-        "geometria sagrada",
-        "flor de la vida",
-        "proporción áurea"
+        "conciencia humana",
+        "estado de conciencia",
+        "estados de conciencia",
+        "conciencia colectiva",
+        "consciencia"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre conciencia, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Luna",
@@ -218,18 +230,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Conciencia",
-      "slug": "conciencia",
-      "aliases": [
-        "conciencia humana",
-        "estado de conciencia",
-        "estados de conciencia",
-        "conciencia colectiva",
-        "consciencia"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre conciencia, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Credo Mutwa",
       "slug": "credo-mutwa",
       "aliases": [
@@ -247,6 +247,15 @@
         "zulus"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre pueblos zulúes, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Göbekli Tepe",
+      "slug": "gobekli-tepe",
+      "aliases": [
+        "Göbekli Tepe",
+        "Gobekli Tepe"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Mitología griega",
@@ -281,6 +290,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre chakras, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Sacsayhuamán",
+      "slug": "sacsayhuaman",
+      "aliases": [
+        "Sacsayhuamán",
+        "Sacsayhuaman"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Deuda y crédito",
       "slug": "deuda-credito",
       "aliases": [
@@ -293,15 +311,6 @@
         "obligación de pago"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Göbekli Tepe",
-      "slug": "gobekli-tepe",
-      "aliases": [
-        "Göbekli Tepe",
-        "Gobekli Tepe"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre göbekli tepe, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Dimensiones",
@@ -357,13 +366,29 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología hitita, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Sacsayhuamán",
-      "slug": "sacsayhuaman",
+      "name": "Pirámides de Bosnia",
+      "slug": "piramides-bosnia",
       "aliases": [
-        "Sacsayhuamán",
-        "Sacsayhuaman"
+        "Pirámides de Bosnia",
+        "pirámides bosnias",
+        "Visoko",
+        "Visočica",
+        "Bosnian Pyramid"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre sacsayhuamán, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre pirámides de bosnia, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Túneles de Ravne",
+      "slug": "tuneles-ravne",
+      "aliases": [
+        "túneles de Ravne",
+        "Ravne",
+        "Ravne 3",
+        "Ravne 4",
+        "Ravne 5",
+        "Ravne 6"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre túneles de ravne, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Marduk y Tiamat",
@@ -410,31 +435,6 @@
         "Operación Northwoods"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre conspiraciones, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Pirámides de Bosnia",
-      "slug": "piramides-bosnia",
-      "aliases": [
-        "Pirámides de Bosnia",
-        "pirámides bosnias",
-        "Visoko",
-        "Visočica",
-        "Bosnian Pyramid"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre pirámides de bosnia, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Túneles de Ravne",
-      "slug": "tuneles-ravne",
-      "aliases": [
-        "túneles de Ravne",
-        "Ravne",
-        "Ravne 3",
-        "Ravne 4",
-        "Ravne 5",
-        "Ravne 6"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre túneles de ravne, sus fuentes, contexto y distintas interpretaciones."
     }
   ],
   "articles": [
@@ -545,6 +545,20 @@
         "geometria-sagrada",
         "extraterrestres",
         "pakal-palenque"
+      ]
+    },
+    {
+      "slug": "cristal-maestro-cuarzo-energia-monolitos",
+      "category": "geometria-sagrada-simbolos",
+      "tags": [
+        "civilizaciones-antiguas",
+        "conciencia",
+        "geometria-sagrada",
+        "espiritualidad",
+        "piramides-bosnia",
+        "tuneles-ravne",
+        "gobekli-tepe",
+        "sacsayhuaman"
       ]
     },
     {
