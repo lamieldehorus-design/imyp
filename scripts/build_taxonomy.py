@@ -46,7 +46,10 @@ VOCAB = [
 ("Psicología social","psicologia-social",["psicología social","psicologia social","comportamiento social","conducta prosocial"]),
 ("Relaciones humanas","relaciones-humanas",["relaciones humanas","vínculos","vinculos","generosidad","compartir"]),
 ("Liquidez y circulación","liquidez-circulacion",["liquidez","circulación del dinero","circulacion del dinero","cadena de pagos","medio de pago"]),
-("Pirámides de Bosnia","piramides-bosnia",["Pirámides de Bosnia","pirámides bosnias","Visoko","Visočica","Bosnian Pyramid"]),\n("Túneles de Ravne","tuneles-ravne",["túneles de Ravne","Ravne","Ravne 3","Ravne 4","Ravne 5","Ravne 6"]),\n("Espiral de Fibonacci","espiral-fibonacci",["espiral de Fibonacci","espiral Fibonacci","secuencia de Fibonacci","phi","1.618"]),\n("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
+("Pirámides de Bosnia","piramides-bosnia",["Pirámides de Bosnia","pirámides bosnias","Visoko","Visočica","Bosnian Pyramid"]),
+("Túneles de Ravne","tuneles-ravne",["túneles de Ravne","Ravne","Ravne 3","Ravne 4","Ravne 5","Ravne 6"]),
+("Espiral de Fibonacci","espiral-fibonacci",["espiral de Fibonacci","espiral Fibonacci","secuencia de Fibonacci","phi","1.618"]),
+("Göbekli Tepe","gobekli-tepe",["Göbekli Tepe","Gobekli Tepe"]),
 ("Pakal y Palenque","pakal-palenque",["Pakal","Palenque","K’inich Janaab’"]),
 ("Sacsayhuamán","sacsayhuaman",["Sacsayhuamán","Sacsayhuaman"]),
 ]
