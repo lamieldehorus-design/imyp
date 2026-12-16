@@ -56,6 +56,7 @@
 
 
 
+
 </header>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hermes%20and%20his%20pictoral%20Tabula.jpg?width=1400" alt="Grabado hermético de finales del siglo XVI asociado a Hermes Trismegisto y a la tradición de la Tabla Esmeralda." loading="lazy" decoding="async"><figcaption>Grabado hermético de finales del siglo XVI, asociado a la tradición de la Tabla Esmeralda. <a href="https://commons.wikimedia.org/wiki/File:Hermes_and_his_pictoral_Tabula.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, procedencia y licencia ↗</a></figcaption></figure>
 <article 
@@ -71,6 +72,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -116,6 +118,7 @@ class="article-content">
 <p>¿Por qué una corriente filosófica o religiosa querría atribuir sus enseñanzas a un sabio remoto? Porque la antigüedad podía ser una forma poderosa de legitimidad. En muchas culturas antiguas, una enseñanza parecía más autorizada si se presentaba como heredera de una sabiduría primordial, conservada por sacerdotes, sabios o figuras divinas.</p>
 <p>El capítulo de McGrath estudia este mecanismo en el primer tratado hermético: la tradición se presenta como más antigua de lo que permiten establecer los textos conservados. La atribución a un sabio egipcio primordial no debe leerse solamente como una mentira moderna o una falsificación en el sentido actual. Forma parte de una manera antigua de construir autoridad religiosa y de ubicar una enseñanza dentro de una genealogía prestigiosa.</p>
 <p>Eso tampoco significa que debamos aceptar literalmente esa antigüedad. Una cosa es comprender por qué un texto reclama una procedencia remota y otra es afirmar que esa procedencia está demostrada. El trabajo histórico empieza cuando comparamos la declaración del propio texto con su lengua, sus ideas, sus manuscritos y su contexto cultural.</p>
+
 
 
 
@@ -244,6 +247,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

@@ -38,6 +38,7 @@
 
 
 
+
 </header>
 <article>
 <!-- ARTICLE_SHARE_TOP --><section class="article-share article-share-top" aria-label="Compartir esta investigación">
@@ -52,6 +53,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -114,6 +116,7 @@
 <p>Los acontecimientos emocionales suelen dejar recuerdos importantes. Pero intensidad emocional no equivale a una grabación exacta. Podemos conservar con fuerza el significado general de una experiencia y perder detalles periféricos; también podemos añadir información con el tiempo o reinterpretar lo sucedido desde nuestra situación actual.</p>
 <p>Wardell y Palombo revisaron en 2024 la estabilidad y maleabilidad de los recuerdos autobiográficos emocionales en <em>Nature Reviews Psychology</em>. Señalan que recuerdos de experiencias muy positivas o negativas pueden sentirse vívidos y persistentes, mientras ciertos contenidos se olvidan o se incorporan nuevos detalles. También analizan cómo las narrativas personales permiten extraer significado de las experiencias y cómo esos recuerdos participan en la imaginación del futuro.</p>
 <p>Esto no significa que una emoción sea falsa ni que el sufrimiento de alguien deba ponerse en duda. Una vivencia puede haber sido profundamente real y dolorosa aunque algunos detalles temporales o periféricos sean inciertos. La prudencia científica no es una excusa para invalidar a las personas; es una forma de evitar conclusiones que los datos no permiten.</p>
+
 
 
 
@@ -278,6 +281,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

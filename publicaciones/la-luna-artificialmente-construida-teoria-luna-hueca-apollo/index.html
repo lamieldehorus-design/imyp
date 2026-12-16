@@ -56,6 +56,7 @@
 
 
 
+
 </header>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apollo%2011%20image%20of%20a%20nearly%20full%20Moon.jpg?width=1400" alt="La Luna fotografiada por la tripulación del Apolo 11 durante el regreso a la Tierra, el 21 de julio de 1969." loading="lazy" decoding="async"><figcaption>NASA, misión Apolo 11, 1969; imagen de archivo de la NASA. <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_image_of_a_nearly_full_Moon.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <article 
@@ -71,6 +72,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -117,6 +119,7 @@ class="article-content">
 <p>Una estructura tecnológica no se reconoce solamente porque algo resulte extraño. Necesitaríamos indicios positivos y repetibles: materiales con composición o microestructura que no encaje con procesos geológicos conocidos; geometrías internas regulares que no puedan explicarse por fracturas, capas o impactos; señales energéticas localizadas y persistentes; mecanismos observables; o artefactos cuya fabricación pudiera demostrarse mediante análisis independientes.</p>
 <p>También sería importante que diferentes equipos, con instrumentos y métodos distintos, pudieran reproducir los resultados. Una imagen ambigua, una lectura aislada o una frase sacada de contexto no alcanzan. Cuanto más extraordinaria es la afirmación, más importante resulta que la evidencia sea pública, medible y verificable.</p>
 <p>Esto no es poner una barrera imposible. Es definir qué tipo de hallazgo cambiaría realmente nuestra comprensión. Si la hipótesis es que la Luna fue construida, debe poder arriesgar predicciones: indicar qué deberíamos encontrar, dónde y con qué instrumento. Si cualquier resultado puede reinterpretarse como confirmación, entonces la idea no está siendo puesta a prueba.</p>
+
 
 
 
@@ -246,6 +249,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

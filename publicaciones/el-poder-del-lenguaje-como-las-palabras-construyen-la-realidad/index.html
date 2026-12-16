@@ -38,6 +38,7 @@
 
 
 
+
 </header>
 <article>
 <!-- ARTICLE_SHARE_TOP --><section class="article-share article-share-top" aria-label="Compartir esta investigación">
@@ -52,6 +53,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -111,6 +113,7 @@
 <p>En educación, el modo de formular una pregunta puede abrir o cerrar posibilidades. No es igual pedir que un estudiante repita una definición que invitarlo a comparar argumentos, identificar supuestos y explicar por qué una conclusión se sostiene. El vocabulario no reemplaza el conocimiento, pero puede orientar el tipo de pensamiento que una actividad exige.</p>
 <p>En las tradiciones religiosas y filosóficas, palabras como alma, espíritu, pecado, liberación, conciencia, destino o trascendencia poseen historias y sentidos específicos. No conviene tratarlas como si fueran sinónimos universales. Comprenderlas requiere conocer la tradición, la época, el autor y el uso que se les dio. Una misma palabra puede cambiar de significado entre culturas y también dentro de una misma tradición.</p>
 <p>La cultura transmite formas de nombrar lo valioso, lo normal, lo peligroso y lo permitido. Eso no significa que exista una única maquinaria central que diseñe todas las palabras para controlar a la sociedad. Las lenguas cambian por millones de interacciones, disputas, instituciones, medios y decisiones cotidianas. Pero sí podemos investigar quién tiene más capacidad para instalar términos, repetirlos y convertirlos en lenguaje oficial.</p>
+
 
 
 
@@ -260,6 +263,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

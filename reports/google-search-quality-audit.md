@@ -127,7 +127,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/anunnaki/index.html
-- Palabras en contenido principal: 478 · Imágenes: 0 · Enlaces internos: 25
+- Palabras en contenido principal: 481 · Imágenes: 0 · Enlaces internos: 25
 - Title: Anunnaki | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre anunnaki, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -157,7 +157,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/civilizaciones-antiguas/index.html
-- Palabras en contenido principal: 472 · Imágenes: 0 · Enlaces internos: 25
+- Palabras en contenido principal: 475 · Imágenes: 0 · Enlaces internos: 25
 - Title: Civilizaciones antiguas | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -187,19 +187,19 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/credo-mutwa/index.html
-- Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
+- Palabras en contenido principal: 216 · Imágenes: 0 · Enlaces internos: 11
 - Title: Credo Mutwa | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre credo mutwa, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/deuda-credito/index.html
-- Palabras en contenido principal: 198 · Imágenes: 0 · Enlaces internos: 9
+- Palabras en contenido principal: 202 · Imágenes: 0 · Enlaces internos: 9
 - Title: Deuda y crédito | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/diluvio-mesopotamico/index.html
-- Palabras en contenido principal: 295 · Imágenes: 0 · Enlaces internos: 15
+- Palabras en contenido principal: 298 · Imágenes: 0 · Enlaces internos: 15
 - Title: Diluvio mesopotámico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre diluvio mesopotámico, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -217,7 +217,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/dinero-economia/index.html
-- Palabras en contenido principal: 381 · Imágenes: 0 · Enlaces internos: 21
+- Palabras en contenido principal: 385 · Imágenes: 0 · Enlaces internos: 21
 - Title: Dinero y economía | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre dinero y economía, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -229,7 +229,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/enki/index.html
-- Palabras en contenido principal: 519 · Imágenes: 0 · Enlaces internos: 27
+- Palabras en contenido principal: 522 · Imágenes: 0 · Enlaces internos: 27
 - Title: Enki | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre enki, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -253,7 +253,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/extraterrestres/index.html
-- Palabras en contenido principal: 369 · Imágenes: 0 · Enlaces internos: 19
+- Palabras en contenido principal: 372 · Imágenes: 0 · Enlaces internos: 19
 - Title: Extraterrestres | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -277,7 +277,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/geometria-sagrada/index.html
-- Palabras en contenido principal: 333 · Imágenes: 0 · Enlaces internos: 17
+- Palabras en contenido principal: 336 · Imágenes: 0 · Enlaces internos: 17
 - Title: Geometría sagrada | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -307,7 +307,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/liquidez-circulacion/index.html
-- Palabras en contenido principal: 69 · Imágenes: 0 · Enlaces internos: 3
+- Palabras en contenido principal: 71 · Imágenes: 0 · Enlaces internos: 3
 - Title: Liquidez y circulación | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre liquidez y circulación, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -337,13 +337,13 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/mesopotamia/index.html
-- Palabras en contenido principal: 715 · Imágenes: 0 · Enlaces internos: 37
+- Palabras en contenido principal: 717 · Imágenes: 0 · Enlaces internos: 37
 - Title: Mesopotamia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mesopotamia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/mitologia-egipcia/index.html
-- Palabras en contenido principal: 696 · Imágenes: 0 · Enlaces internos: 37
+- Palabras en contenido principal: 703 · Imágenes: 0 · Enlaces internos: 37
 - Title: Mitología egipcia | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -361,7 +361,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/pakal-palenque/index.html
-- Palabras en contenido principal: 137 · Imágenes: 0 · Enlaces internos: 7
+- Palabras en contenido principal: 140 · Imágenes: 0 · Enlaces internos: 7
 - Title: Pakal y Palenque | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pakal y palenque, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -391,19 +391,19 @@
 - Sin alertas automáticas.
 
 ### etiquetas/psicologia-social/index.html
-- Palabras en contenido principal: 142 · Imágenes: 0 · Enlaces internos: 7
+- Palabras en contenido principal: 146 · Imágenes: 0 · Enlaces internos: 7
 - Title: Psicología social | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/pueblos-zulues/index.html
-- Palabras en contenido principal: 213 · Imágenes: 0 · Enlaces internos: 11
+- Palabras en contenido principal: 216 · Imágenes: 0 · Enlaces internos: 11
 - Title: Pueblos zulúes | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pueblos zulúes, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/relaciones-humanas/index.html
-- Palabras en contenido principal: 613 · Imágenes: 0 · Enlaces internos: 35
+- Palabras en contenido principal: 617 · Imágenes: 0 · Enlaces internos: 35
 - Title: Relaciones humanas | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.

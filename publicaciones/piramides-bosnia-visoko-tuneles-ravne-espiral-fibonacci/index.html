@@ -40,7 +40,7 @@
 <p class="eyebrow">Investigación · Civilizaciones antiguas, geometría y lugares enigmáticos</p>
 <h1>Pirámides de Bosnia: Visoko, los túneles de Ravne y la espiral de Fibonacci</h1>
 <p class="article-meta">Investigación documental, arqueológica y ambiental · Publicada el 16 de diciembre de 2026</p>
-<!-- TAXONOMY_CHIPS --><div class="article-tags" aria-label="Etiquetas de esta investigación"> <span class="article-taxonomy-label">Etiquetas:</span> <a class="tag-chip" href="/etiquetas/piramides-bosnia/">Pirámides de Bosnia</a> <a class="tag-chip" href="/etiquetas/visoko/">Visoko</a> <a class="tag-chip" href="/etiquetas/tuneles-ravne/">Túneles de Ravne</a> <a class="tag-chip" href="/etiquetas/espiral-fibonacci/">Espiral de Fibonacci</a> <a class="tag-chip" href="/etiquetas/geologia/">Geología</a> <a class="tag-chip" href="/etiquetas/materiales/">Materiales</a> <a class="tag-chip" href="/etiquetas/resistencia-materiales/">Resistencia de materiales</a> <a class="tag-chip" href="/etiquetas/iones-negativos/">Iones negativos</a> <a class="tag-chip" href="/etiquetas/arqueologia/">Arqueología</a> <a class="tag-chip" href="/etiquetas/geometria-sagrada/">Geometría sagrada</a></div>
+<!-- TAXONOMY_CHIPS --><div class="article-tags" aria-label="Etiquetas de esta investigación"> <span class="article-taxonomy-label">Etiquetas:</span> <a class="tag-chip" href="/etiquetas/mitologia-egipcia/">Mitología egipcia</a> <a class="tag-chip" href="/etiquetas/civilizaciones-antiguas/">Civilizaciones antiguas</a> <a class="tag-chip" href="/etiquetas/geometria-sagrada/">Geometría sagrada</a> <a class="tag-chip" href="/etiquetas/piramides-bosnia/">Pirámides de Bosnia</a> <a class="tag-chip" href="/etiquetas/tuneles-ravne/">Túneles de Ravne</a> <a class="tag-chip" href="/etiquetas/espiral-fibonacci/">Espiral de Fibonacci</a> <a class="tag-chip" href="/etiquetas/gobekli-tepe/">Göbekli Tepe</a> <a class="tag-chip" href="/etiquetas/sacsayhuaman/">Sacsayhuamán</a></div>
 <!-- ARTICLE_SHARE_TOP --><section class="article-share article-share-top" aria-label="Compartir esta investigación">
   <div class="article-share-copy">
     <p class="article-share-kicker">UNA IDEA INTERESANTE MERECE CIRCULAR</p>
@@ -53,6 +53,8 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
+
 
 
 
@@ -110,6 +112,7 @@
 <p>En los trabajos publicados sobre Ravne 3 se describen muros de piedra seca que cierran pasajes o separan cavidades, rellenos compactados y depósitos de materiales. Una datación U-Th comunicada para una estalagmita identificada como S002 dio una edad aproximada de 5.900 ± 300 años antes del presente. Esa fecha corresponde a la formación mineral analizada y a su posición estratigráfica; no es una datación directa de la construcción de todo el túnel. En otro contexto, material orgánico asociado a actividad humana fue fechado por radiocarbono en época romana. Son referencias distintas y no deben mezclarse en una sola fecha de origen.</p>
 <p>En 2026 también se difundieron resultados de Ravne 6 con objetos orgánicos y muestras de madera atribuidos a una fase tardomedieval, aproximadamente entre fines del siglo XV y comienzos del XVI. El conjunto de datos apunta a múltiples episodios de actividad, cierre, relleno y reapertura en diferentes sectores. Para reconstruir la historia completa hacen falta los informes de excavación, la ubicación de cada hallazgo y la relación exacta entre los materiales fechados y las estructuras.</p>
 <p>Una cosa es afirmar que hay pasajes subterráneos con modificaciones humanas y muros construidos; otra, demostrar que todos los túneles conectan físicamente con las cinco formaciones del valle. La conexión global debe verificarse mediante levantamientos continuos, geofísica, planos tridimensionales y exploración documentada. La existencia de un laberinto no demuestra por sí sola que cada colina tenga una entrada o cámara interior.</p>
+
 
 
 
@@ -204,6 +207,60 @@ document.addEventListener("click",async function(event){const button=event.targe
 <script async src="https://www.statcounter.com/counter/counter.js"></script>
 <noscript><div class="statcounter"><a title="Web Analytics" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img class="statcounter" src="https://c.statcounter.com/13359488/0/c65a5a39/1/" alt="Web Analytics"></a></div></noscript>
 <script>var sc_project=13359488;var sc_invisible=1;var sc_security="c65a5a39";</script>
+<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
 <script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");

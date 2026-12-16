@@ -31,6 +31,7 @@
 
 
 
+
 </header>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20crescent%2C%20symbol%20of%20the%20goddess%20Sin.%20Detail%2C%20stele%20of%20Bel-harran-beli-usur%2C%20from%20Tell%20Abda%2C%208th%20century%20BCE.%20Ancient%20Orient%20Museum%2C%20Istanbul%2C%20Turkey.jpg?width=1400" alt="Detalle de una estela mesopotámica del siglo VIII a. C. con el creciente lunar, símbolo del dios Sin, asociado con Nanna." loading="lazy" decoding="async"><figcaption>Osama Shukir Muhammed Amin, 2018; fotografía bajo licencia CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:The_crescent,_symbol_of_the_goddess_Sin._Detail,_stele_of_Bel-harran-beli-usur,_from_Tell_Abda,_8th_century_BCE._Ancient_Orient_Museum,_Istanbul,_Turkey.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <article 
@@ -46,6 +47,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -91,6 +93,7 @@ class="article-content">
 <p>En Mesopotamia, la observación de la Luna estuvo ligada a la interpretación de presagios. Los especialistas registraban eclipses, halos, posiciones y apariciones, y relacionaban esos fenómenos con posibles consecuencias para el rey, el territorio o la comunidad. Los archivos de observaciones se convirtieron en una forma de conocimiento acumulativo.</p>
 <p>Con el tiempo, los astrónomos babilónicos desarrollaron métodos matemáticos para predecir fenómenos lunares y planetarios. Esa capacidad no surgió de un salto mágico: fue resultado de observaciones repetidas, registros escritos, cálculo y transmisión del saber entre generaciones. La historia de la astronomía antigua muestra que el pensamiento humano podía alcanzar una sofisticación notable mucho antes de los instrumentos modernos.</p>
 <p>Pero hay una diferencia entre predecir un eclipse y demostrar que un eclipse anuncia un acontecimiento político. La primera afirmación puede contrastarse mediante observación y cálculo. La segunda pertenece a un sistema religioso de interpretación. Ambas aparecen en los documentos antiguos, pero no tienen el mismo estatuto epistemológico.</p>
+
 
 
 
@@ -206,6 +209,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

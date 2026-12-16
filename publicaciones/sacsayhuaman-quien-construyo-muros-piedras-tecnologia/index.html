@@ -73,6 +73,8 @@
 
 
 
+
+
 <p class="lead">Hay lugares donde la piedra parece haber dejado de ser piedra para convertirse en un rompecabezas gigantesco. En las alturas de Cusco, Sacsayhuamán conserva muros formados por bloques de formas irregulares, algunos enormes, encajados sin el uso visible de mortero. Las juntas cambian de dirección, las superficies no siguen una geometría repetitiva y cada bloque parece responder a los que tiene alrededor. La pregunta es inevitable: ¿quién hizo esto, con qué conocimientos y por qué una parte tan importante de la construcción original terminó desapareciendo?</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sacsayhuaman_Cusco_Peru.jpg?width=1400" alt="Grandes bloques poligonales de piedra encajados en los muros de Sacsayhuamán, Cusco, Perú" loading="lazy" decoding="async"><figcaption>Muros monumentales de Sacsayhuamán, en Cusco. La geometría de los bloques y la variedad de sus juntas son parte central del debate sobre la arquitectura inca. <a href="https://commons.wikimedia.org/wiki/Category:Sacsayhuam%C3%A1n" target="_blank" rel="noopener noreferrer">Consultar imágenes y procedencias en Wikimedia Commons</a>.</figcaption></figure>
 
@@ -108,6 +110,7 @@
 <p>El libro <em>Inka Bodies and the Body of Christ</em>, de la historiadora del arte Carolyn Dean, documenta que la extracción de piedra de Saqsaywaman continuó pese a una prohibición municipal de 1561. La autora recoge que en 1571 el corregidor de Cusco estimó que el complejo todavía podía proporcionar suficiente piedra trabajada para construir cuatro iglesias tan grandes como las de Sevilla. Dean también cita documentos y cronistas que registran el uso de piedras del sitio en edificios de la ciudad, incluida la catedral.</p>
 <p>El propio Plan Maestro del Ministerio de Cultura peruano describe el saqueo de estructuras incas para reutilizar sus materiales en las construcciones virreinales y señala que esa práctica se prolongó durante siglos. No estamos hablando de una teoría alternativa: la reutilización de materiales está documentada en fuentes históricas y en la investigación patrimonial.</p>
 <p>Esto cambia la lectura de las ruinas. Algunas ausencias no son misterios de construcción, sino consecuencias de una transformación histórica. Los bloques que hoy vemos dispersos o faltantes pudieron formar parte de estructuras que fueron desmontadas, trasladadas y reutilizadas. El monumento que llegó hasta nosotros es, en parte, el resultado de lo que sobrevivió a esa extracción.</p>
+
 
 
 
@@ -229,6 +232,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

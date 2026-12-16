@@ -92,6 +92,8 @@
 
 
 
+
+
 <p class="lead">Imaginá que después de morir no te preguntaran cuánto dinero acumulaste, qué cargo ocupaste, cuántas personas te obedecieron o qué imagen construiste de vos mismo. Imaginá que te colocaran frente a una balanza y que, en uno de sus platillos, pusieran tu propio corazón. En el otro, una pluma. No una espada, no una corona, no una montaña de oro: una pluma asociada con la verdad, la justicia y el orden del universo.</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Weighing%20of%20the%20Heart.svg?width=1400" alt="Representación moderna de la escena egipcia del pesaje del corazón, basada en el Papiro de Ani." loading="lazy" decoding="async"><figcaption>PharaohCrab, 2025; licencia CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:The_Weighing_of_the_Heart.svg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <p>Para los antiguos egipcios, esa escena expresaba una pregunta enorme: ¿la vida que llevaste podía sostenerse frente al orden que debía mantener unido al mundo? El pesaje del corazón es una de las imágenes más conocidas de la religión funeraria egipcia. Pero detrás de la escena hay conceptos que merecen detenerse: qué entendían por corazón, qué representaba Ma'at, por qué intervenían Anubis y Thot, qué papel tenía Osiris y qué significaba realmente ser declarado justo.</p>
@@ -136,6 +138,7 @@
 <p>En la iconografía más conocida, si el corazón no queda equilibrado frente a Ma'at, Ammit lo devora. La criatura combina rasgos de animales asociados con fuerza y peligro: cocodrilo, león e hipopótamo. Su presencia vuelve visible una consecuencia radical: la pérdida de la posibilidad de continuar la existencia después de la muerte.</p>
 <p>Esto no debe confundirse con una condena idéntica al infierno de determinadas tradiciones posteriores. Las religiones tienen imágenes, estructuras y conceptos propios. El destino de quien fracasa en el juicio egipcio se relaciona con la destrucción o la imposibilidad de alcanzar la continuidad deseada, no con una copia anticipada de sistemas teológicos desarrollados en otros contextos.</p>
 <p>La escena transmite una idea central: vivir no era solamente atravesar el tiempo hasta morir. La existencia humana tenía una dimensión ética y cósmica. La conducta podía afectar la posibilidad de seguir participando del orden que sostenía el mundo de los vivos y de los muertos.</p>
+
 
 
 
@@ -267,6 +270,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;
