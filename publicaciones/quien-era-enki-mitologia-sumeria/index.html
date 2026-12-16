@@ -85,6 +85,8 @@
 
 
 
+
+
     <p class="lead">Enki es uno de esos nombres que aparecen una y otra vez cuando empezamos a investigar los relatos de la antigua Mesopotamia. A veces se lo presenta como dios de la sabiduría y de las aguas; otras, como creador y protector de la humanidad. Y en las lecturas modernas sobre los Anunnaki aparece rodeado de una historia mucho más extraordinaria. Pero conviene detenernos: ¿qué sabemos de Enki por los textos mesopotámicos y qué parte pertenece a interpretaciones posteriores?</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ea%20(Babilonian)%20-%20EnKi%20(Sumerian).jpg?width=1400" alt="Detalle del sello de Adda que representa a Ea, divinidad acadia identificada con Enki en la tradición sumeria." loading="lazy" decoding="async"><figcaption>Sello de Adda, colección del British Museum; imagen y atribución en Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Ea_(Babilonian)_-_EnKi_(Sumerian).jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 
@@ -125,6 +127,7 @@
 <h2>Eridu, el paisaje religioso de Enki</h2>
 <p>Enki estuvo estrechamente vinculado con Eridu, una de las ciudades más antiguas del sur mesopotámico y un centro de gran importancia en la memoria religiosa sumeria. Su templo, conocido como E-abzu, conectaba simbólicamente la ciudad con el <em>abzu</em>, las aguas dulces subterráneas que ocupaban un lugar central en la cosmología mesopotámica. No era simplemente una asociación con el agua como recurso cotidiano: el abzu era una dimensión primordial del orden del mundo, vinculada con la fertilidad, la sabiduría y la vida.</p>
 <p>La relación entre Enki y Eridu ayuda a entender por qué su figura no puede reducirse a una lista de atributos. En la religión antigua, una divinidad se encontraba ligada a ciudades, templos, sacerdocios, festividades y tradiciones literarias. La identidad de Enki se formó en una red de prácticas y relatos, no en una definición abstracta escrita de una vez para siempre.</p>
+
 
 
 
@@ -238,6 +241,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

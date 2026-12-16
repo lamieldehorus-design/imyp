@@ -34,6 +34,8 @@
 
 
 
+
+
 <p class="lead">Un viajero llega a un pequeño pueblo y entra en el único hotel. Quiere ver una habitación antes de decidir si se queda, pero deja 100 dólares sobre el mostrador como garantía. El dueño del hotel toma el billete y sale corriendo a pagar una deuda que tenía pendiente. En cuestión de minutos, esos mismos 100 dólares empiezan a recorrer el pueblo. Y lo que sucede después es la parte que vuelve inolvidable esta historia.</p>
 <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Series_2013_%24100_bill_front.jpg?width=1200" alt="Billete estadounidense de cien dólares" loading="lazy"><figcaption>Imagen del billete de 100 dólares, Serie 2013. Wikimedia Commons, dominio público. <a href="https://commons.wikimedia.org/wiki/File:Series_2013_%24100_bill_front.jpg" target="_blank" rel="noopener noreferrer">Ver ficha de la imagen</a>.</figcaption></figure>
 <h2>El recorrido de un solo billete</h2>
@@ -47,6 +49,7 @@
 <h2>El detalle que suele pasar inadvertido: el depósito no era un ingreso</h2>
 <p>El viajero dejó el billete como garantía mientras inspeccionaba las habitaciones. El dueño del hotel no recibió esos 100 dólares como una venta definitiva ni como un regalo. Los tenía temporalmente y debía devolverlos si el huésped no se quedaba. La parábola depende de que el billete circule durante ese intervalo y regrese antes de que el viajero lo reclame.</p>
 <p>Por eso el cuento no demuestra que cualquier inyección de dinero pueda borrar deudas sin consecuencias. Funciona porque las cantidades coinciden, las personas confían en que el billete es válido, todas las deudas pueden pagarse con él y el dinero vuelve a tiempo al mostrador. Si una de las obligaciones fuera de 150 dólares, si alguien no aceptara el billete o si el viajero exigiera su depósito antes de completar la ronda, el mecanismo no cerraría de la misma manera.</p>
+
 
 
 
@@ -80,6 +83,60 @@
 <script>
 document.addEventListener("click",async function(event){const button=event.target.closest("[data-share-action]");if(!button)return;const url=document.querySelector('link[rel="canonical"]').href;const title=document.querySelector("h1").textContent.trim();const description=document.querySelector('meta[name="description"]').content;const shareText=[title,description].filter(Boolean).join("\\n\\n");const action=button.dataset.shareAction;try{if(action==="whatsapp")window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(shareText+"\\n\\n"+url),"_blank","noopener,noreferrer");else if(action==="facebook")window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)+"&quote="+encodeURIComponent(shareText),"_blank","noopener,noreferrer");else if(action==="instagram"){if(navigator.share)await navigator.share({title,text:shareText,url});else{await navigator.clipboard.writeText(url);window.open("https://www.instagram.com/","_blank","noopener,noreferrer");}}else if(action==="copy"){await navigator.clipboard.writeText(url);button.textContent="¡URL copiada!";}}catch(e){}});
 </script><script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

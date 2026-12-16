@@ -86,6 +86,8 @@
 
 
 
+
+
 <p class="lead">Hay símbolos que parecen contener un universo entero en una figura. La Flor de la Vida es uno de ellos: círculos que se cruzan, pétalos que aparecen donde dos circunferencias se encuentran y una trama que puede extenderse sin perder su orden. Para algunas corrientes representa la estructura de la creación, la unidad de toda existencia o un código geométrico universal. Pero hay una pregunta que conviene hacer antes de aceptar cualquiera de esas interpretaciones: ¿qué sabemos realmente de la figura, de su historia y del significado que tuvo para quienes la dibujaron?</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flower-of-Life-61circles.svg?width=1400" alt="Diagrama geométrico de 61 círculos completos que muestra la construcción de un patrón conocido como Flor de la Vida." loading="lazy" decoding="async"><figcaption>Diagrama de McSush, Wikimedia Commons; dominio público. <a href="https://commons.wikimedia.org/wiki/File:Flower-of-Life-61circles.svg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <p>Vamos a separar tres cuestiones que suelen mezclarse en internet: la construcción matemática de los círculos, la presencia de motivos geométricos parecidos en objetos históricos y las interpretaciones espirituales que se desarrollaron en tiempos modernos. No son la misma cosa. Y justamente cuando las distinguimos, el símbolo se vuelve mucho más interesante.</p>
@@ -121,6 +123,7 @@
 <p>En la literatura contemporánea aparecen términos asociados a distintas partes de la construcción: «Semilla de la Vida», «Fruto de la Vida» y «Cubo de Metatrón». Se suelen presentar como etapas de un conocimiento ancestral transmitido desde el Egipto remoto. Sin embargo, la terminología popular actual está vinculada a autores modernos, en particular a la obra de Drunvalo Melchizedek, <em>The Ancient Secret of the Flower of Life</em>, publicada en 1999. La entrada de <em>MathWorld</em> también identifica ese libro como referencia para el uso moderno de esos nombres.</p>
 <p>Esto no significa que las figuras geométricas que se dibujan sean inventadas. Las configuraciones de círculos, los centros, las líneas y los polígonos pueden analizarse matemáticamente. Lo que debe examinarse es la historia de los nombres, la selección concreta de círculos y la interpretación que se les atribuye. Que una construcción geométrica sea posible no demuestra que sus denominaciones actuales fueran utilizadas por sacerdotes egipcios, matemáticos mesopotámicos o comunidades antiguas.</p>
 <p>En el caso del Cubo de Metatrón, además, se establece una relación con Metatrón, figura de la tradición mística judía. Esa asociación merece una investigación propia: no basta con unir líneas entre centros de círculos para demostrar que el diagrama completo formara parte de una enseñanza antigua con ese nombre. La conexión entre geometría, angelología y cábala debe rastrearse en fuentes históricas concretas.</p>
+
 
 
 
@@ -247,6 +250,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

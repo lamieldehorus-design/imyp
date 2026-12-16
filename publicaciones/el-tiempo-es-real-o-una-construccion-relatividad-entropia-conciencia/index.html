@@ -50,6 +50,7 @@
 <!-- TAXONOMY_CHIPS --><div class="article-tags" aria-label="Etiquetas de esta investigación"> <span class="article-taxonomy-label">Etiquetas:</span> <a class="tag-chip" href="/etiquetas/mesopotamia/">Mesopotamia</a> <a class="tag-chip" href="/etiquetas/luna/">Luna</a> <a class="tag-chip" href="/etiquetas/filosofia/">Filosofía</a></div>
 
 
+
 </header>
 <article>
 <!-- ARTICLE_SHARE_TOP --><section class="article-share article-share-top" aria-label="Compartir esta investigación">
@@ -64,6 +65,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -99,6 +101,7 @@
 <p>La Luna fue una referencia visible y repetida para numerosas culturas. Sus fases ofrecían un ciclo reconocible, y sus ritmos quedaron integrados en calendarios, relatos religiosos y prácticas agrícolas. En las tradiciones mesopotámicas, por ejemplo, la divinidad lunar Nanna/Sin ocupó un lugar importante en la comprensión simbólica del orden celeste. En Egipto, los ciclos lunares se relacionaron con distintas divinidades y formas de medir el tiempo.</p>
 <p>Pero hay que distinguir dos afirmaciones. Una cosa es que la Luna haya sido una referencia astronómica y cultural para medir ciclos, algo históricamente documentado. Otra muy distinta es afirmar que controla el tiempo físico o que sus fases determinan de manera general la conducta humana. Esa segunda afirmación necesita pruebas específicas y no se desprende de la importancia simbólica de la Luna.</p>
 <p>En nuestra investigación sobre <a href="/publicaciones/la-luna-y-los-dioses-antiguos-ciclos-tiempo-poder/">la Luna y los dioses antiguos</a> recorrimos esa relación entre ciclos, calendarios y poder. También examinamos qué se sabe sobre <a href="/publicaciones/la-luna-influye-en-el-sueno-fases-lunares-ciencia/">la influencia de las fases lunares en el sueño</a>. La conexión entre ambos temas es el tiempo: el cielo ofrece ciclos observables, pero cada afirmación sobre sus efectos requiere su propia evidencia.</p>
+
 
 
 
@@ -223,6 +226,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

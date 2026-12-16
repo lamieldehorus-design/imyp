@@ -86,6 +86,8 @@
 
 
 
+
+
     <p class="lead">En el sudeste de la actual Turquía existe un lugar que obliga a revisar algunas ideas demasiado cómodas sobre el pasado. Hace unos 11.500 años, comunidades que todavía dependían en gran medida de la caza y la recolección levantaron estructuras monumentales, tallaron animales en enormes pilares de piedra y organizaron espacios que no parecen explicarse únicamente por las necesidades de un refugio. Se llama Göbekli Tepe. La pregunta no es solamente cómo pudieron construirlo, sino qué clase de mundo estaban representando allí.</p>
     <figure class="article-illustration">
       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gobekli_Tepe_2.jpg?width=1400" alt="Pilar de Göbekli Tepe con relieves bajos de animales, atribuidos a un toro, un zorro y una grulla" loading="lazy" decoding="async">
@@ -121,6 +123,7 @@
     <p>Entonces, ¿era un santuario o un asentamiento? La oposición puede ser engañosa. Un mismo lugar puede reunir funciones ceremoniales, sociales, productivas y domésticas a lo largo de su historia. Además, el sitio no fue una obra terminada de una vez: tuvo una ocupación prolongada, transformaciones arquitectónicas y distintas etapas de uso.</p>
 
     
+
 
 
 
@@ -236,6 +239,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

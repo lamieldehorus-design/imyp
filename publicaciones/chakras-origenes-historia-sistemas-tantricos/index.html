@@ -52,6 +52,8 @@
 
 
 
+
+
 <p class="lead">Los chakras aparecen hoy en libros de bienestar, clases de yoga, terapias alternativas y publicaciones que presentan siete centros de energía como si fueran un mapa universal, idéntico desde tiempos remotos. La historia es bastante más interesante. Las tradiciones de la India desarrollaron distintos modelos del cuerpo sutil, con cantidades, nombres, ubicaciones y funciones que variaban según la escuela y el texto. El conocido esquema de seis centros más el loto de la corona es una configuración histórica concreta que alcanzó enorme difusión, no una anatomía invisible aceptada por todas las culturas.</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chakras%20map.svg?width=1400" alt="Mapa contemporáneo de los chakras en el cuerpo humano; se incluye como representación moderna, no como esquema único de todas las tradiciones históricas." loading="lazy" decoding="async"><figcaption>mpan, 2016; dedicación CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Chakras_map.svg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 
@@ -81,6 +83,7 @@
 <p>Ese proceso no fue una simple transmisión intacta. Hubo selección, traducción, reinterpretación y adaptación. Las versiones actuales pueden ser valiosas para quienes las practican, pero conviene identificarlas como desarrollos modernos cuando sus elementos no aparecen de la misma forma en las fuentes históricas.</p>
 <h2>Una guía para leer cualquier explicación sobre chakras</h2>
 <ul><li><strong>Identificá la tradición:</strong> ¿el autor habla desde un texto tántrico, una escuela de yoga, una corriente teosófica o un método contemporáneo?</li><li><strong>Buscá la fuente:</strong> ¿cita un texto, una traducción o solamente repite una infografía?</li><li><strong>Revisá el número:</strong> ¿por qué presenta siete centros y no otra configuración?</li><li><strong>Separá los lenguajes:</strong> ¿usa «energía» como concepto espiritual o como afirmación física?</li><li><strong>Desconfiá de las promesas absolutas:</strong> ningún mapa simbólico debería utilizarse para diagnosticar enfermedades o garantizar curaciones.</li></ul>
+
 
 
 
@@ -186,6 +189,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

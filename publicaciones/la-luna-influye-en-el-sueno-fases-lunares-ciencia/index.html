@@ -21,6 +21,7 @@
 <!-- TAXONOMY_CHIPS --><div class="article-tags" aria-label="Etiquetas de esta investigación"> <span class="article-taxonomy-label">Etiquetas:</span> <a class="tag-chip" href="/etiquetas/mesopotamia/">Mesopotamia</a> <a class="tag-chip" href="/etiquetas/mitologia-egipcia/">Mitología egipcia</a> <a class="tag-chip" href="/etiquetas/luna/">Luna</a> <a class="tag-chip" href="/etiquetas/conciencia/">Conciencia</a></div>
 
 
+
 </header>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moon%20phases%20and%20explanatory%20text.jpg?width=1400" alt="Diagrama de las ocho fases lunares y su ciclo aproximado de 29,5 días." loading="lazy" decoding="async"><figcaption>Diagrama astronómico publicado en Wikimedia Commons; consultar la ficha para autoría y licencia. <a href="https://commons.wikimedia.org/wiki/File:Moon_phases_and_explanatory_text.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <article 
@@ -36,6 +37,7 @@
     <button type="button" class="share-button share-copy" data-share-action="copy"><span aria-hidden="true">↗</span> Copiar enlace</button>
   </div>
 </section>
+
 
 
 
@@ -62,6 +64,7 @@ class="article-content">
 <p>La investigación no avanzó en una sola dirección. Un estudio publicado en 2022 en <em>Science of the Total Environment</em> analizó registros de polisomnografía de 852 personas en Suecia. Encontró asociaciones entre determinadas fases del ciclo lunar y algunos parámetros del sueño, con diferencias entre hombres y mujeres. Los propios autores advirtieron que el diseño observacional no permitía establecer una relación causal.</p>
 <p>En otros trabajos poblacionales no apareció una diferencia estadísticamente significativa en la duración del sueño ni en su calidad subjetiva. Esto importa porque una muestra puede mostrar una variación pequeña por azar, por características particulares de sus participantes o por factores que no se midieron completamente. La repetición de un resultado en grupos distintos es una parte esencial del proceso científico.</p>
 <p>También hay investigadores que han planteado que las respuestas individuales podrían ser heterogéneas y que los promedios generales podrían ocultar patrones particulares. Esa posibilidad merece estudiarse, pero no debe utilizarse como una salida automática cada vez que un resultado no confirma una hipótesis. Si una influencia existe solo en ciertas personas, hay que identificar en quiénes, bajo qué condiciones y con qué mediciones.</p>
+
 
 
 
@@ -167,6 +170,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

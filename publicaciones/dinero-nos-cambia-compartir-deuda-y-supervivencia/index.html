@@ -34,6 +34,8 @@
 
 
 
+
+
 <p class="lead">Hay algo que hacemos casi sin pensarlo: invitamos a alguien a casa, ponemos comida sobre la mesa, servimos un plato y compartimos. Si somos amigos, familiares o simplemente personas que están disfrutando un momento, no solemos detener la conversación para calcular cuánto consumió cada uno. No le decimos a nuestro amigo que su porción costó diez dólares, que la de nuestra hija costó cuatro y que ahora debe devolvernos hasta el último centavo. Compartimos porque el encuentro tiene un valor que no necesita una factura.</p>
 <p>Pero basta con que aparezca el dinero para que muchas situaciones cambien de idioma. La comida se convierte en consumo, el favor en servicio, el tiempo en tarifa y la ayuda en una deuda pendiente. ¿Qué ocurre en ese instante? ¿El dinero nos convierte en personas egoístas o activa una manera de relacionarnos que desplaza otras formas de convivencia?</p>
 <p>La pregunta no es si el dinero es bueno o malo. Necesitamos herramientas para intercambiar, organizar tareas, ahorrar y coordinar sociedades enormes. La pregunta más profunda es qué pasa cuando una herramienta deja de ser una herramienta y empieza a convertirse en la medida de casi todo: del tiempo, del éxito, de la seguridad y hasta del valor de las personas.</p>
@@ -51,6 +53,7 @@
 <p>Hay investigaciones experimentales interesantes sobre este punto. En un estudio publicado en la revista <em>Science</em> en 2006, Kathleen Vohs, Nicole Mead y Miranda Goode realizaron nueve experimentos sobre recordatorios de dinero. En determinadas condiciones, las personas expuestas a señales relacionadas con dinero pidieron menos ayuda, ofrecieron menos ayuda y mostraron mayor preferencia por trabajar o jugar solas.</p>
 <p>Esto no demuestra que cualquier persona se vuelva cruel al ver un billete ni que el dinero destruya inevitablemente la solidaridad. Son experimentos de laboratorio, con tareas y condiciones específicas. Pero sí sugieren algo que vale la pena investigar: la idea de dinero puede activar una mentalidad de autosuficiencia, intercambio y rendimiento, incluso cuando no estamos realizando una compra real.</p>
 <p>Una revisión posterior de Kathleen Vohs examinó una década de estudios sobre el llamado <em>money priming</em>. La autora describió resultados que apuntaban a una menor sintonía interpersonal y a un desplazamiento hacia una mentalidad más profesional o de mercado, aunque también existen debates sobre la replicabilidad y las condiciones en que estos efectos aparecen. La ciencia no nos autoriza a decir que el dinero convierte a todos en monstruos. Sí nos permite preguntar cuándo y por qué la lógica económica desplaza la lógica comunitaria.</p>
+
 
 
 
@@ -87,6 +90,60 @@
 <script>
 document.addEventListener("click",async function(event){const button=event.target.closest("[data-share-action]");if(!button)return;const url=document.querySelector('link[rel="canonical"]').href;const title=document.querySelector("h1").textContent.trim();const description=document.querySelector('meta[name="description"]').content;const shareText=[title,description].filter(Boolean).join("\\n\\n");const action=button.dataset.shareAction;try{if(action==="whatsapp")window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(shareText+"\\n\\n"+url),"_blank","noopener,noreferrer");else if(action==="facebook")window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)+"&quote="+encodeURIComponent(shareText),"_blank","noopener,noreferrer");else if(action==="instagram"){if(navigator.share)await navigator.share({title,text:shareText,url});else{await navigator.clipboard.writeText(url);window.open("https://www.instagram.com/","_blank","noopener,noreferrer");}}else if(action==="copy"){await navigator.clipboard.writeText(url);button.textContent="¡URL copiada!";}}catch(e){}});
 </script><script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

@@ -15,6 +15,7 @@
 <!-- TAXONOMY_CHIPS --><div class="article-tags" aria-label="Etiquetas de esta investigación"> <span class="article-taxonomy-label">Etiquetas:</span> <a class="tag-chip" href="/etiquetas/simulacion-matrix/">Simulación y Matrix</a> <a class="tag-chip" href="/etiquetas/dimensiones/">Dimensiones</a> <a class="tag-chip" href="/etiquetas/filosofia/">Filosofía</a></div>
 
 
+
 </header>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Virtual%20Reality%20Headset%20Prototype.jpg?width=1400" alt="Prototipo de visor de realidad virtual desarrollado en la NASA en 1985; una referencia tecnológica para pensar la diferencia entre simulación y realidad, no una prueba del argumento filosófico." loading="lazy" decoding="async"><figcaption>Wikimedia Commons; consultar la ficha para autoría y licencia. <a href="https://commons.wikimedia.org/wiki/File:Virtual_Reality_Headset_Prototype.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 <article 
@@ -34,6 +35,7 @@
 
 
 
+
 class="article-content"><p>La hipótesis de que vivimos en una simulación suele aparecer acompañada de imágenes de código oculto, fallas en la realidad o una inteligencia externa que controla cada acontecimiento. El argumento de Nick Bostrom es más sobrio y, por eso mismo, más interesante. No afirma haber descubierto un fallo del universo. Construye un razonamiento condicional sobre el futuro de las civilizaciones tecnológicas y la posible cantidad de observadores simulados.</p>
 <h2>Qué publicó Bostrom en 2003</h2><p>En «Are You Living in a Computer Simulation?», publicado en <em>The Philosophical Quarterly</em> en 2003, Bostrom plantea que al menos una de tres proposiciones debe ser verdadera. Primera: es muy probable que las civilizaciones como la nuestra se extingan antes de alcanzar una etapa poshumana. Segunda: las civilizaciones poshumanas casi nunca ejecutan una cantidad significativa de simulaciones de su historia evolutiva. Tercera: una gran parte de las experiencias como las nuestras ocurre dentro de simulaciones informáticas.</p><p>La conclusión no es que la tercera opción haya sido observada. El argumento sostiene que, si las civilizaciones pueden sobrevivir, alcanzar capacidades tecnológicas enormes y ejecutar muchas simulaciones de antepasados con conciencia, entonces el número de observadores simulados podría superar ampliamente al de observadores biológicos originales. Bajo determinados supuestos sobre cómo debemos ubicarnos dentro de esa población, la hipótesis gana peso.</p>
 <h2>La lógica del argumento, paso a paso</h2><p>El primer paso imagina una civilización que alcanza una capacidad tecnológica muy superior a la actual. El segundo supone que podría disponer de recursos computacionales suficientes para simular sistemas complejos, quizá incluso experiencias conscientes. El tercero introduce una motivación: que esa civilización quiera realizar simulaciones de su pasado. Si se ejecutaran muchas, habría una enorme población de observadores con recuerdos y experiencias similares a los nuestros.</p><p>El razonamiento depende de una premisa filosófica sobre la selección de observadores: si pertenecemos a una clase de observadores, ¿qué deberíamos inferir sobre nuestra posición cuando una de sus subpoblaciones es muchísimo más numerosa? La respuesta no es automática. Depende de cómo se define la clase de referencia, qué cuenta como observador y si las experiencias simuladas son realmente conscientes.</p>
@@ -46,6 +48,7 @@ class="article-content"><p>La hipótesis de que vivimos en una simulación suele
 <h2>La hipótesis no convierte cualquier rareza en evidencia</h2><p>Una coincidencia, una sensación de déjà vu, un sueño extraño, una ilusión perceptiva o un error de medición no son señales de que el universo se haya «reiniciado». Antes de atribuir un fenómeno a una simulación hay que estudiar explicaciones psicológicas, neurológicas, instrumentales y físicas. Si una hipótesis absorbe cualquier dato como confirmación, deja de correr el riesgo de equivocarse.</p><p>La pregunta conserva valor filosófico porque obliga a examinar qué entendemos por realidad, observación y conocimiento. Pero una pregunta profunda no es automáticamente una afirmación verdadera. La honestidad intelectual consiste en mantener abierta la posibilidad sin presentar como hallazgo lo que todavía es especulación.</p>
 <h2>Qué nos deja la discusión</h2><p>El argumento de Bostrom no demuestra que vivamos en una simulación; muestra que ciertas hipótesis sobre el futuro tecnológico y la conciencia tienen consecuencias filosóficas llamativas. Su fuerza depende de premisas que podemos discutir y revisar. Incluso si nunca se resolviera empíricamente, la discusión permite pensar cómo justificamos creencias sobre una realidad que conocemos siempre desde una perspectiva limitada.</p><p>Para seguir explorando, leé <a href="/publicaciones/alegoria-caverna-platon-sombras-realidad-poder/">la alegoría de la caverna</a>, <a href="/publicaciones/conciencia-atencion-experiencia-subjetiva-cerebro/">el problema de la conciencia</a> y <a href="/publicaciones/dimensiones-extra-universo-fisica-geometria-y-modelos/">las dimensiones extra en física</a>. Son caminos diferentes hacia una pregunta compartida: qué podemos afirmar con fundamento sobre la realidad.</p>
 <h2>Preguntas frecuentes</h2><h3>¿Bostrom cree que vivimos en una simulación?</h3><p>El argumento no establece cuál de sus tres alternativas es verdadera. Bostrom ha aclarado que el razonamiento no demuestra que debamos creer que estamos simulados.</p><h3>¿La física encontró píxeles o fallas en el universo?</h3><p>No existe una detección aceptada de «píxeles cósmicos» que demuestre una simulación. Las hipótesis sobre estructura discreta del espacio-tiempo pertenecen a investigaciones físicas específicas y no equivalen a identificar un programador.</p><h3>¿Una inteligencia artificial consciente probaría la hipótesis?</h3><p>No. Incluso si se demostrara que una máquina puede tener experiencia subjetiva, eso no demostraría que nuestra realidad haya sido simulada. Solo afectaría una de las premisas posibles del argumento.</p>
+
 
 
 
@@ -134,6 +137,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;

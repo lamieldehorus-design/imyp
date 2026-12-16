@@ -81,6 +81,8 @@
 
 
 
+
+
     <p class="lead">Enlil no es simplemente «otro dios sumerio». En numerosas tradiciones mesopotámicas aparece como una de las máximas autoridades del mundo divino: el dios cuyo mandato ordena, concede la realeza y puede alterar el destino de ciudades y pueblos. Si Enki suele quedar asociado con la sabiduría y la protección, Enlil aparece ligado a la autoridad, la decisión y, en algunos relatos, a una fuerza capaz de destruir. Esa diferencia ayuda a entender por qué ambos ocupan lugares tan importantes en los mitos.</p>
 <figure class="article-illustration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/God%20Enlil%2C%20seated%2C%20from%20Nippur%2C%20Iraq.%201800-1600%20BCE.%20Iraq%20Museum.jpg?width=1400" alt="Figura de Enlil sentado, procedente de Nippur y fechada entre 1800 y 1600 a. C., conservada en el Iraq Museum." loading="lazy" decoding="async"><figcaption>Osama Shukir Muhammed Amin, 2019; fotografía de una pieza del Iraq Museum. <a href="https://commons.wikimedia.org/wiki/File:God_Enlil,_seated,_from_Nippur,_Iraq._1800-1600_BCE._Iraq_Museum.jpg" target="_blank" rel="noopener noreferrer">Ver imagen, autoría y licencia ↗</a></figcaption></figure>
 
@@ -118,6 +120,7 @@
     <p>Una lectura alternativa no queda refutada por ser alternativa, pero tampoco queda demostrada por ser incómoda o contraria a una versión conocida. La pregunta es qué evidencia aporta, si sus traducciones pueden revisarse y si otras personas pueden comprobar sus conclusiones. Ese criterio vale tanto para un relato oficial como para una hipótesis que se presenta como prohibida.</p>
 
     
+
 
 
 
@@ -232,6 +235,60 @@ document.querySelectorAll("[data-share-action]").forEach(button => {
   button.dataset.originalLabel = button.textContent.trim();
 });
 </script>\n<script>
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-share-action]");
+  if (!button) return;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : window.location.href;
+  const title = document.querySelector("h1")?.textContent?.trim() || document.title;
+  const description = document.querySelector('meta[name="description"]')?.content?.trim() || "";
+  const shareText = [title, description].filter(Boolean).join("\n\n");
+  const action = button.dataset.shareAction;
+  const copyUrl = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("No se pudo copiar");
+    }
+  };
+  try {
+    if (action === "whatsapp") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + "\n\n" + url), "_blank", "noopener,noreferrer");
+    } else if (action === "facebook") {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+    } else if (action === "instagram") {
+      if (navigator.share) {
+        await navigator.share({title: title, text: shareText, url: url});
+      } else {
+        await copyUrl();
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        button.textContent = "URL copiada";
+      }
+    } else if (action === "copy") {
+      await copyUrl();
+      button.textContent = "¡URL copiada!";
+      window.setTimeout(() => { button.textContent = "Copiar URL"; }, 2200);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      button.textContent = "No se pudo compartir";
+      window.setTimeout(() => { button.textContent = button.dataset.originalLabel; }, 2200);
+    }
+  }
+});
+document.querySelectorAll("[data-share-action]").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+});
+</script>
+<script>
 document.addEventListener("click", async function(event) {
   const button = event.target.closest("[data-share-action]");
   if (!button) return;
