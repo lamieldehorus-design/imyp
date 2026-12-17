@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "tags": [
     {
       "name": "Mesopotamia",
@@ -105,6 +105,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Espiritualidad",
+      "slug": "espiritualidad",
+      "aliases": [
+        "espiritualidad",
+        "karma",
+        "reencarnación",
+        "meditación"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Dinero y economía",
       "slug": "dinero-economia",
       "aliases": [
@@ -127,15 +138,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Espiritualidad",
-      "slug": "espiritualidad",
+      "name": "Pensamiento crítico",
+      "slug": "pensamiento-critico",
       "aliases": [
-        "espiritualidad",
-        "karma",
-        "reencarnación",
-        "meditación"
+        "pensamiento crítico",
+        "pensamiento critico",
+        "sesgo cognitivo",
+        "evaluación de fuentes",
+        "contrastar fuentes"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Extraterrestres",
@@ -150,16 +162,14 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Pensamiento crítico",
-      "slug": "pensamiento-critico",
+      "name": "Hermetismo",
+      "slug": "hermetismo",
       "aliases": [
-        "pensamiento crítico",
-        "pensamiento critico",
-        "sesgo cognitivo",
-        "evaluación de fuentes",
-        "contrastar fuentes"
+        "hermetismo",
+        "Corpus Hermeticum",
+        "Hermes Trismegisto"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Geometría sagrada",
@@ -171,16 +181,6 @@
         "proporción áurea"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre geometría sagrada, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Hermetismo",
-      "slug": "hermetismo",
-      "aliases": [
-        "hermetismo",
-        "Corpus Hermeticum",
-        "Hermes Trismegisto"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Diluvio mesopotámico",
@@ -1026,6 +1026,15 @@
       "tags": [
         "simulacion-matrix",
         "psicologia-percepcion"
+      ]
+    },
+    {
+      "slug": "templarios-gnosticismo-cristianismo-orden-del-temple",
+      "category": "conocimiento-oculto-esoterismo",
+      "tags": [
+        "pensamiento-critico",
+        "hermetismo",
+        "espiritualidad"
       ]
     },
     {

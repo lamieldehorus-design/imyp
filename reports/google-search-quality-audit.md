@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 130
-- Páginas con incidencias: 55
+- Páginas HTML revisadas: 131
+- Páginas con incidencias: 56
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -43,7 +43,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/conocimiento-oculto-esoterismo/index.html
-- Palabras en contenido principal: 755 · Imágenes: 1 · Enlaces internos: 30
+- Palabras en contenido principal: 804 · Imágenes: 1 · Enlaces internos: 35
 - Title: Conocimiento oculto y esoterismo: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Hermetismo, alquimia y simbolismo esotérico. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -247,7 +247,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/espiritualidad/index.html
-- Palabras en contenido principal: 332 · Imágenes: 0 · Enlaces internos: 19
+- Palabras en contenido principal: 374 · Imágenes: 0 · Enlaces internos: 21
 - Title: Espiritualidad | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -289,7 +289,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/hermetismo/index.html
-- Palabras en contenido principal: 283 · Imágenes: 0 · Enlaces internos: 15
+- Palabras en contenido principal: 325 · Imágenes: 0 · Enlaces internos: 17
 - Title: Hermetismo | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -367,7 +367,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/pensamiento-critico/index.html
-- Palabras en contenido principal: 341 · Imágenes: 0 · Enlaces internos: 17
+- Palabras en contenido principal: 383 · Imágenes: 0 · Enlaces internos: 19
 - Title: Pensamiento crítico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -769,6 +769,13 @@
 - Title: Sueños lúcidos: conciencia, sueño REM y el límite entre darse cuenta y controlar
 - Meta description: Qué son los sueños lúcidos, cómo se estudian durante el sueño REM, qué técnicas tienen evidencia y por qué lucidez no significa control total.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+
+### publicaciones/templarios-gnosticismo-cristianismo-orden-del-temple/index.html
+- Palabras en contenido principal: 3098 · Imágenes: 1 · Enlaces internos: 16
+- Title: Templarios y gnosticismo: cristianismo, herejía y conocimiento oculto | La Tienda de Antigüedades
+- Meta description: Una investigación sobre el origen cristiano de la Orden del Temple, sus vínculos con las corrientes gnósticas, las acusaciones de herejía y las teorías esotéricas que rodean a los templarios.
+- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- **REVISAR:** Descripción larga para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/tres-grandes-mentiras-evolucion-velocidad-luz-conservacion-energia/index.html
 - Palabras en contenido principal: 4432 · Imágenes: 1 · Enlaces internos: 35
