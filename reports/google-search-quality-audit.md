@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 131
-- Páginas con incidencias: 56
+- Páginas HTML revisadas: 132
+- Páginas con incidencias: 57
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -43,7 +43,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/conocimiento-oculto-esoterismo/index.html
-- Palabras en contenido principal: 804 · Imágenes: 1 · Enlaces internos: 35
+- Palabras en contenido principal: 858 · Imágenes: 1 · Enlaces internos: 38
 - Title: Conocimiento oculto y esoterismo: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Hermetismo, alquimia y simbolismo esotérico. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -247,7 +247,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/espiritualidad/index.html
-- Palabras en contenido principal: 374 · Imágenes: 0 · Enlaces internos: 21
+- Palabras en contenido principal: 384 · Imágenes: 0 · Enlaces internos: 21
 - Title: Espiritualidad | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -289,7 +289,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/hermetismo/index.html
-- Palabras en contenido principal: 325 · Imágenes: 0 · Enlaces internos: 17
+- Palabras en contenido principal: 377 · Imágenes: 0 · Enlaces internos: 19
 - Title: Hermetismo | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -367,7 +367,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/pensamiento-critico/index.html
-- Palabras en contenido principal: 383 · Imágenes: 0 · Enlaces internos: 19
+- Palabras en contenido principal: 393 · Imágenes: 0 · Enlaces internos: 19
 - Title: Pensamiento crítico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -668,6 +668,13 @@
 - Meta description: Una introducción histórica a los nadis, el prana y el cuerpo sutil en distintas tradiciones yóguicas, sin confundir conceptos religiosos con anatomía.
 - Sin alertas automáticas.
 
+### publicaciones/nag-hammadi-evangelios-gnosticos-canon-cristiano/index.html
+- Palabras en contenido principal: 3469 · Imágenes: 1 · Enlaces internos: 15
+- Title: Nag Hammadi y los evangelios gnósticos: los textos que quedaron fuera del canon cristiano | La Tienda de Antigüedades
+- Meta description: Qué revelan los manuscritos de Nag Hammadi, qué enseñan los evangelios de Tomás y Felipe, cómo se formó el canon del Nuevo Testamento y qué relación histórica existe con el gnosticismo y los templarios.
+- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- **REVISAR:** Descripción larga para revisar su presentación; no es un límite de Google.
+
 ### publicaciones/nergal-ereshkigal-dos-versiones-reino-inframundo/index.html
 - Palabras en contenido principal: 3133 · Imágenes: 1 · Enlaces internos: 19
 - Title: Nergal y Ereshkigal: dos versiones del mito y el poder del inframundo
@@ -771,7 +778,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/templarios-gnosticismo-cristianismo-orden-del-temple/index.html
-- Palabras en contenido principal: 3098 · Imágenes: 1 · Enlaces internos: 16
+- Palabras en contenido principal: 3110 · Imágenes: 1 · Enlaces internos: 15
 - Title: Templarios y gnosticismo: cristianismo, herejía y conocimiento oculto | La Tienda de Antigüedades
 - Meta description: Una investigación sobre el origen cristiano de la Orden del Temple, sus vínculos con las corrientes gnósticas, las acusaciones de herejía y las teorías esotéricas que rodean a los templarios.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.

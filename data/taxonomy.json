@@ -150,6 +150,16 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Hermetismo",
+      "slug": "hermetismo",
+      "aliases": [
+        "hermetismo",
+        "Corpus Hermeticum",
+        "Hermes Trismegisto"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Extraterrestres",
       "slug": "extraterrestres",
       "aliases": [
@@ -160,16 +170,6 @@
         "Chitauri"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre extraterrestres, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Hermetismo",
-      "slug": "hermetismo",
-      "aliases": [
-        "hermetismo",
-        "Corpus Hermeticum",
-        "Hermes Trismegisto"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Geometría sagrada",
@@ -830,6 +830,15 @@
       ]
     },
     {
+      "slug": "nag-hammadi-evangelios-gnosticos-canon-cristiano",
+      "category": "conocimiento-oculto-esoterismo",
+      "tags": [
+        "pensamiento-critico",
+        "hermetismo",
+        "espiritualidad"
+      ]
+    },
+    {
       "slug": "nergal-ereshkigal-dos-versiones-reino-inframundo",
       "category": "dioses-mitologias-seres-antiguos",
       "tags": [
@@ -1032,9 +1041,7 @@
       "slug": "templarios-gnosticismo-cristianismo-orden-del-temple",
       "category": "conocimiento-oculto-esoterismo",
       "tags": [
-        "pensamiento-critico",
-        "hermetismo",
-        "espiritualidad"
+        "hermetismo"
       ]
     },
     {
