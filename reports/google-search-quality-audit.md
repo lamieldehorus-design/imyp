@@ -1,7 +1,7 @@
 # Auditoría de calidad de búsqueda · Imágenes y Postales
 
-- Páginas HTML revisadas: 132
-- Páginas con incidencias: 57
+- Páginas HTML revisadas: 134
+- Páginas con incidencias: 59
 - El recuento de palabras es informativo: no existe un mínimo universal de Google.
 
 ## Detalle por página
@@ -43,7 +43,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/conocimiento-oculto-esoterismo/index.html
-- Palabras en contenido principal: 858 · Imágenes: 1 · Enlaces internos: 38
+- Palabras en contenido principal: 903 · Imágenes: 1 · Enlaces internos: 41
 - Title: Conocimiento oculto y esoterismo: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Hermetismo, alquimia y simbolismo esotérico. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -91,7 +91,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### categorias/mente-pensamiento-percepcion/index.html
-- Palabras en contenido principal: 1355 · Imágenes: 1 · Enlaces internos: 55
+- Palabras en contenido principal: 1421 · Imágenes: 1 · Enlaces internos: 63
 - Title: Mente, pensamiento y percepción: temas, preguntas e investigaciones | La Tienda de Antigüedades
 - Meta description: Condicionamiento, subconsciente, memoria y percepción. Una exploración contextual, crítica y documentada.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -133,7 +133,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/astrologia/index.html
-- Palabras en contenido principal: 174 · Imágenes: 0 · Enlaces internos: 9
+- Palabras en contenido principal: 221 · Imágenes: 0 · Enlaces internos: 11
 - Title: Astrología | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -217,7 +217,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### etiquetas/dinero-economia/index.html
-- Palabras en contenido principal: 385 · Imágenes: 0 · Enlaces internos: 21
+- Palabras en contenido principal: 432 · Imágenes: 0 · Enlaces internos: 23
 - Title: Dinero y economía | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre dinero y economía, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -289,7 +289,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/hermetismo/index.html
-- Palabras en contenido principal: 377 · Imágenes: 0 · Enlaces internos: 19
+- Palabras en contenido principal: 367 · Imágenes: 0 · Enlaces internos: 19
 - Title: Hermetismo | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre hermetismo, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -367,7 +367,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/pensamiento-critico/index.html
-- Palabras en contenido principal: 393 · Imágenes: 0 · Enlaces internos: 19
+- Palabras en contenido principal: 430 · Imágenes: 0 · Enlaces internos: 21
 - Title: Pensamiento crítico | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -385,13 +385,13 @@
 - Sin alertas automáticas.
 
 ### etiquetas/psicologia-percepcion/index.html
-- Palabras en contenido principal: 215 · Imágenes: 0 · Enlaces internos: 11
+- Palabras en contenido principal: 262 · Imágenes: 0 · Enlaces internos: 13
 - Title: Psicología y percepción | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
 
 ### etiquetas/psicologia-social/index.html
-- Palabras en contenido principal: 146 · Imágenes: 0 · Enlaces internos: 7
+- Palabras en contenido principal: 193 · Imágenes: 0 · Enlaces internos: 9
 - Title: Psicología social | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -403,7 +403,7 @@
 - Sin alertas automáticas.
 
 ### etiquetas/relaciones-humanas/index.html
-- Palabras en contenido principal: 617 · Imágenes: 0 · Enlaces internos: 35
+- Palabras en contenido principal: 706 · Imágenes: 0 · Enlaces internos: 39
 - Title: Relaciones humanas | La Tienda de Antigüedades
 - Meta description: Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones.
 - Sin alertas automáticas.
@@ -541,6 +541,12 @@
 - Meta description: Qué es la disonancia cognitiva, por qué justificamos decisiones y creencias, qué dice la psicología y cómo revisar nuestras propias contradicciones.
 - Sin alertas automáticas.
 
+### publicaciones/ego-famosos-culto-personalidad-impacto-vida-cotidiana/index.html
+- Palabras en contenido principal: 2775 · Imágenes: 0 · Enlaces internos: 20
+- Title: El ego de los famosos: cómo el culto a la personalidad influye en la vida de millones | La Tienda de Antigüedades
+- Meta description: Investigación sobre fama, ego, culto a las celebridades, comparación social, redes y cómo los modelos de éxito afectan la autoestima, el consumo y las relaciones cotidianas.
+- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+
 ### publicaciones/el-poder-del-lenguaje-como-las-palabras-construyen-la-realidad/index.html
 - Palabras en contenido principal: 3895 · Imágenes: 1 · Enlaces internos: 24
 - Title: El poder del lenguaje: cómo las palabras construyen nuestra percepción de la realidad
@@ -669,7 +675,7 @@
 - Sin alertas automáticas.
 
 ### publicaciones/nag-hammadi-evangelios-gnosticos-canon-cristiano/index.html
-- Palabras en contenido principal: 3469 · Imágenes: 1 · Enlaces internos: 15
+- Palabras en contenido principal: 3480 · Imágenes: 1 · Enlaces internos: 14
 - Title: Nag Hammadi y los evangelios gnósticos: los textos que quedaron fuera del canon cristiano | La Tienda de Antigüedades
 - Meta description: Qué revelan los manuscritos de Nag Hammadi, qué enseñan los evangelios de Tomás y Felipe, cómo se formó el canon del Nuevo Testamento y qué relación histórica existe con el gnosticismo y los templarios.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
@@ -692,6 +698,13 @@
 - Title: Pakal de Palenque: ¿astronauta, dios maya o símbolo del inframundo?
 - Meta description: La lápida de Pakal en Palenque parece mostrar un astronauta en un cohete. Investigamos su hallazgo, glifos, símbolos mayas y la hipótesis extraterrestre.
 - Sin alertas automáticas.
+
+### publicaciones/paulicianos-bogomilos-cataros-transmision-gnostica-medieval/index.html
+- Palabras en contenido principal: 3184 · Imágenes: 1 · Enlaces internos: 17
+- Title: Paulicianos, bogomilos y cátaros: ¿sobrevivió el gnosticismo durante la Edad Media? | La Tienda de Antigüedades
+- Meta description: Una investigación sobre paulicianos, bogomilos y cátaros: sus creencias, manuscritos, persecuciones y las pruebas históricas de una posible transmisión de ideas dualistas desde Bizancio hasta Europa occidental.
+- **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
+- **REVISAR:** Descripción larga para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/pesaje-corazon-maat-juicio-osiris-egipto/index.html
 - Palabras en contenido principal: 2878 · Imágenes: 1 · Enlaces internos: 22
@@ -778,7 +791,7 @@
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.
 
 ### publicaciones/templarios-gnosticismo-cristianismo-orden-del-temple/index.html
-- Palabras en contenido principal: 3110 · Imágenes: 1 · Enlaces internos: 15
+- Palabras en contenido principal: 3134 · Imágenes: 1 · Enlaces internos: 16
 - Title: Templarios y gnosticismo: cristianismo, herejía y conocimiento oculto | La Tienda de Antigüedades
 - Meta description: Una investigación sobre el origen cristiano de la Orden del Temple, sus vínculos con las corrientes gnósticas, las acusaciones de herejía y las teorías esotéricas que rodean a los templarios.
 - **REVISAR:** Título largo para revisar su presentación; no es un límite de Google.

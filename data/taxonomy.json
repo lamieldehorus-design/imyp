@@ -2,6 +2,18 @@
   "generated": "2026-12-17",
   "tags": [
     {
+      "name": "Relaciones humanas",
+      "slug": "relaciones-humanas",
+      "aliases": [
+        "relaciones humanas",
+        "vínculos",
+        "vinculos",
+        "generosidad",
+        "compartir"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Mesopotamia",
       "slug": "mesopotamia",
       "aliases": [
@@ -24,18 +36,6 @@
         "Ma'at"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología egipcia, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Relaciones humanas",
-      "slug": "relaciones-humanas",
-      "aliases": [
-        "relaciones humanas",
-        "vínculos",
-        "vinculos",
-        "generosidad",
-        "compartir"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre relaciones humanas, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Sumeria",
@@ -105,17 +105,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre civilizaciones antiguas, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Espiritualidad",
-      "slug": "espiritualidad",
-      "aliases": [
-        "espiritualidad",
-        "karma",
-        "reencarnación",
-        "meditación"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Dinero y economía",
       "slug": "dinero-economia",
       "aliases": [
@@ -130,14 +119,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre dinero y economía, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Enlil",
-      "slug": "enlil",
-      "aliases": [
-        "Enlil"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Pensamiento crítico",
       "slug": "pensamiento-critico",
       "aliases": [
@@ -148,6 +129,25 @@
         "contrastar fuentes"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre pensamiento crítico, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Espiritualidad",
+      "slug": "espiritualidad",
+      "aliases": [
+        "espiritualidad",
+        "karma",
+        "reencarnación",
+        "meditación"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre espiritualidad, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
+      "name": "Enlil",
+      "slug": "enlil",
+      "aliases": [
+        "Enlil"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre enlil, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Hermetismo",
@@ -194,6 +194,19 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre diluvio mesopotámico, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Psicología y percepción",
+      "slug": "psicologia-percepcion",
+      "aliases": [
+        "sesgo cognitivo",
+        "disonancia cognitiva",
+        "ceguera por falta de atención",
+        "percepción selectiva",
+        "memoria de trabajo",
+        "procesamiento perceptivo"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Conciencia",
       "slug": "conciencia",
       "aliases": [
@@ -217,17 +230,15 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre luna, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Psicología y percepción",
-      "slug": "psicologia-percepcion",
+      "name": "Astrología",
+      "slug": "astrologia",
       "aliases": [
-        "sesgo cognitivo",
-        "disonancia cognitiva",
-        "ceguera por falta de atención",
-        "percepción selectiva",
-        "memoria de trabajo",
-        "procesamiento perceptivo"
+        "astrología",
+        "astrologia",
+        "zodiaco",
+        "horóscopo"
       ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología y percepción, sus fuentes, contexto y distintas interpretaciones."
+      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Credo Mutwa",
@@ -270,17 +281,6 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre mitología griega, sus fuentes, contexto y distintas interpretaciones."
     },
     {
-      "name": "Astrología",
-      "slug": "astrologia",
-      "aliases": [
-        "astrología",
-        "astrologia",
-        "zodiaco",
-        "horóscopo"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre astrología, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
       "name": "Chakras",
       "slug": "chakras",
       "aliases": [
@@ -313,6 +313,17 @@
       "description": "Investigaciones de La Tienda de Antigüedades sobre deuda y crédito, sus fuentes, contexto y distintas interpretaciones."
     },
     {
+      "name": "Psicología social",
+      "slug": "psicologia-social",
+      "aliases": [
+        "psicología social",
+        "psicologia social",
+        "comportamiento social",
+        "conducta prosocial"
+      ],
+      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones."
+    },
+    {
       "name": "Dimensiones",
       "slug": "dimensiones",
       "aliases": [
@@ -343,17 +354,6 @@
         "Dumuzi"
       ],
       "description": "Investigaciones de La Tienda de Antigüedades sobre inanna, sus fuentes, contexto y distintas interpretaciones."
-    },
-    {
-      "name": "Psicología social",
-      "slug": "psicologia-social",
-      "aliases": [
-        "psicología social",
-        "psicologia social",
-        "comportamiento social",
-        "conducta prosocial"
-      ],
-      "description": "Investigaciones de La Tienda de Antigüedades sobre psicología social, sus fuentes, contexto y distintas interpretaciones."
     },
     {
       "name": "Mitología hitita",
@@ -606,6 +606,18 @@
       ]
     },
     {
+      "slug": "ego-famosos-culto-personalidad-impacto-vida-cotidiana",
+      "category": "mente-pensamiento-percepcion",
+      "tags": [
+        "pensamiento-critico",
+        "astrologia",
+        "psicologia-percepcion",
+        "dinero-economia",
+        "psicologia-social",
+        "relaciones-humanas"
+      ]
+    },
+    {
       "slug": "el-poder-del-lenguaje-como-las-palabras-construyen-la-realidad",
       "category": "mente-pensamiento-percepcion",
       "tags": [
@@ -833,8 +845,6 @@
       "slug": "nag-hammadi-evangelios-gnosticos-canon-cristiano",
       "category": "conocimiento-oculto-esoterismo",
       "tags": [
-        "pensamiento-critico",
-        "hermetismo",
         "espiritualidad"
       ]
     },
@@ -871,6 +881,15 @@
         "gobekli-tepe",
         "pakal-palenque",
         "sacsayhuaman"
+      ]
+    },
+    {
+      "slug": "paulicianos-bogomilos-cataros-transmision-gnostica-medieval",
+      "category": "conocimiento-oculto-esoterismo",
+      "tags": [
+        "pensamiento-critico",
+        "hermetismo",
+        "relaciones-humanas"
       ]
     },
     {
