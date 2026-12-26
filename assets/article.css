@@ -4,3 +4,14 @@
 .article-body figure {box-sizing:border-box;width:100%;max-width:100%;margin:18px 0 30px}
 .article-body figure img {display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box;border-radius:22px}
 .hero-image img,.inline-image img,.quote-art img {width:100%;max-width:100%;height:auto}
+/* Guía de lectura y accesos rápidos de la colección Tristes */
+.reading-guide{margin:28px 0 34px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#fffdf5}
+.reading-guide h2{margin:0 0 15px;font-size:22px;letter-spacing:-.5px}
+.reading-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reading-guide-grid p{margin:0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.65}
+.reading-guide-grid strong{display:inline-block;margin-bottom:5px;color:var(--ink)}
+.quick-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.quick-jumps strong{width:100%;font-size:13px}
+.quick-jumps a{display:inline-flex;padding:8px 12px;border-radius:999px;background:#fff1b8;color:#4c3b00;font-size:12px;font-weight:750;text-decoration:none}
+.quick-jumps a:hover{background:#ffe27a}
+@media(max-width:650px){.reading-guide{padding:17px}.reading-guide-grid{grid-template-columns:1fr}.quick-jumps a{font-size:11px;padding:8px 10px}}
