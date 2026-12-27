@@ -54,3 +54,16 @@ header nav a[aria-current="page"] .nav-name{position:absolute;width:1px;height:1
 .bottom{font-size:12px;gap:10px;flex-wrap:wrap}
 .bottom button{font-size:12px;font-weight:650;padding:8px 10px;border-radius:10px;background:#f8f6ef}
 @media(max-width:620px){.foot{padding-top:30px}.foot nav{gap:7px;padding:14px 0}.foot nav a{min-height:38px;padding:8px 11px;font-size:12px}.bottom{justify-content:flex-start;padding:12px 0}}
+
+/* Identidad visual aprobada: paisaje de postal, montañas azules y sol amarillo */
+.brand .logo{font-size:0;letter-spacing:0;padding:0;background:#fff8dc url('/assets/logo-mark.svg') center/cover no-repeat;border-radius:14px}
+.brand .logo span{display:none}
+.hero-visual{width:100%;max-width:560px;justify-self:end;overflow:hidden;border-radius:30px;box-shadow:0 22px 60px #263b4b18;border:1px solid #f0ead7;background:#fff8dc}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.social-links{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:9px 0 4px}
+.social-links>span{font-size:12px;font-weight:750;color:#68675f;margin-right:4px}
+.social-links a{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:14px;background:#fff;transition:transform .18s ease,box-shadow .18s ease}
+.social-links a:hover,.social-links a:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px #24200c18;outline:2px solid #e9cd4d;outline-offset:2px}
+.social-links img{display:block;width:28px;height:28px}
+@media(max-width:760px){.hero-visual{max-width:none;margin-top:20px;border-radius:22px}.social-links{gap:9px;flex-wrap:wrap}.social-links>span{width:100%;margin-bottom:2px}}
+@media(prefers-reduced-motion:reduce){.social-links a{transition:none}}
