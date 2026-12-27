@@ -98,3 +98,8 @@ header nav a[aria-current="page"] .nav-name{position:absolute;width:1px;height:1
 .home-path a:hover{color:#806700}
 .home-path-separator{color:#b4a76e;padding:0 4px;font-size:12px}
 @media(max-width:760px){.home-hero{padding-top:42px;padding-bottom:48px}.home-intro .home-lead{font-size:16px}.home-intro .home-description{font-size:13px;line-height:1.8}.home-paths{grid-template-columns:1fr;gap:10px}.home-path{padding:17px}.home-path h2{margin-top:10px}}
+
+/* Tarjetas de categorías: las miniaturas ocupan su marco sin desbordarse ni alterar el hover */
+.post-card-art{overflow:hidden;min-width:0}
+.post-card-art img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;border-radius:17px}
+.post-card:hover .post-card-art img{transform:scale(1.035);transition:transform .22s ease}
